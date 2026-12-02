@@ -61,7 +61,7 @@ try {
   assert.ok(!manifest.pages.some(p => p.route === '/personas'), 'La ruta /personas ya no es una página');
   const executiveSection = key => executives.sections.find(s => s.key === key).initialContent;
   assert.deepEqual(executiveSection('programas').items.map(i => i._id), ['reconexion-profesional', 'plenitud-profesional', 'liderazgo-siguiente-nivel']);
-  for (const item of executiveSection('programas').items) assert.ok(item.ctaHref.startsWith('https://calendly.com/claudiasanchezurencio/45min?') && item.ctaHref.endsWith(`utm_content=${item._id}`), `Ejecutivos › ${item._id}: destino del programa`);
+  for (const item of executiveSection('programas').items) assert.ok(item._id === 'liderazgo-siguiente-nivel' ? item.ctaHref.startsWith('https://calendly.com/claudiasanchezurencio/45min?') && item.ctaHref.endsWith(`utm_content=${item._id}`) : item.ctaHref === '/diseno-de-carrera' && item.ctaLabel === 'Conoce Diseño de Carrera', `Ejecutivos › ${item._id}: destino del programa`);
   for (const item of executiveSection('situaciones').items) assert.equal(item.href, `#${item._id}`, `Ejecutivos › la situación ${item._id} lleva a su programa`);
   assert.deepEqual(manifest.pages.find(p => p.route === '/empresas').sections.find(s => s.key === 'testimonios').initialContent.items.map(i => i._id), ['ana-cristina', 'daniel-iturbe', 'ricardo-schmidt'], 'Orden definitivo de Empresas');
   assert.ok(manifest.pages.find(p => p.route === '/comunidad-y-experiencias'), 'Falta Comunidad y Experiencias');

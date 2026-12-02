@@ -152,7 +152,7 @@ try{
    'Incorporar sesiones con un Head Hunter.',
    'Resultado',
    'Tu One Pager de estrategia, tus herramientas actualizadas (narrativa, CV y LinkedIn) y un plan de visibilidad activado.',
-   'Agenda una conversación',
+   'Conoce Diseño de Carrera',
    'Diseño de carrera a largo plazo',
    'Plenitud Profesional',
    'Tu carrera va bien, pero ya piensas en lo que sigue. Diséñalo antes de que llegue.',
@@ -170,7 +170,7 @@ try{
    'Desarrollo de fortalezas',
    'Resultado',
    'Una estrategia de carrera para los próximos años, sostenible en lo profesional, lo financiero y lo personal.',
-   'Agenda una conversación',
+   'Conoce Diseño de Carrera',
    'Desarrollo de liderazgo',
    'Liderazgo para el Siguiente Nivel',
    'Te promovieron, cambiaste de empresa o de país, o te preparas para un rol mayor.',
@@ -228,12 +228,14 @@ try{
   for(const id of ['reconexion-profesional','plenitud-profesional','liderazgo-siguiente-nivel']){
    assert.ok(html.includes(`<article id="${id}"`),`Ancla del programa ${id}`);
    assert.ok(html.includes(`href="#${id}"`),`Situación → programa ${id}`);
-   assert.ok(html.includes(`data-program-cta="${id}"`)&&html.includes(`href="https://calendly.com/claudiasanchezurencio/45min?utm_source=sitio-web&amp;utm_medium=ejecutivos&amp;utm_content=${id}"`),`CTA del programa ${id}`);
+   // Reconexión y Plenitud llevan a Diseño de Carrera; Liderazgo para el Siguiente Nivel sigue yendo a Calendly.
+   const programHref=id==='liderazgo-siguiente-nivel'?`https://calendly.com/claudiasanchezurencio/45min?utm_source=sitio-web&amp;utm_medium=ejecutivos&amp;utm_content=${id}`:'/diseno-de-carrera';
+   assert.ok(html.includes(`data-program-cta="${id}"`)&&html.includes(`href="${programHref}"`),`CTA del programa ${id}`);
   }
   // Todos los «Agenda una conversación» de la página van al mismo evento de Calendly.
   const page=html.slice(html.indexOf('id="ej-hero-title"'),html.indexOf('<footer class="institutional-footer"'));
   const bookings=[...page.matchAll(/<a [^>]*href="([^"]+)"[^>]*>Agenda una conversación/g)].map(m=>m[1]);
-  assert.equal(bookings.length,5,'Tres programas, Cómo trabajamos y cierre');
+  assert.equal(bookings.length,3,'Liderazgo para el Siguiente Nivel, Cómo trabajamos y cierre');
   assert.ok(bookings.every(href=>href.startsWith('https://calendly.com/claudiasanchezurencio/45min?')),'Mismo destino de agenda');
   // El ecosistema de especialistas pertenece únicamente a Plenitud.
   const article=id=>{const from=html.indexOf(`<article id="${id}"`);return html.slice(from,html.indexOf('</article>',from));};
@@ -242,7 +244,7 @@ try{
   assert.equal((html.match(/Acompaño a directivos a anticipar/g)||[]).length,1,'Una sola descripción en el hero');
   assert.ok(article('reconexion-profesional').includes('>Directivos que dejaron o están por dejar una empresa, un rol o un país, y directivos que llevan mucho tiempo en una organización y hoy necesitan una nueva forma de buscar su siguiente paso, pero no saben cómo empezar a explorar otras opciones de carrera.</p>'),'Texto original de Claudia en Reconexión');
   assert.ok(!html.includes('aria-label="Programas"><ol'),'Sin barra secundaria de programas');
-  assert.equal((html.match(/target="_blank" rel="noopener noreferrer"/g)||[]).length>=8,true,'Calendly y LinkedIn se abren en otra pestaña');
+  assert.equal((html.match(/target="_blank" rel="noopener noreferrer"/g)||[]).length>=6,true,'Calendly se abre en otra pestaña (los CTA internos a Diseño de Carrera no)');
   for(const photo of ['jose-herrera.jpg','monica-ruiz.jpg','atma-s.jpg'])assert.ok(html.includes(`/assets/claudia-sanchez/testimonials/${photo}`)&&existsSync(`public/assets/claudia-sanchez/testimonials/${photo}`),photo);
   assert.equal((html.match(/href="https:\/\/www\.linkedin\.com\/in\/claudiasanchezurencio\/details\/recommendations\/\?detailScreenTabIndex=0"/g)||[]).length,0,'Sin enlace genérico por recomendación (falta la URL directa de cada una)');
   assert.ok(html.includes('lang="en"'),'La cita en inglés declara su idioma');
