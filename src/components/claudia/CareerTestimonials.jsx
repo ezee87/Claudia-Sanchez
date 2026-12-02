@@ -1,24 +1,25 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, MQ } from '../../utils/gsap.js';
-import { LINKEDIN_RECOMMENDATIONS_URL, LINKEDIN_SOURCE_LABEL } from '../../data/claudia/careerTestimonials.js';
-import { bookingLink, careerTestimonialsFallback } from '../../data/claudia/landingCms.js';
-import { safeHref, validItems } from '../institutional/content.js';
-import { ClaudiaEditable, ClaudiaEditableCollection, useClaudiaCmsSection } from '../../integration/eze-cms/ClaudiaCms.jsx';
-import { resolveCmsLink } from '../../integration/eze-cms/cmsLink.js';
+import { LINKEDIN_SOURCE_LABEL } from '../../data/claudia/careerTestimonials.js';
+import { careerTestimonialsFallback } from '../../data/claudia/landingCms.js';
+import { validItems } from '../institutional/content.js';
+import { linkedInSource } from '../../utils/safeUrl.js';
+import { ClaudiaEditableCollection, useClaudiaCmsSection, useClaudiaHiddenSections } from '../../integration/eze-cms/ClaudiaCms.jsx';
 import SectionHead from './SectionHead.jsx';
-import BookingCTA from './BookingCTA.jsx';
 import type from './type.module.css';
 import styles from './CareerTestimonials.module.css';
 
 /**
- * 03 · Testimonios reales: prueba social principal. Una tarjeta destacada a todo el ancho y dos secundarias
- * en paralelo (en mobile, una columna). Sin carrusel; las citas son textuales y todas enlazan a las recomendaciones de LinkedIn.
+ * 05 · Testimonios reales: primera mitad del cierre. Dos tarjetas con la misma jerarquía (en mobile, una columna) que
+ * descansan sobre el inicio de la banda navy del CTA final, para leerse como un único cierre. Sin carrusel ni tarjetas
+ * vacías: se muestran solo los testimonios con contenido. Las citas son textuales y enlazan a las recomendaciones de LinkedIn.
  */
 export default function CareerTestimonials({ content: fallback }) {
   const root = useRef(null);
   const { content } = useClaudiaCmsSection('career-testimonials', careerTestimonialsFallback(fallback));
-  const items = validItems(content.items);
-  const ctaLink = resolveCmsLink(content.ctaLink, bookingLink);
+  const items = validItems(content.items).filter((item) => item.quote && item.author);
+  // Las tarjetas solo se apoyan en la banda navy si el cierre (sección closing) se muestra a continuación.
+  const joined = !useClaudiaHiddenSections().has('closing');
 
   useGSAP(
     () => {
@@ -28,9 +29,11 @@ export default function CareerTestimonials({ content: fallback }) {
         q('[data-rv="card"]').forEach((card, index) => {
           gsap.from(card, {
             opacity: 0,
-            y: 26,
-            duration: 0.9,
-            delay: index === 2 ? 0.1 : 0,
+            y: 34,
+            scale: 0.985,
+            clearProps: 'transform,opacity',
+            duration: 1,
+            delay: index % 2 ? 0.12 : 0,
             ease: 'power3.out',
             scrollTrigger: { trigger: card, start: 'top 90%', once: true },
           });
@@ -42,39 +45,33 @@ export default function CareerTestimonials({ content: fallback }) {
   );
 
   return (
-    <section id="testimonios" className={`${type.section} ${styles.section}`} aria-labelledby="testimonios-title" data-tone="light" ref={root}>
+    <section id="testimonios" className={`${type.section} ${styles.section}`} aria-labelledby="testimonios-title" data-tone="light" data-joined={joined ? '' : undefined} ref={root}>
       <div className={type.container}>
         <div className={styles.head}>
           <SectionHead eyebrow={content.eyebrow} title={content.title} id="testimonios-title" className={styles.headMain} cmsSection="career-testimonials" />
-          <ClaudiaEditable sectionKey="career-testimonials" fieldPath="subtitle"><p className={`${type.lead} ${styles.subtitle}`}>{content.subtitle}</p></ClaudiaEditable>
         </div>
 
         <ClaudiaEditableCollection sectionKey="career-testimonials" collectionPath="items"><div className={styles.grid}>
-          {items.map((item, index) => (
-            <ClaudiaEditableCollection key={item._id} sectionKey="career-testimonials" collectionPath="items" itemId={item._id}><figure className={`${styles.card} ${index === 0 ? styles.featured : ''}`} data-rv="card">
+          {items.map((item) => (
+            <ClaudiaEditableCollection key={item._id} sectionKey="career-testimonials" collectionPath="items" itemId={item._id}><figure className={styles.card} data-rv="card">
               <div className={styles.person}>
                 <img src={item.image} alt={item.alt} width="100" height="100" loading="lazy" decoding="async" />
                 <figcaption>
                   <strong>{item.author}</strong>
                   <span>{item.role}</span>
+                  {item.programLabel && <small className={styles.program}>{item.programLabel}</small>}
                 </figcaption>
               </div>
               <blockquote lang={item.lang}>“{item.quote}”</blockquote>
-              <a className={styles.source} href={safeHref(item.linkedinUrl, LINKEDIN_RECOMMENDATIONS_URL)} target="_blank" rel="noopener noreferrer">
+              {linkedInSource(item.linkedinUrl) && <a className={styles.source} href={linkedInSource(item.linkedinUrl)} target="_blank" rel="noopener noreferrer">
                 <i aria-hidden="true">in</i>
                 <span>{item.sourceLabel || LINKEDIN_SOURCE_LABEL}</span>
                 <b aria-hidden="true">↗</b>
                 <span className="sr-only"> (se abre en una pestaña nueva)</span>
-              </a>
+              </a>}
             </figure></ClaudiaEditableCollection>
           ))}
         </div></ClaudiaEditableCollection>
-
-        <div className={styles.action}>
-          <span className={styles.actionRule} aria-hidden="true" />
-          <ClaudiaEditable sectionKey="career-testimonials" fieldPath="closing"><p className={styles.actionText}>{content.closing}</p></ClaudiaEditable>
-          <ClaudiaEditable sectionKey="career-testimonials" fieldPath="ctaLink"><BookingCTA size="lg" label={ctaLink.label} href={ctaLink.href} /></ClaudiaEditable>
-        </div>
       </div>
     </section>
   );

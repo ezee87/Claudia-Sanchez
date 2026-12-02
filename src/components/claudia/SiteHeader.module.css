@@ -1,271 +1,32 @@
-.header {
-  --accent: var(--gold);
+/* Envoltorio sticky de la cápsula institucional: altura cero, flota sobre el hero como en el resto del sitio. */
+.shell {
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: var(--navy);
-  border-bottom: 1px solid rgba(247, 245, 240, 0.13);
-  color: var(--ivory);
-  transition: background-color 0.24s ease-out, box-shadow 0.24s ease-out;
+  z-index: 40;
+  height: 0;
 }
 
-.header[data-scrolled] {
-  background: var(--navy-deep);
-  box-shadow: 0 8px 24px rgba(10, 9, 34, 0.16);
-}
-
-.bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  max-width: var(--c-max);
-  min-height: var(--hero-nav-height);
-  margin-inline: auto;
-  padding-inline: var(--c-gutter);
-}
-
-.brand {
-  font-family: var(--c-serif);
-  font-size: clamp(1.25rem, 1.05rem + 0.55vw, 1.45rem);
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  line-height: 1;
-  text-decoration: none;
+/* «Agendar» dentro de la cápsula: botón dorado compacto, redondeado como la cápsula. */
+.pillCta {
+  flex: none;
+  min-height: 46px;
+  padding-inline: 20px;
+  border-radius: 999px;
+  font-size: 0.8rem;
   white-space: nowrap;
 }
 
-.nav {
-  display: none;
-  margin-left: auto;
+.menuCta {
+  padding-top: 14px;
 }
 
-.nav ul {
-  display: flex;
-  gap: clamp(16px, 2vw, 30px);
+.panelCta {
+  width: 100%;
 }
 
-.nav a,
-.panel li a {
-  position: relative;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  color: rgba(247, 245, 240, 0.86);
-  transition: color 0.2s var(--c-ease);
-}
-
-.nav a {
-  display: inline-block;
-  padding-block: 8px;
-}
-
-.nav a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 3px;
-  height: 1px;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s var(--c-ease);
-}
-
-.nav a:hover,
-.nav a:focus-visible,
-.nav a[aria-current='true'] {
-  color: var(--ivory);
-}
-
-.nav a:hover::after,
-.nav a:focus-visible::after,
-.nav a[aria-current='true']::after {
-  transform: scaleX(1);
-}
-
-.cta {
-  display: none;
-}
-
-.compactCta {
-  min-height: 40px;
-  width: auto;
-  padding-inline: 16px;
-  font-size: 0.81rem;
-  white-space: nowrap;
-  color: var(--gold);
-}
-
-.toggle {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-right: -10px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.bars,
-.bars::before,
-.bars::after {
-  display: block;
-  width: 24px;
-  height: 1.5px;
-  background: var(--ivory);
-  transition:
-    transform 0.25s var(--c-ease),
-    background-color 0.2s;
-}
-
-.bars {
-  position: relative;
-}
-
-.bars::before,
-.bars::after {
-  content: '';
-  position: absolute;
-  left: 0;
-}
-
-.bars::before {
-  top: -7px;
-}
-
-.bars::after {
-  top: 7px;
-}
-
-.bars[data-open] {
-  background: transparent;
-}
-
-.bars[data-open]::before {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.bars[data-open]::after {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-/* Ocupa todo el alto visible bajo el header: tapa la página (y su footer) y scrollea por dentro si no entra. */
-.panel {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  height: calc(100vh - var(--hero-nav-height) - 1px);
-  height: calc(100dvh - var(--hero-nav-height) - 1px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 24px var(--c-gutter) max(32px, env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
-}
-
-/* Mismo eyebrow que las etiquetas de «Tu siguiente movimiento», en dorado. */
-.panelEyebrow {
-  margin: 0 0 12px;
-  font-size: 0.6875rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-/* Índice numerado: los números salen de un contador CSS para no tocar el texto editable del enlace. */
-.panel ul {
-  counter-reset: menu-item;
-  border-top: 1px solid rgba(247, 245, 240, 0.12);
-}
-
-.panel li {
-  counter-increment: menu-item;
-  border-bottom: 1px solid rgba(247, 245, 240, 0.12);
-}
-
-.panel li a {
-  display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  align-items: baseline;
-  padding: 13px 0;
-  font-family: var(--c-serif);
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0;
-}
-
-.panel li a::before {
-  content: counter(menu-item, decimal-leading-zero);
-  font-size: 1.05rem;
-  font-variant-numeric: lining-nums;
-  color: var(--gold);
-}
-
-/* Hover solo en dispositivos con puntero real: en táctil el :hover queda pegado tras el toque. */
-@media (hover: hover) {
-  .panel li a:hover {
-    color: var(--ivory);
-  }
-}
-
-/* La única marca es la sección actual, en dorado. */
-.panel li a[aria-current='true'] {
-  color: var(--gold);
-}
-
-.panelCtaWrap {
-  align-self: flex-start;
-}
-
-/* Cierre editorial al pie: misma voz que la frase final de «Tu siguiente movimiento». */
-.panelTagline {
-  margin: auto 0 0;
-  max-width: 30ch;
-  padding-left: 18px;
-  border-left: 2px solid var(--gold);
-  font-family: var(--c-serif);
-  font-size: 1.2rem;
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.25;
-  color: rgba(247, 245, 240, 0.72);
-  text-wrap: balance;
-}
-
-/* Dorado ajustado al contenido, con la flecha junto al texto (anula el ancho completo de BookingCTA en mobile). */
-.panel .panelCta {
-  width: auto;
-  min-height: 48px;
-  justify-content: center;
-  gap: 8px;
-  padding-inline: 24px;
-}
-
-@media (min-width: 960px) {
-  .nav,
-  .cta {
-    display: block;
-  }
-
-  .toggle,
-  .panel {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .header {
-    transition: none;
+@media (min-width: 801px) {
+  /* La navegación toma el espacio libre y deja «Agendar» al final de la cápsula. */
+  .shell :global(.header-row) nav {
+    margin-left: auto;
   }
 }

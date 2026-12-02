@@ -31,7 +31,7 @@ const DOC = { type: 'doc', content: [
   null,
 ] };
 const ARTICLE = {
-  id: 'a1', site_id: 's1', slug: 'liminalidad-el-espacio-que-nadie-te-enseno-a-cruzar-en-una-transicion-de-ca',
+  id: 'a1', site_id: 's1', slug: 'liminalidad-transicion-de-carrera',
   title: '</title><script>alert("x")</script> Liminalidad : el espacio que nadie te enseñó a cruzar en una transición de carrera & más',
   excerpt: null, cover_image: 'claudia/portada.jpg', content: DOC,
   published_at: '2026-10-22T18:14:36.273464+00:00', original_published_at: '2026-10-19T04:00:00+00:00',
@@ -71,8 +71,8 @@ assert.ok(html.includes('<title>&lt;/title&gt;&lt;script&gt;alert(&quot;x&quot;)
 assert.ok(!html.includes('<script>alert'), 'Sin scripts inyectados');
 assert.equal(count(html, /<script[ >]/g), count(html, /<\/script>/g), 'Cada script cierra donde corresponde');
 assert.equal(count(html, /<\/script>/g), 3, 'Solo los scripts esperados: módulo, JSON-LD y estado inicial');
-assert.ok(html.includes('<meta name="robots" content="noindex, nofollow, noarchive" data-ssr-seo="/articulos/liminalidad-el-espacio-que-nadie-te-enseno-a-cruzar-en-una-transicion-de-ca">'));
-assert.ok(html.includes('<link rel="canonical" href="https://claudiasanchez.example/articulos/liminalidad-el-espacio-que-nadie-te-enseno-a-cruzar-en-una-transicion-de-ca"'));
+assert.ok(html.includes('<meta name="robots" content="noindex, nofollow, noarchive" data-ssr-seo="/articulos/liminalidad-transicion-de-carrera">'));
+assert.ok(html.includes('<link rel="canonical" href="https://claudiasanchez.example/articulos/liminalidad-transicion-de-carrera"'));
 assert.ok(html.includes('<meta property="og:type" content="article"'));
 assert.ok(html.includes(`<meta property="og:image" content="${MEDIA}/storage/v1/object/public/article-media/claudia/portada.jpg"`));
 assert.ok(html.includes('<meta name="description" content="Ñandú «comillas» &quot;dobles&quot; &#x27;simples&#x27; &amp; &lt;b&gt;'), 'Descripción derivada del cuerpo y escapada');
@@ -88,7 +88,7 @@ assert.equal(jsonLd.headline, ARTICLE.title);
 assert.equal(jsonLd.datePublished, ARTICLE.original_published_at);
 assert.equal(jsonLd.dateModified, ARTICLE.updated_at);
 assert.equal(jsonLd.author.name, 'Claudia Sánchez Urencio');
-assert.equal(jsonLd.mainEntityOfPage, 'https://claudiasanchez.example/articulos/liminalidad-el-espacio-que-nadie-te-enseno-a-cruzar-en-una-transicion-de-ca');
+assert.equal(jsonLd.mainEntityOfPage, 'https://claudiasanchez.example/articulos/liminalidad-transicion-de-carrera');
 assert.deepEqual(JSON.parse(scripts.find(match => !match[1])[2]), ARTICLE, 'El estado inicial de React conserva el artículo exacto');
 console.log('SSR artículos OK: documento escapado, h1 único, metadatos y JSON-LD');
 
@@ -172,7 +172,7 @@ try {
 }
 
 // 7. Layout reservado y enrutado de Vercel.
-assert.ok(html.includes('<div id="root"><div class="claudia-root institutional"><header class="institutional-header" aria-hidden="true"><div class="site-container header-row"></div></header><main id="contenido" tabindex="-1"><main class="site-container article-detail">'),
+assert.ok(html.includes('<div id="root"><div class="claudia-root institutional"><header class="institutional-header" aria-hidden="true"><div class="site-container header-row"></div></header><main id="contenido" tabindex="-1"><div class="site-container article-detail">'),
   'El artículo va dentro de la misma estructura que Layout, con la altura de la navbar reservada');
 const { readFileSync } = await import('node:fs');
 const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));

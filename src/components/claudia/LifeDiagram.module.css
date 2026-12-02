@@ -23,7 +23,7 @@
   stroke-dasharray: 1;
 }
 
-.hexagon {
+.shape {
   fill: rgba(213, 166, 74, 0.07);
   stroke: none;
 }
@@ -32,6 +32,15 @@
   stroke: rgba(27, 26, 68, 0.26);
   stroke-width: 0.18;
   stroke-dasharray: 1;
+  transition:
+    stroke 0.45s var(--c-ease),
+    stroke-width 0.45s var(--c-ease);
+}
+
+/* Conexiones de la dimensión activa: se iluminan en dorado hacia sus dos vecinas. */
+.edgeActive {
+  stroke: var(--gold);
+  stroke-width: 0.34;
 }
 
 .spoke {
@@ -90,10 +99,10 @@
   border: 1.5px solid var(--navy);
   border-radius: 50%;
   background: var(--white);
-  font-family: var(--c-sans);
-  font-size: max(0.65rem, 2.05cqw);
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  font-family: var(--c-serif);
+  font-size: max(1.6rem, 8.5cqw);
+  font-weight: 600;
+  line-height: 1;
   touch-action: manipulation;
   color: var(--navy);
   cursor: pointer;
@@ -118,11 +127,6 @@
 .node:focus-visible {
   outline: 2px solid var(--navy);
   outline-offset: 5px;
-}
-
-.diagram[data-compact] .node {
-  font-size: clamp(0.6rem, 2.75cqw, 0.85rem);
-  letter-spacing: 0.02em;
 }
 
 @media (prefers-reduced-motion: reduce) {

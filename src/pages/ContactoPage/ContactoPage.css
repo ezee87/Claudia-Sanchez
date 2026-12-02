@@ -1,17 +1,13 @@
 /* Contacto: hero editorial + card integral. Todo scoped a clases propias. */
-.contact-hero {position:relative;overflow:hidden;background:#ece8f2;padding-block:clamp(40px,5.5vw,76px) clamp(64px,7vw,96px);}
 .contact-hero-inner {position:relative;z-index:1;}
 .contact-hero .eyebrow {color:var(--gold-deep);margin-bottom:16px;}
 .contact-hero h1 {font-size:clamp(2.5rem,5.6vw,4.6rem);line-height:1;letter-spacing:-.035em;max-width:16ch;}
 .contact-hero-lead {margin-top:clamp(18px,2vw,26px);max-width:56ch;font-size:clamp(1.02rem,1.5vw,1.2rem);line-height:1.6;color:var(--fg);}
 .contact-hero-note {margin-top:12px;max-width:56ch;font-size:.95rem;line-height:1.65;color:var(--fg-soft);}
-.contact-hero-lines {position:absolute;right:-60px;top:-80px;width:clamp(220px,34vw,460px);aspect-ratio:1;pointer-events:none;opacity:.55;
-  background:
-    radial-gradient(circle at 100% 0,transparent 0 46%,rgba(213,166,74,.55) 46.2% 46.5%,transparent 46.7% 62%,rgba(213,166,74,.4) 62.2% 62.4%,transparent 62.6% 78%,rgba(213,166,74,.28) 78.2% 78.4%,transparent 78.6%);}
 
 .contact-section {padding-block:0 clamp(48px,6vw,84px);}
 .contact-card {position:relative;z-index:2;margin-top:clamp(-44px,-4vw,-32px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);background:#fffefb;border:1px solid rgba(27,26,68,.1);border-radius:24px;box-shadow:0 24px 60px -24px rgba(27,26,68,.28),0 2px 8px rgba(27,26,68,.05);}
-.contact-form {display:grid;gap:22px;padding:clamp(24px,3.6vw,44px);min-width:0;}
+.contact-form {display:grid;gap:18px;padding:clamp(24px,3.6vw,44px);min-width:0;}
 .contact-alt {padding:clamp(24px,3.6vw,44px);border-left:1px solid rgba(27,26,68,.1);min-width:0;align-self:start;}
 
 .contact-card label,.contact-card legend {display:block;font-size:.85rem;font-weight:600;margin-bottom:8px;color:var(--navy);}
@@ -19,20 +15,20 @@
 .contact-card .form-pair {display:grid;grid-template-columns:1fr 1fr;gap:20px;}
 .contact-card .cf-field {min-width:0;}
 .contact-card input:not([type=radio]),.contact-card textarea {width:100%;height:54px;padding:0 16px;background:#fff;color:var(--navy);border:1px solid rgba(27,26,68,.22);border-radius:11px;font:inherit;font-size:1rem;transition:border-color .2s,box-shadow .2s;}
-.contact-card textarea {height:auto;min-height:140px;padding:14px 16px;resize:vertical;line-height:1.5;}
-.contact-card ::placeholder {color:rgba(27,26,68,.45);}
-.contact-card input:not([type=radio]):hover,.contact-card textarea:hover {border-color:rgba(27,26,68,.45);}
+.contact-card textarea {height:auto;min-height:120px;padding:14px 16px;resize:vertical;line-height:1.5;}
+.contact-card ::placeholder {color:rgba(27,26,68,.65);}
+.contact-card input:not([type=radio]):hover,.contact-card textarea:hover {border-color:rgba(27,26,68,.65);}
 .contact-card input:not([type=radio]):focus-visible,.contact-card textarea:focus-visible {outline:0;border-color:var(--navy);box-shadow:0 0 0 3px rgba(213,166,74,.45);}
 
-.cf-options {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-.contact-card .cf-option {position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;margin:0!important;padding:10px 12px;text-align:center;font-size:.88rem!important;font-weight:500!important;line-height:1.3;background:#fff;border:1px solid rgba(27,26,68,.22);border-radius:11px;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s;}
+.cf-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.contact-card .cf-option {position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;margin:0!important;padding:10px 12px;text-align:center;font-size:.88rem!important;font-weight:500!important;line-height:1.3;background:#fff;border:1px solid rgba(27,26,68,.22);border-radius:11px;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s;}
 .cf-option:hover {border-color:rgba(27,26,68,.5);}
 .cf-option input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
 .cf-option:has(input:checked) {background:#ece8f2;border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);font-weight:600!important;}
 .cf-option:has(input:focus-visible) {box-shadow:0 0 0 3px rgba(213,166,74,.6);border-color:var(--navy);}
 
 .contact-hero-lead,.contact-hero-note {white-space:pre-line;}
-.cf-submit {justify-self:start;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:240px;height:60px;padding:0 40px;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:11px;font:inherit;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 10px 22px -10px rgba(27,26,68,.55);transition:background .2s,transform .2s,box-shadow .2s;}
+.cf-submit {justify-self:start;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:min(100%,240px);height:60px;padding:0 40px;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:11px;font:inherit;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 10px 22px -10px rgba(27,26,68,.55);transition:background .2s,transform .2s,box-shadow .2s;}
 .cf-submit svg {transition:transform .2s;}
 .cf-submit:hover:not(:disabled) svg {transform:translateX(4px);}
 .cf-submit:active:not(:disabled) {transform:translateY(1px);box-shadow:0 4px 10px -6px rgba(27,26,68,.55);}
@@ -62,7 +58,7 @@ a.contact-channel:hover .cc-arrow,button.contact-channel:hover .cc-arrow {opacit
   .contact-alt {border-left:0;border-top:1px solid rgba(27,26,68,.1);}
 }
 @media (max-width:640px) {
-  .contact-card .form-pair {grid-template-columns:1fr;gap:22px;}
+  .contact-card .form-pair {grid-template-columns:1fr;gap:18px;}
   .cf-options {grid-template-columns:1fr;}
   .cf-option {justify-content:flex-start;text-align:left;padding-inline:16px;}
   .cf-submit {width:100%;justify-self:stretch;}
@@ -72,4 +68,104 @@ a.contact-channel:hover .cc-arrow,button.contact-channel:hover .cc-arrow {opacit
 @media (prefers-reduced-motion:reduce) {
   .cf-submit,.contact-channel,.cf-option {transition:none;}
   .cf-submit:hover:not(:disabled),a.contact-channel:hover,button.contact-channel:hover {transform:none;}
+}
+
+/* ── /contacto · rediseño visual (solo fondos, movimiento y umbral; textos, campos y estructura intactos) ───────────────
+   Mismo lenguaje que /articulos, Ejecutivos y Comunidad: la apertura sube por detrás de la cápsula del navbar, lleva anillos
+   dorados con puntos en órbita y luz lavanda, y el formulario entra como una cúpula en lugar de un corte recto. */
+.contact-hero,.contact-section {--dome-h:clamp(40px,6.5vw,116px);}
+.contact-hero {
+  position:relative;
+  isolation:isolate;
+  overflow:clip;
+  margin-top:calc(-1 * var(--header-space,0px));
+  padding-top:calc(var(--header-space,94px) + clamp(28px,5vh,56px));
+  padding-bottom:calc(var(--dome-h) + clamp(30px,4vw,60px));
+  background:
+    radial-gradient(circle closest-side at 2% 108%,transparent 0 58%,rgba(213,166,74,.34) 58.2%,transparent 58.6%,transparent 78%,rgba(93,92,134,.18) 78.2%,transparent 78.6%,transparent 99.4%,rgba(213,166,74,.22) 99.6%,transparent 100%) 0 100%/min(680px,120vw) min(680px,120vw) no-repeat,
+    radial-gradient(ellipse 46% 80% at 82% 46%,rgba(255,255,255,.82) 0,rgba(255,255,255,0) 72%),
+    radial-gradient(ellipse 52% 46% at 8% 100%,rgba(213,166,74,.2) 0,rgba(213,166,74,0) 72%),
+    radial-gradient(ellipse 60% 70% at 100% 0%,rgba(93,92,134,.2) 0,rgba(93,92,134,0) 66%),
+    linear-gradient(180deg,#e3deef 0%,#e9e5f0 52%,#efecf5 100%);
+}
+/* Anillos concéntricos (el elemento decorativo que ya existía) y, sobre la misma geometría, los puntos en órbita. */
+.contact-hero-lines,.contact-hero::before {
+  position:absolute;
+  z-index:-1;
+  top:50%;
+  right:calc(-1 * clamp(60px,9vw,160px));
+  width:clamp(320px,42vw,640px);
+  aspect-ratio:1;
+  margin-top:calc(var(--header-space,94px) / 2 - var(--dome-h) / 2);
+  translate:0 -50%;
+  border-radius:50%;
+  pointer-events:none;
+}
+.contact-hero-lines {
+  opacity:1;
+  background:
+    radial-gradient(circle closest-side,transparent 0 34%,rgba(213,166,74,.3) 34.2%,transparent 34.6%,transparent 55%,rgba(93,92,134,.22) 55.2%,transparent 55.6%,transparent 76%,rgba(213,166,74,.38) 76.2%,transparent 76.6%,transparent 99.3%,rgba(93,92,134,.18) 99.5%,transparent 100%),
+    radial-gradient(circle closest-side,rgba(255,255,255,.55) 0,rgba(255,255,255,.18) 34%,rgba(255,255,255,0) 76%);
+}
+.contact-hero::before {
+  content:'';
+  background:
+    radial-gradient(circle 6px at 50% 12%,var(--gold) 0 4px,rgba(213,166,74,.25) 5px,transparent 6px),
+    radial-gradient(circle 5px at 50% 0.4%,var(--navy) 0 3px,rgba(27,26,68,.18) 4px,transparent 5px),
+    radial-gradient(circle 4px at 8% 62%,var(--gold-deep) 0 2.5px,transparent 3.5px);
+}
+/* Luz blanca que respira detrás del título. */
+.contact-hero-inner::before {
+  content:'';
+  position:absolute;
+  z-index:-1;
+  left:-6%;
+  top:-14%;
+  width:min(620px,70%);
+  aspect-ratio:1.4;
+  border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(255,255,255,0));
+  pointer-events:none;
+}
+
+/* Umbral: el formulario sube sobre el hero con una cúpula y un filete dorado que la recorre. La tarjeta ya no cruza el corte. */
+.contact-section {
+  position:relative;
+  z-index:1;
+  margin-top:calc(-1 * var(--dome-h));
+  padding-top:calc(var(--dome-h) * .5 + clamp(12px,2vw,28px));
+  padding-bottom:clamp(56px,7vw,96px);
+  border-top:1px solid rgba(213,166,74,.55);
+  border-top-left-radius:50% var(--dome-h);
+  border-top-right-radius:50% var(--dome-h);
+  box-shadow:0 -22px 50px -34px rgba(27,26,68,.5);
+  background:
+    radial-gradient(ellipse 60% 30% at 50% 0%,rgba(233,229,240,.95) 0,rgba(233,229,240,0) 100%),
+    radial-gradient(ellipse 50% 26% at 0% 100%,rgba(233,229,240,.8) 0,rgba(233,229,240,0) 100%),
+    linear-gradient(180deg,var(--white) 0%,var(--ivory) 40%,#f1eef5 100%);
+}
+.contact-section .contact-card {margin-top:0;}
+
+@media(max-width:800px){
+  .contact-hero {padding-top:calc(var(--header-space,84px) + 24px);}
+  .contact-hero-lines,.contact-hero::before {width:clamp(280px,88vw,420px);top:auto;bottom:calc(var(--dome-h) * .3);margin-top:0;translate:0 0;right:-34vw;}
+  .contact-hero-lines {opacity:.45;}
+  .contact-hero::before {display:none;}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .contact-hero-inner>* {animation:contact-rise .9s var(--c-ease) both;}
+  .contact-hero-inner>:nth-child(1) {animation-delay:.05s;}
+  .contact-hero-inner>:nth-child(2) {animation-delay:.18s;}
+  .contact-hero-inner>:nth-child(3) {animation-delay:.34s;}
+  .contact-hero-lines {animation:contact-fade 1.4s .1s ease-out backwards,contact-breathe 14s 1.5s ease-in-out infinite alternate;}
+  .contact-hero::before {animation:contact-fade 1.4s .3s ease-out backwards,contact-orbit 120s linear infinite;}
+  .contact-hero-inner::before {animation:contact-glow 11s ease-in-out infinite alternate;}
+  /* «backwards»: al terminar no retiene el transform. */
+  .contact-card {animation:contact-rise 1s .25s var(--c-ease) backwards;}
+  @keyframes contact-rise {from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes contact-fade {from{opacity:0}to{opacity:1}}
+  @keyframes contact-breathe {from{scale:1}to{scale:1.045}}
+  @keyframes contact-orbit {to{rotate:360deg}}
+  @keyframes contact-glow {from{opacity:.55;transform:translate3d(0,0,0)}to{opacity:1;transform:translate3d(5%,6%,0)}}
 }

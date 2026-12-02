@@ -1,5 +1,8 @@
 .home {
   --home-max: 1240px;
+  /* Altura de la cúpula de los umbrales (Sobre mí, Contacto) y separación de su eco dorado. */
+  --dome: clamp(44px, 7vw, 124px);
+  --threshold-gap: clamp(12px, 1.4vw, 22px);
   overflow: clip;
   background: var(--ivory);
   color: var(--navy);
@@ -105,16 +108,9 @@
 }
 
 .hero h1 em {
-  margin-top: .2em;
-  margin-left: 0px;
+  margin-top: .04em;
   color: var(--gold);
-  font-size: .78em;
   font-weight: 500;
-  line-height: 1;
-}
-
-.hero h1 em+em {
-  margin-top: .0em;
 }
 
 .heroIntro {
@@ -135,31 +131,6 @@
   max-width: clamp(400px, 24vw, 440px);
 }
 
-.heroAction {
-  margin-top: 22px;
-}
-
-.heroAction :global(.editorial-button) {
-  min-width: 208px;
-  justify-content: space-between;
-  padding: 14px 20px;
-  border-color: rgba(247, 245, 240, .48);
-  background: var(--navy);
-  color: var(--ivory);
-}
-
-.heroAction :global(.editorial-button)::after {
-  content: '→';
-  margin-left: 18px;
-  font-size: 1rem;
-  font-weight: 400;
-  transition: transform .25s var(--c-ease);
-}
-
-.heroAction :global(.editorial-button):hover::after {
-  transform: translateX(4px);
-}
-
 @media (min-width: 801px) {
   .heroCopy {
     padding-top: clamp(235px, calc(20vh + 80px), 290px);
@@ -171,314 +142,9 @@
   }
 }
 
-.trajectory {
-  background: var(--ivory);
-}
-
-.trajectoryGrid {
-  display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
-  gap: clamp(64px, 4.5vw, 76px);
-  align-items: start;
-  width: min(1080px, calc(100% - var(--c-gutter) * 2));
-}
-
-.trajectoryVisual {
-  margin-top: clamp(-44px, -2.7vw, -36px);
-  transform: translateX(15%);
-}
-
-.mobileExperience {
-  display: none;
-}
-
-.metric {
-  display: block;
-}
-
-.metric strong {
-  display: block;
-  color: var(--gold-deep);
-  font-family: var(--c-serif);
-  font-size: clamp(9.4rem, 11.6vw, 11.25rem);
-  font-weight: 500;
-  letter-spacing: -.085em;
-  line-height: .7;
-  white-space: nowrap;
-}
-
-.metric strong span {
-  position: relative;
-  top: -.72em;
-  margin-left: .03em;
-  font-size: .3em;
-  letter-spacing: -.04em;
-}
-
-.metric p {
-  margin-top: clamp(12px, 1.1vw, 18px);
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .15em;
-  line-height: 1.45;
-  text-transform: uppercase;
-}
-
-.trajectoryTitle h2 {
-  max-width: 660px;
-}
-
-.trajectoryNarrative {
-  min-width: 0;
-}
-
-.companyRail {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: clamp(38px, 4vw, 58px);
-}
-
-.companyRail>span,
-.companyRail small {
-  font-size: .65rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: var(--fg-soft);
-}
-
-.companyRail strong {
-  display: none;
-}
-
-.companyRail .desktopLogos {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 24px;
-  align-items: center;
-  justify-content: flex-start;
-  max-width: 100%;
-  margin-top: 2px;
-}
-
-.companyRail .desktopLogos img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-}
-
-.companyRail .desktopLogos .diageoLogo {
-  width: 92px;
-  height: auto;
-  max-width: 92px;
-}
-
-.companyRail .desktopLogos .kraftLogo {
-  width: 72px;
-  height: auto;
-  max-width: 72px;
-}
-
-.companyRail .desktopAmp {
-  display: none;
-}
-
-.companyRail small {
-  max-width: none;
-  margin-top: 10px;
-  display: block;
-  line-height: 1.5;
-}
-
-.companyRail .mobileRegionalLine {
-  white-space: nowrap;
-}
-
-.story {
-  max-width: 720px;
-  margin-top: clamp(28px, 3vw, 40px);
-  color: var(--fg-soft);
-}
-
-.story p {
-  font-size: clamp(.95rem, 1.1vw, 1.05rem);
-  line-height: 1.62;
-  text-wrap: pretty;
-}
-
-.story p+p {
-  margin-top: 16px;
-}
-
-.storyLead {
-  max-width: 31ch;
-  margin-bottom: clamp(24px, 2.6vw, 34px);
-  color: var(--navy) !important;
-  font-family: var(--c-serif);
-  font-size: clamp(1.6rem, 2vw, 2rem) !important;
-  line-height: 1.24 !important;
-}
-
-.services {
-  background: var(--white);
-}
-
-.servicesHead {
-  display: flex;
-  justify-content: space-between;
-  gap: 40px;
-  align-items: end;
-  margin-bottom: 28px;
-}
-
-.serviceGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--navy);
-  border-bottom: 1px solid var(--navy);
-}
-
-.serviceCard {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 17px clamp(22px, 1.8vw, 26px) 19px;
-  transition: background .35s var(--c-ease), transform .35s var(--c-ease);
-}
-
-.serviceCard+.serviceCard {
-  border-left: 1px solid var(--rule);
-}
-
-.serviceCard:hover {
-  z-index: 2;
-  background: var(--lavender);
-  transform: translateY(-7px);
-}
-
-.cardNumber {
-  color: var(--gold-deep);
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .13em;
-}
-
-.cardEyebrow {
-  margin-top: 22px;
-  color: var(--fg-soft);
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.serviceCard h3 {
-  margin-top: 10px;
-  font-family: var(--c-serif);
-  font-size: clamp(1.45rem, 1.5vw, 1.7rem);
-  font-weight: 500;
-  letter-spacing: -.025em;
-  line-height: 1.03;
-}
-
-.serviceCard h3 a {
-  text-decoration: none;
-}
-
-.serviceCard h3 a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-.cardCopy {
-  margin-top: 12px;
-  color: var(--fg-soft);
-  font-size: 1rem;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.cardLink {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 14px;
-  color: var(--navy);
-  font-size: .78rem;
-  font-weight: 750;
-  letter-spacing: .1em;
-  text-decoration: none;
-  text-transform: uppercase;
-}
-
-.cardLink span {
-  transition: transform .25s var(--c-ease);
-}
-
-.cardLink:hover {
-  color: var(--gold-deep);
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
-.cardLink:hover span {
-  transform: translate(2px, -2px);
-}
-
 @media (min-width: 1800px) {
   .heroCopy {
     margin-left: max(var(--c-gutter), calc((100vw - var(--home-max)) / 2));
-  }
-}
-
-.servicesAction {
-  display: grid;
-  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
-  gap: 40px;
-  align-items: center;
-  margin-top: 36px;
-  text-align: right;
-}
-
-.servicesAction > :last-child {
-  justify-self: end;
-}
-
-.servicesCloseCopy {
-  text-align: left;
-}
-
-.servicesCloseTitle {
-  max-width: 640px;
-  color: var(--navy);
-  font-family: var(--c-serif);
-  font-size: clamp(1.7rem, 2.2vw, 2.1rem);
-  font-weight: 500;
-  letter-spacing: -.02em;
-  line-height: 1.12;
-  text-wrap: balance;
-}
-
-.servicesCloseText {
-  max-width: 560px;
-  margin-top: 14px;
-  color: var(--fg-soft);
-  font-size: 1rem;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-@media (min-width: 801px) {
-  .servicesCloseText {
-    max-width: 36ch;
   }
 }
 
@@ -510,14 +176,6 @@
 .approachArcsLeft { top: 39%; left: calc(clamp(390px, 42vw, 720px) * -.72); }
 .approachArcsRight { right: calc(clamp(390px, 42vw, 720px) * -.32); bottom: calc(clamp(390px, 42vw, 720px) * -.53); }
 
-.approachGrid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(390px, .88fr);
-  gap: clamp(38px, 4vw, 58px) clamp(60px, 6.5vw, 104px);
-}
-
 .darkKicker {
   color: var(--gold);
 }
@@ -528,99 +186,6 @@
   color: var(--ivory);
   font-size: clamp(3rem, 4vw, 4.65rem);
   line-height: .96;
-}
-
-.approach h2 span { display: block; white-space: nowrap; }
-
-.approachCopy {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  max-width: 600px;
-  padding-left: clamp(42px, 4vw, 64px);
-  border-left: 2px solid var(--gold);
-  color: rgba(247, 245, 240, .76);
-}
-
-.approachCopy p {
-  font-size: clamp(.98rem, 1.15vw, 1.13rem);
-  line-height: 1.55;
-}
-
-.approachCopy p+p {
-  margin-top: clamp(16px, 1.7vw, 25px);
-}
-
-.pillars {
-  --pillar-gap: clamp(18px, 2vw, 28px);
-  --pillar-icon-size: clamp(36px, 2.6vw, 42px);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--pillar-gap);
-  margin-top: clamp(38px, 3.4vw, 50px);
-}
-
-.pillars li {
-  position: relative;
-  min-width: 0;
-  text-align: left;
-}
-
-.pillars li:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  top: 19px;
-  left: calc(var(--pillar-icon-size) + 12px);
-  width: calc(100% + var(--pillar-gap) - var(--pillar-icon-size) - 24px);
-  height: 1px;
-  background: rgba(201, 168, 91, .55);
-}
-
-.pillarIcon {
-  display: grid;
-  width: var(--pillar-icon-size);
-  aspect-ratio: 1;
-  place-items: center;
-  color: var(--gold);
-}
-
-.pillarIcon svg { width: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-.pillarCopy { margin-left: calc(var(--pillar-icon-size) / 2 - 6px); }
-
-.pillarCopy span {
-  display: block;
-  margin-top: 12px;
-  color: var(--gold);
-  font-family: var(--c-sans);
-  font-size: .66rem;
-  font-weight: 700;
-  letter-spacing: .18em;
-}
-
-.pillarCopy h3 { margin-top: 7px; color: var(--ivory); font-family: var(--c-serif); font-size: clamp(1.125rem, 1.25vw, 1.25rem); font-weight: 500; line-height: 1.05; }
-.pillarCopy p { max-width: 22ch; margin: 9px 0 0; color: rgba(247, 245, 240, .75); font-size: clamp(.8125rem, .86vw, .875rem); line-height: 1.5; }
-
-.approachQuote {
-  grid-column: 1 / -1;
-  width: min(100%, 960px);
-  max-width: none;
-  margin-top: 0;
-  padding-left: clamp(28px, 4vw, 60px);
-  border-left: 3px solid var(--gold);
-  color: var(--gold);
-  font-family: var(--c-serif);
-  font-size: clamp(1.35rem, 1.7vw, 1.7rem);
-  line-height: 1.22;
-  text-wrap: balance;
-}
-
-@media (max-width: 1100px) {
-  .approachGrid { grid-template-columns: 1fr; }
-  .approach h2 span { white-space: normal; }
-  .approachCopy { display: block; max-width: 720px; padding-top: 28px; padding-left: 0; border-top: 1px solid var(--gold); border-left: 0; }
-  .pillars { max-width: 760px; }
 }
 
 .testimonials {
@@ -725,6 +290,27 @@
   font-size: .75rem;
 }
 
+/* Etiqueta del acompañamiento recibido: texto secundario bajo el cargo, con un filete dorado. */
+.programLabel {
+  display: block;
+  margin-top: 6px;
+  color: var(--gold-deep);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  line-height: 1.35;
+}
+
+.programLabel::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  margin-right: 8px;
+  background: currentColor;
+  vertical-align: middle;
+}
+
 .testimonialCard blockquote {
   margin: 0;
   font-family: var(--c-serif);
@@ -802,14 +388,6 @@ a.linkedinSource:focus-visible,
   border-top: 1px solid var(--gold);
 }
 
-.closingEyebrow {
-  margin: 0 0 13px;
-  color: var(--gold-deep);
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .13em;
-}
-
 .closingCopy h3 {
   max-width: 700px;
   margin: 0;
@@ -818,14 +396,6 @@ a.linkedinSource:focus-visible,
   font-weight: 500;
   line-height: 1.05;
   text-wrap: balance;
-}
-
-.closingDescription {
-  max-width: 58ch;
-  margin: 17px 0 0;
-  color: var(--fg-soft);
-  font-size: .92rem;
-  line-height: 1.6;
 }
 
 .closingLink {
@@ -1005,13 +575,14 @@ a.linkedinSource:focus-visible,
 }
 
 .contact :global(.editorial-button) {
-  background: var(--navy);
-  color: var(--ivory);
-}
-
-.contact :global(.editorial-button:hover) {
-  background: var(--navy);
-  color: #fff;
+  --btn-bg:var(--navy);
+  --btn-fg:var(--ivory);
+  --btn-border:var(--navy);
+  --btn-chip:var(--gold);
+  --btn-fill:var(--gold);
+  --btn-fill-fg:var(--navy);
+  --btn-fill-chip:var(--navy);
+  --btn-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1a44' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");--btn-fill-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f7f5f0' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
 }
 
 @media (min-width: 1051px) {
@@ -1029,11 +600,6 @@ a.linkedinSource:focus-visible,
 
   .hero h1 {
     font-size: clamp(3.25rem, 5.6vw, 4.5rem);
-  }
-
-  .serviceCard {
-    min-height: 455px;
-    padding-inline: 24px;
   }
 }
 
@@ -1083,102 +649,9 @@ a.linkedinSource:focus-visible,
     max-width: 620px;
   }
 
-  .trajectoryGrid {
-    grid-template-columns: 1fr;
-    gap: 0;
-    width: min(var(--home-max), calc(100% - var(--c-gutter) * 2));
-  }
-
-  .trajectoryVisual {
-    order: 2;
-    margin-top: 28px;
-    transform: none;
-  }
-
-  .trajectoryNarrative {
-    display: contents;
-  }
-
-  .trajectoryTitle {
-    order: 1;
-  }
-
-  .story {
-    order: 3;
-  }
-
-  .metric strong {
-    font-size: clamp(7.8rem, 21vw, 10rem);
-  }
-
-  .companyRail {
-    margin-top: 0;
-  }
-
-  .serviceGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .serviceCard {
-    min-height: 0;
-    padding: 22px 4px 20px;
-  }
-
-  .serviceCard+.serviceCard {
-    border-top: 1px solid var(--rule);
-    border-left: 0;
-  }
-
-  .servicesAction {
-    display: block;
-    margin-top: 0;
-    padding-top: 22px;
-    border-top: 1px solid var(--gold);
-    text-align: left;
-  }
-
-  .servicesCloseText {
-    margin-bottom: 26px;
-  }
-
-  .services { padding-bottom: calc(var(--c-pad) + 18px); }
-
-  .cardEyebrow {
-    margin-top: 12px;
-  }
-
-  .cardLink {
-    margin-top: 8px;
-    min-height: 42px;
-    align-items: center;
-    padding-top: 6px;
-  }
-
-  .approachGrid,
   .testimonialsHead,
   .articlesIntro {
     grid-template-columns: 1fr;
-  }
-
-  .pillars {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    margin-top: 28px;
-  }
-
-  .approach h2 span { white-space: normal; }
-  .approachCopy { padding-top: 22px; padding-left: 0; border-top: 1px solid var(--gold); border-left: 0; }
-  .pillars li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; }
-  .pillarIcon { width: 40px; }
-  .pillars li { text-align: left; }
-  .pillarIcon { margin-inline: 0; }
-  .pillarCopy { margin-left: 0; }
-  .pillarCopy span { margin-top: 0; }
-  .pillarCopy p { margin-inline: 0; }
-  .pillars li:not(:last-child)::after { display: none; }
-
-  .approachQuote {
-    grid-column: 1;
   }
 
   .testimonialGrid {
@@ -1237,260 +710,8 @@ a.linkedinSource:focus-visible,
     line-height: 1;
   }
 
-  .hero {
-    min-height: 0;
-    padding-top: clamp(380px, calc(122vw - 40px), 480px);
-  }
-
-  .hero::before {
-    display: block;
-    inset: 0 auto auto 0;
-    width: 76%;
-    height: 165px;
-    background: radial-gradient(ellipse 100% 100% at left top, rgba(8, 9, 18, .68) 0%, rgba(8, 9, 18, .38) 43%, rgba(8, 9, 18, 0) 78%);
-    pointer-events: none;
-  }
-
-  .heroBackdrop {
-    height: min(150vw, 645px);
-    background-image: url('/assets/claudia-sanchez/claudia-bg-hero-mobile.png') !important;
-    background-position: center top;
-    background-size: 145% auto;
-  }
-
-  .heroCopy {
-    padding: 0 20px 64px;
-  }
-
-  .hero h1 {
-    max-width: 360px;
-    font-size: clamp(2.5rem, 11vw, 3rem);
-    line-height: .9;
-  }
-
-  .hero h1 em {
-    margin-left: 0;
-    font-size: .84em;
-    line-height: .98;
-  }
-
-  .heroIntro {
-    gap: 11px;
-    max-width: 320px;
-    margin-top: 24px;
-  }
-
-  .heroIntro p {
-    font-size: clamp(.82rem, 3.55vw, .91rem);
-    line-height: 1.43;
-  }
-
-  .heroAction {
-    margin-top: 28px;
-  }
-
-  .heroAction :global(.editorial-button) {
-    min-height: 44px;
-    padding-block: 10px;
-  }
-
-  .trajectory {
-    padding-top: 80px;
-  }
-
-  .trajectoryVisual {
-    display: none;
-  }
-
-  .mobileExperience {
-    display: block;
-    order: 1;
-  }
-
-  .mobileExperienceHead {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 24px;
-    align-items: center;
-    margin-bottom: 32px;
-  }
-
-  .mobileExperienceHead p {
-    color: var(--navy);
-    font-size: .67rem;
-    font-weight: 750;
-    letter-spacing: .15em;
-    line-height: 1.42;
-    text-transform: uppercase;
-  }
-
-  .mobileExperienceHead span {
-    height: 1px;
-    background: var(--gold);
-  }
-
-  .experiencePath {
-    position: relative;
-    display: grid;
-    gap: 26px;
-    margin: 0 0 18px;
-    padding: 0;
-    list-style: none;
-  }
-
-  /* Línea del recorrido: baja por los hitos y se desvanece hacia el título */
-  .experiencePath::before {
-    position: absolute;
-    top: 0;
-    bottom: -30px;
-    left: 3px;
-    width: 1px;
-    background: linear-gradient(to bottom, var(--gold) 0%, var(--gold) 72%, transparent 100%);
-    content: "";
-  }
-
-  .pathStep {
-    position: relative;
-    display: grid;
-    grid-template-columns: 7px minmax(0, 1fr);
-    column-gap: 24px;
-    row-gap: 10px;
-    align-items: center;
-  }
-
-  .pathStep:first-child {
-    padding-top: 6px;
-  }
-
-  .pathNode {
-    grid-column: 1;
-    grid-row: 1;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 0 5px var(--ivory);
-  }
-
-  .pathStep:first-child .pathNode {
-    background: var(--gold-deep);
-  }
-
-  .pathStep > :not(.pathNode) {
-    grid-column: 2;
-  }
-
-  .pathStep > p {
-    max-width: 40ch;
-    color: var(--navy);
-    font-size: clamp(.6rem, 2.6vw, .68rem);
-    font-weight: 700;
-    letter-spacing: .16em;
-    line-height: 1.6;
-    opacity: .78;
-    text-transform: uppercase;
-  }
-
-  .pathMetric {
-    color: var(--gold-deep);
-    font-family: var(--c-serif);
-    font-size: clamp(3.8rem, 18vw, 4.6rem);
-    font-weight: 500;
-    letter-spacing: -.07em;
-    line-height: .8;
-    white-space: nowrap;
-  }
-
-  @supports (text-box: trim-both cap alphabetic) {
-    .pathMetric {
-      display: block;
-      line-height: 1;
-      text-box: trim-both cap alphabetic;
-    }
-  }
-
-  .pathMetric span {
-    position: relative;
-    top: -.62em;
-    margin-left: .06em;
-    font-size: .36em;
-    letter-spacing: 0;
-  }
-
-  .pathLogos {
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    justify-content: flex-start;
-  }
-
-  .pathLogos img {
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-  }
-
-  .diageoLogo {
-    height: clamp(16px, 4.6vw, 19px);
-  }
-
-  .kraftLogo {
-    height: clamp(24px, 6.6vw, 27px);
-  }
-
-  .pathAmp {
-    color: var(--gold-deep);
-    font-family: var(--c-serif);
-    font-size: 1.35rem;
-    font-style: italic;
-    line-height: 1;
-  }
-
-  .pathStep > p > span {
-    display: block;
-  }
-
-  .trajectoryTitle {
-    order: 2;
-    margin-top: 18px;
-  }
-
-  .story {
-    order: 3;
-    margin-top: 34px;
-  }
-
-  .storyLead {
-    margin-bottom: 18px;
-    font-size: 1.45rem !important;
-  }
-
-  .servicesHead {
-    align-items: start;
-    margin-bottom: 25px;
-  }
-
-
-  .serviceGrid { border-bottom: 0; }
-
   .approachArcsLeft { display: none; }
   .approachArcsRight { right: -300px; bottom: -300px; }
-
-  .pillars li { grid-template-columns: 48px auto minmax(0, 1fr); column-gap: 9px; row-gap: 11px; align-items: center; }
-  .pillars li+li { padding-top: 15px; border-top: 1px solid rgba(201, 168, 91, .22); }
-  .pillars li:first-child { padding-top: 26px; border-top: 1px solid var(--gold); }
-  .pillarIcon { grid-row: 1 / 3; width: 44px; }
-  .pillarIcon svg { stroke-width: 1.5; }
-  .pillarCopy { display: contents; }
-  .pillarCopy span { grid-column: 2; grid-row: 1; font-size: .88rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .pillarCopy h3 { grid-column: 3; grid-row: 1; margin-top: 0; font-size: 1.4rem; font-weight: 600; }
-  .pillarCopy p { grid-column: 2 / -1; grid-row: 2; max-width: none; margin-top: 0; text-wrap: balance; }
-  .pillars { gap: 15px; margin-top: 36px; }
-  .approachGrid { row-gap: 15px; }
-  .approachQuote { margin-top: 23px; }
-  .approachCopy { margin-top: 0; padding-top: 21px; border-top: 0; }
-  .approachCopy p { line-height: 1.5; }
-  .approachCopy p+p { margin-top: 13px; }
 
   .testimonialsHead {
     margin-bottom: 34px;
@@ -1630,30 +851,1174 @@ a.linkedinSource:focus-visible,
   .heroBackdrop {
     transform: none !important;
   }
+}
 
-  .serviceCard:hover {
+/* ── Hero · antetítulo y dos acciones ─────────────────────────────── */
+.heroEyebrow {
+  margin-bottom: 22px;
+  color: var(--gold);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* Hero: botón principal dorado y secundario en contorno (variantes .is-gold e .is-outline del botón global). */
+.heroActions :global(.editorial-button) {
+  min-width: 208px;
+}
+
+.heroActions :global(.editorial-button):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ── Testimonios y artículos ──────────────────────────────────────── */
+.homeTestimonialsHead {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.articlesAction {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: center;
+}
+
+.newsletterLink {
+  display: inline-block;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--gold-deep);
+  color: var(--navy);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.newsletterLink:hover {
+  border-color: var(--navy);
+  color: var(--gold-deep);
+}
+
+.newsletterLink:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+
+@media (max-width: 520px) {
+  .articlesAction {
+    justify-content: space-between;
+  }
+}
+
+
+/* ── CTA final · descripción equilibrada y botón con su ancho natural ── */
+.homeContactContent {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.homeContactCopy {
+  max-width: 30rem;
+  text-wrap: balance;
+}
+
+@media (max-width: 1050px) {
+  .homeContactContent {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .homeContactContent > div:last-child {
+    justify-self: start;
+  }
+}
+
+/* ── Por qué conmigo · composición editorial ──────────────────────── */
+.why {
+  isolation: isolate;
+  /* clip (no hidden): recorta los arcos sin crear un contenedor de scroll, así el sticky de la introducción funciona. */
+  overflow: clip;
+  /* Abajo deja lugar al arco de «Sobre mí», que se levanta sobre esta sección. */
+  padding-block: clamp(88px, 8.5vw, 150px) calc(clamp(88px, 8.5vw, 150px) + var(--dome) + var(--threshold-gap));
+}
+
+/* Continúa la penumbra del hero para que la sección no entre con un corte seco. */
+.why::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: clamp(140px, 16vw, 260px);
+  background: linear-gradient(180deg, rgba(8, 8, 20, .55) 0%, rgba(8, 8, 20, 0) 100%);
+  pointer-events: none;
+}
+
+/* Profundidad: un resplandor dorado muy tenue detrás de las razones. */
+.why::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(55% 60% at 82% 38%, rgba(213, 166, 74, .085) 0%, rgba(213, 166, 74, 0) 70%);
+  pointer-events: none;
+}
+
+.why .approachArcs {
+  opacity: .62;
+}
+
+.whyLayout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(48px, 7vw, 132px);
+  align-items: start;
+}
+
+.whyIntro {
+  position: sticky;
+  top: clamp(56px, 10vh, 120px);
+}
+
+.why .whyTitle {
+  margin: 0;
+  color: var(--ivory);
+  font-size: clamp(3rem, 4.5vw, 5.4rem);
+  line-height: .96;
+  letter-spacing: -.035em;
+}
+
+.whyMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .14em;
+  margin-bottom: -.14em;
+}
+
+.whyMask > span {
+  display: block;
+}
+
+.whyLine {
+  display: block;
+  width: 72px;
+  height: 1px;
+  margin: clamp(26px, 2.4vw, 36px) 0;
+  background: var(--gold);
+}
+
+.whyLead {
+  max-width: 31ch;
+  color: rgba(247, 245, 240, .84);
+  font-family: var(--c-serif);
+  font-size: clamp(1.25rem, 1.55vw, 1.65rem);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.whyList {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.whyList::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(213, 166, 74, .32), rgba(213, 166, 74, .04));
+}
+
+.whyItem {
+  position: relative;
+}
+
+/* Filete de cada razón: una base tenue y el trazo dorado que se completa cuando la razón se enciende. */
+.whyRule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: rgba(213, 166, 74, .18);
+}
+
+.whyFill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--gold) 0%, rgba(213, 166, 74, .22) 100%);
+  transform-origin: left center;
+}
+
+.whyRow {
+  display: grid;
+  grid-template-columns: clamp(64px, 6.4vw, 116px) minmax(0, 1fr) auto;
+  gap: 0 clamp(18px, 2.2vw, 40px);
+  align-items: start;
+  padding-block: clamp(30px, 3vw, 44px);
+}
+
+/* Números editoriales: cursiva grande con trazo dorado; se rellenan cuando la razón se enciende. */
+.whyNumber {
+  color: var(--gold);
+  font-family: var(--c-serif);
+  font-size: clamp(2.5rem, 3.9vw, 4.6rem);
+  font-style: italic;
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -.03em;
+  line-height: .86;
+  -webkit-text-stroke: 1px rgba(213, 166, 74, .8);
+}
+
+.why .whyBody h3 {
+  max-width: 24ch;
+  color: var(--ivory);
+  font-family: var(--c-serif);
+  font-size: clamp(1.45rem, 1.85vw, 1.95rem);
+  font-weight: 500;
+  letter-spacing: -.015em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.whyBody p {
+  max-width: 46ch;
+  margin-top: 12px;
+  color: rgba(247, 245, 240, .68);
+  font-size: clamp(.95rem, 1vw, 1.03rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.whyIcon {
+  width: clamp(32px, 2.5vw, 42px);
+  margin-top: .2em;
+  color: var(--gold);
+  opacity: .78;
+}
+
+.whyIcon svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Desktop: más aire entre razones; la introducción fija acompaña mientras se recorren. */
+@media (min-width: 1101px) {
+  .whyRow {
+    padding-block: clamp(44px, 4.4vw, 76px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .whyLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(40px, 6vw, 56px);
+  }
+
+  .whyIntro {
+    position: static;
+  }
+
+  .whyLead {
+    max-width: 40ch;
+  }
+}
+
+@media (max-width: 520px) {
+  .why {
+    padding-block: 64px calc(64px + var(--dome) + var(--threshold-gap));
+  }
+
+  .whyRow {
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    gap: 0 14px;
+    padding-block: 26px;
+  }
+
+  .whyNumber {
+    font-size: 2.35rem;
+  }
+
+  .whyIcon {
+    width: 28px;
+  }
+
+  .whyLead {
+    font-size: 1.2rem;
+  }
+}
+
+/* ── Sobre mí · retrato en arco, relato y cifras de trayectoria ────── */
+.about {
+  position: relative;
+  /* Por encima de «Por qué conmigo»: el arco del umbral se levanta sobre su borde inferior. */
+  z-index: 2;
+  background: var(--ivory);
+  padding-block: clamp(72px, 7vw, 112px);
+}
+
+@media (min-width: 1101px) {
+  .about {
+    padding-block: clamp(56px, 7.5vh, 104px) clamp(88px, 10vh, 132px);
+  }
+}
+
+/* Umbral: arco de marfil que sube desde la sección y, encima, su eco en un trazo dorado (como el contorno del retrato). */
+.aboutThreshold {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 1px);
+  left: 0;
+  height: calc(var(--dome) + var(--threshold-gap));
+  transform-origin: center bottom;
+  pointer-events: none;
+}
+
+.aboutThreshold::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--dome);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: var(--ivory);
+}
+
+.aboutThresholdLine {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--dome);
+  border: 1px solid rgba(213, 166, 74, .62);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.aboutLayout {
+  --arch-offset: clamp(12px, 1.3vw, 20px);
+  --about-media: 368px;
+  display: grid;
+  grid-template-columns: minmax(0, 4.4fr) minmax(0, 6.6fr);
+  gap: clamp(44px, 6vw, 96px) clamp(48px, 6.5vw, 112px);
+  align-items: start;
+}
+
+/* Retrato con remate en arco, como el resto de la identidad; detrás, el mismo arco trazado en dorado. */
+.aboutMedia {
+  position: relative;
+  width: 100%;
+  max-width: var(--about-media);
+  margin-top: var(--arch-offset);
+  margin-left: var(--arch-offset);
+  justify-self: center;
+}
+
+.aboutArch {
+  position: absolute;
+  inset: calc(var(--arch-offset) * -1) var(--arch-offset) var(--arch-offset) calc(var(--arch-offset) * -1);
+  border: 1px solid rgba(133, 96, 29, .55);
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  pointer-events: none;
+}
+
+/* Proporción 4:5 con radio vertical del 40 %: la parte superior es un semicírculo exacto. */
+.aboutPhoto {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  background: var(--lavender);
+}
+
+/* El retrato acompaña la lectura: queda fijo, centrado en la pantalla, mientras avanzan el relato y las cifras. */
+@media (min-width: 761px) {
+  .aboutMedia {
+    position: sticky;
+    top: max(72px, calc(50vh - var(--about-media) * .625));
+  }
+}
+
+.aboutCopy {
+  min-width: 0;
+  max-width: 600px;
+}
+
+.about .aboutTitle {
+  max-width: 17ch;
+  font-family: var(--c-serif);
+  font-size: clamp(2.3rem, 1.3rem + 2.3vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.02;
+}
+
+/* Los párrafos como un único relato: poco aire entre ellos y el mismo tono. */
+.aboutStory {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(22px, 2vw, 28px);
+}
+
+.aboutStory p {
+  max-width: 58ch;
+  color: var(--fg-soft, #4a4973);
+  font-size: clamp(1rem, .95rem + .18vw, 1.08rem);
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+
+/* Credenciales: una nota al pie, más pequeña y en tono secundario, separada por un filete fino. */
+.aboutCredentials {
+  margin-top: clamp(20px, 1.8vw, 26px);
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  color: rgba(27, 26, 68, .68);
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+.aboutCredentials span {
+  display: inline-block;
+  text-wrap: balance;
+}
+
+/* Cifras de trayectoria: el último tramo del relato, con su antetítulo y su título propios. */
+.aboutStats {
+  margin-top: clamp(52px, 5.5vw, 80px);
+}
+
+.aboutStatsRule {
+  display: block;
+  width: 72px;
+  height: 1px;
+  margin-bottom: clamp(22px, 2.2vw, 30px);
+  background: var(--gold-deep);
+  transform-origin: left center;
+}
+
+.aboutStatsHead {
+  min-width: 0;
+}
+
+.about .aboutStatsTitle {
+  max-width: 24ch;
+  font-family: var(--c-serif);
+  font-size: clamp(1.5rem, 1.05rem + 1.1vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.aboutMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: clamp(26px, 2.6vw, 36px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aboutMetric {
+  min-width: 0;
+  padding: 2px clamp(14px, 1.8vw, 28px);
+}
+
+.aboutMetric:first-child {
+  padding-left: 0;
+}
+
+.aboutMetric + .aboutMetric {
+  border-left: 1px solid var(--rule);
+}
+
+.aboutMetric strong {
+  display: block;
+  color: var(--gold-deep);
+  font-family: var(--c-serif);
+  font-size: clamp(2.6rem, 3.5vw, 3.8rem);
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.045em;
+  line-height: .9;
+  white-space: nowrap;
+}
+
+.aboutMetric > span {
+  display: block;
+  max-width: 24ch;
+  margin-top: 12px;
+  color: var(--navy);
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Tablet: dos columnas más juntas y un retrato más contenido. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .aboutLayout {
+    --about-media: 280px;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    column-gap: clamp(36px, 4.5vw, 52px);
+  }
+}
+
+/* Hasta tablet, las cifras se leen en filas: número y etiqueta. */
+@media (max-width: 1100px) {
+  .aboutMetrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aboutMetric,
+  .aboutMetric:first-child {
+    display: grid;
+    grid-template-columns: minmax(104px, auto) minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    padding: 14px 0;
+  }
+
+  .aboutMetric + .aboutMetric {
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
+
+  .aboutMetric strong {
+    font-size: clamp(2.3rem, 5vw, 3rem);
+  }
+
+  .aboutMetric > span {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .aboutLayout {
+    --about-media: 280px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .aboutMedia {
+    justify-self: start;
+  }
+
+  .aboutCopy {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 520px) {
+  .about {
+    padding-block: 60px;
+  }
+
+  .aboutLayout {
+    --arch-offset: 11px;
+    --about-media: 236px;
+  }
+}
+
+/* ── ¿En qué momento estás? · mazo de situaciones ─────────────────── */
+/* Puente de color: entra en el marfil de «Sobre mí» y llega al lavanda de los testimonios. */
+.moments {
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--ivory) 10%, var(--lavender) 100%);
+  padding-block: clamp(128px, 12vw, 200px) clamp(96px, 9vw, 150px);
+}
+
+.momentsLayout {
+  --deck-top: clamp(84px, 14vh, 136px);
+  --deck-step: clamp(50px, 7.2vh, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(40px, 6vw, 104px);
+  align-items: start;
+}
+
+/* El título acompaña el recorrido de las seis situaciones. */
+.momentsIntro {
+  position: sticky;
+  top: var(--deck-top);
+}
+
+.moments .momentsTitle {
+  max-width: 8ch;
+  font-family: var(--c-serif);
+  font-size: clamp(3rem, 1.4rem + 3.8vw, 5.8rem);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: .96;
+  text-wrap: balance;
+}
+
+.momentsLine {
+  display: block;
+  width: 72px;
+  height: 1px;
+  margin-top: clamp(24px, 2.4vw, 34px);
+  background: var(--gold-deep);
+}
+
+.momentDeck {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2vw, 26px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.momentSlot {
+  min-width: 0;
+}
+
+/* Con movimiento, cada situación se apila sobre la anterior y deja a la vista su franja (número y programa).
+   Para que el mazo se vaya entero (sin replegarse), cada tarjeta reserva debajo el lugar de las franjas que la cubren,
+   más una pausa que sostiene el índice completo; la siguiente lo compensa con un margen negativo, así la distribución
+   no cambia. Sin movimiento: lista simple. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Recorrido por tarjeta: la separación es el tramo de scroll en que cada situación se lee sola. */
+  .momentDeck {
+    gap: clamp(170px, 36vh, 320px);
+  }
+
+  /* Elemento final del mazo: el último hueco sostiene el índice completo antes de que el mazo se vaya. */
+  .momentDeck::after {
+    content: '';
+    flex: none;
+    height: 1px;
+  }
+
+  .momentSlot {
+    position: sticky;
+    top: calc(var(--deck-top) + var(--i) * var(--deck-step));
+    margin-bottom: calc((var(--n) - 1 - var(--i)) * var(--deck-step));
+  }
+
+  .momentSlot + .momentSlot {
+    margin-top: calc((var(--n) - var(--i)) * var(--deck-step) * -1);
+  }
+}
+
+/* Cada tarjeta se tiñe un poco más de lavanda que la anterior: el color avanza con el recorrido. */
+.momentCard {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(210px, 30vh, 280px);
+  padding: 0 clamp(22px, 2.6vw, 40px) clamp(24px, 2.6vw, 38px);
+  border: 1px solid rgba(27, 26, 68, .1);
+  background: color-mix(in srgb, var(--white) calc(100% - var(--i) * 7%), var(--lavender));
+  box-shadow: 0 30px 60px -40px rgba(27, 26, 68, .38);
+  color: var(--navy);
+  text-decoration: none;
+  transform-origin: center top;
+  transition: border-color .35s var(--c-ease), background-color .35s var(--c-ease);
+}
+
+.momentHead {
+  display: flex;
+  min-height: var(--deck-step);
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 20px);
+  border-bottom: 1px solid rgba(27, 26, 68, .1);
+}
+
+.momentIndex {
+  flex: none;
+  min-width: 2ch;
+  color: var(--gold-deep);
+  font-family: var(--c-serif);
+  font-size: clamp(1.2rem, 1.35vw, 1.45rem);
+  font-style: italic;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+.momentLabel {
+  flex: 1;
+  min-width: 0;
+  color: var(--fg-soft);
+  font-size: .7rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  transition: color .3s var(--c-ease);
+}
+
+.momentArrow {
+  flex: none;
+  color: var(--gold-deep);
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform .3s var(--c-ease);
+}
+
+.momentQuote {
+  max-width: 30ch;
+  padding-top: clamp(20px, 2.4vw, 32px);
+  font-family: var(--c-serif);
+  font-size: clamp(1.4rem, .95rem + 1.45vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -.015em;
+  line-height: 1.16;
+  text-wrap: pretty;
+}
+
+.momentCard:hover {
+  border-color: rgba(133, 96, 29, .38);
+  background: var(--white);
+}
+
+.momentCard:hover .momentLabel {
+  color: var(--navy);
+}
+
+.momentCard:hover .momentArrow {
+  transform: translateX(6px);
+}
+
+.momentCard:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .momentsLayout {
+    --deck-top: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 48px);
+  }
+
+  .moments .momentsIntro {
+    position: relative;
+  }
+
+  .moments .momentsTitle {
+    max-width: 14ch;
+  }
+}
+
+@media (max-width: 520px) {
+  .moments {
+    padding-block: 112px 72px;
+  }
+
+  .momentsLayout {
+    --deck-step: 52px;
+  }
+
+  .momentCard {
+    min-height: 200px;
+    padding: 0 18px 22px;
+  }
+
+  .momentQuote {
+    padding-top: 18px;
+    font-size: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Lista simple: cada tarjeta mide lo que su contenido. */
+  .momentCard {
+    min-height: 0;
+  }
+
+  .momentCard,
+  .momentLabel,
+  .momentArrow {
+    transition: none;
+  }
+
+  .momentCard:hover .momentArrow {
     transform: none;
   }
 }
 
-@media (min-width: 1051px) {
-  .trajectoryVisual {
-    margin-top: 75px;
+/* ── Telón · el hero queda debajo mientras «Por qué conmigo» sube ──── */
+.opening {
+  position: relative;
+}
+
+.heroShade {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: var(--navy-deep, #12112f);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .opening > .hero {
+    position: sticky;
+    top: 0;
+    z-index: 0;
   }
 
-  .companyRail {
-    margin-top: 18px;
-  }
-
-  .companyRail::before {
-    content: "";
-    display: block;
-    width: 178px;
-    height: 1px;
-    margin-bottom: 14px;
-    background: var(--gold-deep);
-    opacity: .55;
+  .opening > .why {
+    z-index: 1;
+    box-shadow: 0 -30px 60px rgba(6, 6, 16, .3);
   }
 }
 
-.recommendationSentence { display: block; }
+/* ── Testimonios → Artículos · el lavanda vuelve al marfil sin corte ── */
+.homeTestimonials {
+  padding-block: clamp(128px, 11vw, 184px) clamp(128px, 12vw, 200px);
+  background: linear-gradient(180deg, var(--lavender) 0%, var(--lavender) 62%, var(--ivory) 100%);
+}
+
+.homeArticles {
+  padding-block: clamp(120px, 10vw, 170px) clamp(128px, 12vw, 200px);
+}
+
+@media (max-width: 800px) {
+  .homeTestimonials,
+  .homeArticles {
+    padding-block: 112px 96px;
+  }
+}
+
+/* ── Aperturas de capítulo · hilo dorado y título en dos tonos ─────── */
+.chapter {
+  position: relative;
+}
+
+/* El título de «¿En qué momento estás?» acompaña el mazo (también es apertura de capítulo). */
+.moments .momentsIntro {
+  position: sticky;
+}
+
+/* El hilo baja desde la sección anterior hasta el inicio del capítulo: lo marca sin cortar el fondo. */
+.thread {
+  position: absolute;
+  bottom: calc(100% + clamp(18px, 1.8vw, 26px));
+  left: 0;
+  width: 1px;
+  height: clamp(64px, 7vw, 112px);
+  background: linear-gradient(180deg, rgba(133, 96, 29, 0) 0%, var(--gold-deep) 100%);
+  pointer-events: none;
+}
+
+.titleMask {
+  display: block;
+  overflow: hidden;
+  padding: 0 .06em .14em;
+  margin: 0 -.06em -.14em;
+}
+
+.titleMask > span {
+  display: block;
+}
+
+/* Segunda parte del título en cursiva dorada, la firma tipográfica del hero. */
+.titleAccent {
+  color: var(--gold-deep);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.why .titleAccent {
+  color: var(--gold);
+}
+
+.chapter .chapterTitle {
+  max-width: 19ch;
+  font-size: clamp(2.6rem, 1.3rem + 2.8vw, 4.4rem);
+  line-height: .98;
+  letter-spacing: -.035em;
+}
+
+@media (min-width: 1101px) {
+  .homeTestimonialsHead .chapter .chapterTitle {
+    font-size: clamp(2.6rem, 1.3rem + 2.8vw, 4.4rem);
+  }
+}
+
+/* ── Contacto · último umbral: la foto se abre como un arco y termina en cúpula ── */
+.homeContact {
+  padding-top: calc(clamp(70px, 8vw, 105px) + var(--dome) * .5);
+  border-radius: 50% 50% 0 0 / var(--dome) var(--dome) 0 0;
+  background: var(--ivory);
+}
+
+@media (max-width: 520px) {
+  .homeContact {
+    padding-top: calc(50px + var(--dome) * .5);
+  }
+}
+
+/* ── Contacto · composición centrada bajo la cúpula ───────────────────
+   Título, texto y botón en un solo eje, debajo del arco: el hilo dorado baja hasta el título y la acción cierra la lectura. */
+.homeContact::before,
+.homeContact::after {
+  display: none;
+}
+
+/* Luz suave detrás del texto para que se lea sobre la fotografía. */
+.homeContact .contactBackdrop::after {
+  background: radial-gradient(62% 58% at 50% 54%, rgba(255, 252, 246, .5) 0%, rgba(255, 252, 246, .14) 72%);
+}
+
+.homeContact .contactInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+
+.homeContact .contactMark {
+  display: block;
+  width: 1px;
+  height: clamp(48px, 5.5vw, 88px);
+  margin-bottom: clamp(18px, 1.8vw, 26px);
+  padding: 0;
+  border: 0;
+  background: linear-gradient(180deg, rgba(133, 96, 29, 0) 0%, var(--gold-deep) 100%);
+}
+
+.homeContact .homeContactContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 940px;
+  /* Sin la separación de la versión en grilla: los espacios los marcan solo los márgenes de abajo. */
+  gap: 0;
+}
+
+.homeContact h2 {
+  left: 0;
+  max-width: none;
+  font-size: clamp(2.3rem, 1.1rem + 3.9vw, 5.2rem);
+  line-height: 1;
+}
+
+/* Segunda parte del título en su propia línea, como en el hero. */
+.homeContact h2 .titleAccent {
+  display: block;
+}
+
+.homeContact .homeContactCopy {
+  left: 0;
+  max-width: 50ch;
+  margin-top: clamp(24px, 2.4vw, 32px);
+  font-size: clamp(.98rem, .94rem + .2vw, 1.08rem);
+  line-height: 1.6;
+}
+
+.homeContact .homeContactContent > div:last-child {
+  margin-top: clamp(32px, 3.2vw, 44px);
+}
+
+/* Botón claro sobre la fotografía: borde y círculo navy; al pasar el cursor se llena de navy desde el círculo. */
+.homeContact :global(.editorial-button) {
+  --btn-bg: rgba(255, 252, 246, .84);
+  --btn-fg: var(--navy);
+  --btn-border: rgba(27, 26, 68, .42);
+  --btn-chip: var(--navy);
+  --btn-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f7f5f0' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  --btn-fill: var(--navy);
+  --btn-fill-fg: var(--ivory);
+  --btn-fill-chip: var(--gold);
+  --btn-fill-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1a44' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 16px 34px -26px rgba(27, 26, 68, .6);
+}
+
+/* ── Hero en celulares (≤520 px) ──────────────────────────────────────
+   Ocupa la primera pantalla: el texto y los dos botones quedan abajo, siempre visibles, y la foto llena lo que queda.
+   Tamaños y espacios se ajustan también al alto de la pantalla, así la composición es la misma en todos los celulares. */
+@media (max-width: 520px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: max(170px, 32svh);
+  }
+
+  /* Penumbra arriba a la izquierda para que se lea el encabezado sobre la foto. */
+  .hero::before {
+    display: block;
+    inset: 0 auto auto 0;
+    width: 76%;
+    height: 165px;
+    background: radial-gradient(ellipse 100% 100% at left top, rgba(8, 9, 18, .68) 0%, rgba(8, 9, 18, .38) 43%, rgba(8, 9, 18, 0) 78%);
+    pointer-events: none;
+  }
+
+  /* La foto se escala con el alto de la pantalla: el rostro queda siempre en la misma zona, bajo el encabezado. */
+  .heroBackdrop {
+    inset: 0;
+    height: auto;
+    background-image: url('/assets/claudia-sanchez/claudia-bg-hero-mobile.png') !important;
+    background-position: center top;
+    background-size: auto max(102%, 150vw);
+  }
+
+  .heroCopy {
+    padding: 0 20px max(22px, calc(env(safe-area-inset-bottom) + 14px));
+    background: var(--navy);
+  }
+
+  /* La foto se funde en navy justo encima del antetítulo, que así siempre se lee sobre fondo oscuro. */
+  .heroCopy::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    bottom: calc(100% - 1px);
+    left: 0;
+    height: clamp(70px, 10svh, 100px);
+    background: linear-gradient(180deg, rgba(27, 26, 68, 0) 0%, rgba(27, 26, 68, .45) 40%, rgba(27, 26, 68, .85) 75%, var(--navy) 100%);
+    pointer-events: none;
+  }
+
+  .heroEyebrow {
+    margin-bottom: clamp(10px, 1.8svh, 18px);
+    font-size: clamp(.6rem, 2.7vw, .68rem);
+  }
+
+  .hero h1 {
+    max-width: 360px;
+    font-size: clamp(2.15rem, min(11vw, 5.45svh), 3rem);
+    line-height: .92;
+  }
+
+  .heroIntro {
+    gap: 11px;
+    max-width: 320px;
+    margin-top: clamp(14px, 2.5svh, 24px);
+  }
+
+  .heroIntro p {
+    font-size: clamp(.8125rem, min(3.55vw, 1.95svh), .91rem);
+    line-height: 1.43;
+  }
+
+  .heroActions {
+    gap: clamp(8px, 1.3svh, 12px);
+    margin-top: clamp(16px, 2.6svh, 24px);
+  }
+
+  .heroActions :global(.editorial-button) {
+    width: 100%;
+    max-width: 276px;
+  }
+}
+
+/* ── ¿En qué momento estás? en una sola columna (celulares y tablet vertical, ≤900 px) ──
+   Como en desktop: el título queda fijo arriba y las tarjetas se acumulan debajo. El título va siempre en dos líneas,
+   así su alto es conocido y el mazo se apila justo bajo él. Al terminar, título y mazo se van juntos: el título reserva
+   debajo el alto del mazo apilado y el mazo lo compensa con un margen negativo (la distribución no cambia). */
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .momentsLayout {
+    --intro-top: clamp(14px, 3vw, 28px);
+    --intro-gap: 18px;
+    --title-size: clamp(2.3rem, min(10.5vw, 5.6svh), 3.6rem);
+    --card-h: clamp(210px, 30vh, 280px);
+    --deck-top: calc(var(--intro-top) + var(--title-size) * 1.92 + 13px + var(--intro-gap));
+    --intro-reach: calc(var(--intro-gap) + (var(--n) - 1) * var(--deck-step) + var(--card-h));
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .moments .momentsIntro {
+    position: sticky;
+    top: var(--intro-top);
+    margin-bottom: var(--intro-reach);
+  }
+
+  .moments .momentsTitle {
+    max-width: none;
+    font-size: var(--title-size);
+  }
+
+  .moments .momentsTitle .titleAccent {
+    display: block;
+  }
+
+  .moments .momentsLine {
+    margin-top: 12px;
+  }
+
+  .momentDeck {
+    margin-top: calc(var(--intro-gap) - var(--intro-reach));
+  }
+
+  .momentCard {
+    min-height: var(--card-h);
+  }
+}
+
+/* Sin animaciones, en una columna, las tarjetas son una lista simple: el título acompaña el scroll y no queda encima. */
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .moments .momentsIntro {
+    position: relative;
+  }
+}
+
+/* Celulares: franjas y tarjetas más compactas, para que el índice completo entre también en pantallas bajas. */
+@media (max-width: 520px) and (prefers-reduced-motion: no-preference) {
+  .momentsLayout {
+    --deck-step: clamp(44px, 6.6svh, 52px);
+    --card-h: 200px;
+  }
+}
+
+/* ── Sobre mí en celulares (≤520 px): retrato centrado bajo la cúpula ──
+   El retrato sube hasta el umbral y su contorno dorado es concéntrico (mismo centro que el arco de la foto):
+   cúpula y retrato se leen como dos arcos de la misma familia, uno dentro del otro. */
+@media (max-width: 520px) {
+  .about {
+    padding-top: 0;
+  }
+
+  .aboutLayout {
+    --about-media: clamp(216px, 62vw, 272px);
+  }
+
+  .aboutMedia {
+    margin: 0;
+    justify-self: center;
+  }
+
+  .aboutArch {
+    inset: calc(var(--arch-offset) * -1) calc(var(--arch-offset) * -1) 0;
+    border-bottom: 0;
+    border-radius: calc(var(--about-media) / 2 + var(--arch-offset)) calc(var(--about-media) / 2 + var(--arch-offset)) 0 0;
+  }
+}

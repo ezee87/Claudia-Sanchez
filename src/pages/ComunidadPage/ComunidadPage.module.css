@@ -1,0 +1,501 @@
+/*
+ * Comunidad · dirección visual
+ * La base es el sistema de Ejecutivos (EjecutivosPage.module.css: .page, hilo, paradas, cúpulas, cierre). Este módulo
+ * agrega solo lo propio de Comunidad y va en el mismo elemento raíz (.page de los dos módulos).
+ * Recorrido: apertura marfil y lavanda → LifePlacement en claro → retiro en azul profundo → cierre lavanda.
+ */
+
+/* ── 1 · Presentación ─────────────────────────────────────────────────── */
+
+.page .hero {
+  position: relative;
+  overflow: clip;
+  padding-top: calc(var(--header-space, 94px) + clamp(24px, 5vh, 64px));
+  /* La luz lavanda se apoya detrás de la constelación, sin contenerla. */
+  background:
+    radial-gradient(ellipse 52% 70% at 76% 50%, rgba(221, 215, 234, .9) 0, rgba(233, 229, 240, 0) 72%),
+    linear-gradient(180deg, var(--ivory) 0%, #f2eff4 100%);
+  color: var(--navy);
+}
+
+.page .heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+}
+
+.page .heroCopy {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  /* La sección siguiente sube sobre el hero como una cúpula: el texto termina antes. */
+  padding-bottom: calc(var(--dome-h) + clamp(28px, 5vh, 64px));
+}
+
+.page .heroTitle {
+  max-width: 17ch;
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(2.35rem, 1.3rem + 3vw, 4.1rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+
+/* «otros.»: dorado oscuro sobre marfil para conservar el contraste (el hilo sigue en el dorado de la marca). */
+.page .heroTitle .anchor [data-word] {
+  color: var(--gold-deep);
+}
+
+.page .heroLead {
+  max-width: 34rem;
+  margin-top: clamp(22px, 3vh, 30px);
+  color: var(--navy);
+  font-size: clamp(1.04rem, .98rem + .28vw, 1.2rem);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+/* Segundo párrafo: una nota en serif, más cercana, junto a un filete dorado. */
+.page .heroNote {
+  max-width: 28rem;
+  margin-top: 18px;
+  padding-left: 18px;
+  border-left: 1px solid var(--gold);
+  color: color-mix(in srgb, var(--violet) 45%, var(--navy));
+  font-family: var(--c-serif);
+  font-size: clamp(1.18rem, 1.06rem + .35vw, 1.38rem);
+  font-style: italic;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+.page .heroActions {
+  margin-top: clamp(28px, 4vh, 40px);
+}
+
+/* La constelación ocupa la columna derecha, sin marco ni contenedor, y se acomoda al eje vertical del texto. */
+.page .heroVisual {
+  --bleed: clamp(0px, 3vw, 40px);
+  position: relative;
+  width: min(calc(100% + var(--bleed)), 560px);
+  aspect-ratio: 1;
+  margin-right: calc(-1 * var(--bleed));
+  /* Igual que el texto, deja libre el espacio que cubre la cúpula siguiente. */
+  margin-bottom: calc(var(--dome-h) + clamp(28px, 5vh, 64px));
+  justify-self: end;
+  align-self: center;
+  pointer-events: none;
+}
+
+/* ── Constelación (hero) ───────────────────────────────────────────────── */
+
+.page .constellation {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Dos comunidades que se superponen: presencia y profundidad sin un contenedor. */
+.page .disc {
+  fill: var(--violet);
+  fill-opacity: .05;
+  stroke: var(--violet);
+  stroke-opacity: .22;
+  stroke-width: 1;
+}
+
+.page .orbitNavy,
+.page .orbitGold {
+  fill: none;
+  stroke-width: 1;
+}
+
+.page .orbitNavy {
+  stroke: var(--navy);
+  stroke-opacity: .12;
+}
+
+.page .orbitGold {
+  stroke: var(--gold-deep);
+  stroke-opacity: .3;
+}
+
+.page .edge {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.page .edge_soft {
+  stroke: var(--navy);
+  stroke-width: 1;
+}
+
+.page .edge_mid {
+  stroke: var(--navy);
+  stroke-width: 1.1;
+}
+
+.page .edge_gold {
+  stroke: var(--gold);
+  stroke-width: 1.5;
+}
+
+.page .nodeIvory,
+.page .nodeLavender,
+.page .nodeGoldRing {
+  stroke-width: 1.4;
+}
+
+.page .nodeIvory {
+  fill: var(--white);
+  stroke: var(--navy);
+  stroke-opacity: .55;
+}
+
+.page .nodeLavender {
+  fill: #ddd7ea;
+  stroke: var(--violet);
+  stroke-opacity: .55;
+}
+
+.page .nodeNavy {
+  fill: var(--navy);
+}
+
+.page .nodeGoldRing {
+  fill: var(--white);
+  stroke: var(--gold-deep);
+}
+
+.page .nodeArc {
+  fill: none;
+  stroke: var(--gold);
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+
+.page .meetDot {
+  fill: var(--gold);
+}
+
+.page .meetRing {
+  fill: none;
+  stroke: var(--gold-deep);
+  stroke-opacity: .45;
+  stroke-width: 1;
+}
+
+/* Órbitas: se mecen unos grados, muy despacio, solo con movimiento y mientras están a la vista. */
+.page .turnA,
+.page .turnB {
+  transform-box: view-box;
+  transform-origin: 352px 334px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page [data-live] .turnA {
+    animation: cs-sway 84s ease-in-out infinite alternate;
+  }
+
+  .page [data-live] .turnB {
+    animation: cs-sway 108s ease-in-out infinite alternate-reverse;
+  }
+}
+
+@keyframes cs-sway {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(12deg); }
+}
+
+/* ── Detalles de las experiencias: pares (LifePlacement) y anillos (retiro) ── */
+
+.page .glyphSvg {
+  display: block;
+  height: auto;
+  overflow: visible;
+  color: var(--navy);
+  pointer-events: none;
+}
+
+.page .pairCircle {
+  fill: var(--violet);
+  fill-opacity: .06;
+  stroke: var(--navy);
+  stroke-opacity: .32;
+  stroke-width: 1.2;
+}
+
+.page .pairHair {
+  fill: none;
+  stroke: var(--gold);
+  stroke-opacity: .7;
+  stroke-width: 1;
+}
+
+.page .pairNode {
+  fill: var(--white);
+  stroke: var(--navy);
+  stroke-opacity: .5;
+  stroke-width: 1.2;
+}
+
+.page .pairDot {
+  fill: var(--gold);
+}
+
+/* Mismo trazo que el hero: línea fina, un anillo dorado y puntos que lo recorren. */
+.page .ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: calc(.18 + var(--i) * .1);
+  stroke-width: 1;
+}
+
+.page .ring.ringGold {
+  stroke: var(--gold);
+  stroke-opacity: .5;
+}
+
+.page .dotGold,
+.page .ringCore {
+  fill: var(--gold);
+}
+
+.page .dotIvory {
+  fill: var(--ivory);
+  fill-opacity: .85;
+}
+
+.page .sweepA,
+.page .sweepB {
+  transform-box: view-box;
+  transform-origin: 200px 200px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page [data-live] .sweepA {
+    animation: cs-spin 130s linear infinite;
+  }
+
+  .page [data-live] .sweepB {
+    animation: cs-spin 190s linear infinite reverse;
+  }
+}
+
+@keyframes cs-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── 2 · Experiencias ─────────────────────────────────────────────────── */
+
+/* Al llegar desde el botón del hero, la curva de la cúpula pasa bajo el navbar y el antetítulo queda a la vista. */
+.page .experiences {
+  scroll-margin-top: calc(8px - var(--dome-h));
+}
+
+.page .experiencesHead {
+  padding-top: calc(var(--dome-h) * .7 + clamp(24px, 3.4vw, 48px));
+}
+
+/* Escritorio: el encabezado ocupa etiquetas y contenido, alineado con los nombres de las experiencias. */
+.page .experiencesHead > * {
+  grid-column: 1 / -1;
+}
+
+.page .experiencesHead .experiencesTitle {
+  max-width: 20ch;
+  font-size: clamp(2.1rem, 1.4rem + 2.1vw, 3.3rem);
+  line-height: 1.04;
+  letter-spacing: -.028em;
+  text-wrap: balance;
+}
+
+/* La primera experiencia sigue al encabezado: menos aire arriba y, al llegar por su ancla, queda bajo el navbar. */
+.page .experience:first-child {
+  --p-top: clamp(40px, 4.6vw, 68px);
+  scroll-margin-top: 0;
+}
+
+.page .head {
+  position: relative;
+}
+
+/* El número va en la estación del hilo; solo en móvil acompaña al nombre. */
+.page .head .kicker {
+  display: none;
+}
+
+.page .introLine {
+  display: block;
+}
+
+/* El detalle de cada experiencia acompaña al nombre, sin competir con él: el de LifePlacement es una marca pequeña… */
+.page .glyph {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  width: clamp(84px, 8vw, 108px);
+}
+
+/* …y el del retiro, azul profundo con anillos finos, algo mayor. */
+.page .experience[data-theme='dark'] .glyph {
+  top: -6px;
+  width: clamp(150px, 15vw, 200px);
+  color: var(--ivory);
+}
+
+/* Menos marcadores sobre el hilo: las paradas intermedias son un punto pequeño; la estación numerada y la de llegada
+   («Resultado») conservan su tamaño. */
+.page .stopMid::after {
+  top: calc(var(--row-pad) + 3px);
+  left: calc(-1 * var(--trail-x) - 3px);
+  width: 6px;
+  height: 6px;
+  box-shadow: 0 0 0 3px var(--p-bg);
+}
+
+.page .experience[data-theme='dark'] .intro {
+  max-width: 22ch;
+  color: var(--ivory);
+  font-size: clamp(1.45rem, 1.05rem + 1.2vw, 2.2rem);
+  line-height: 1.2;
+}
+
+/* ── 3 · Contacto ─────────────────────────────────────────────────────── */
+
+/* El cierre de Ejecutivos con un título más largo: dos líneas en pantallas anchas, no cuatro. */
+.page h2.closingTitle {
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+/* Indicador lateral de avance: mismo comportamiento, con menos presencia (marcas más pequeñas y la pista más tenue). */
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .page .rail {
+    right: 20px;
+    background: rgba(128, 127, 150, .22);
+  }
+
+  .page .rail [data-rail-tick] {
+    left: -2.5px;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+  }
+
+  .page .rail [data-rail-tick][data-state='pending'] {
+    border-color: rgba(128, 127, 150, .45);
+  }
+}
+
+/* Foco: sobre marfil y lavanda, el anillo usa el dorado oscuro (contraste ≥ 3:1); sobre azul conserva el dorado. */
+.page :global(.editorial-button):focus-visible {
+  outline-color: var(--gold-deep);
+}
+
+.page [data-tone='dark'] :global(.editorial-button):focus-visible {
+  outline-color: var(--gold);
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+
+/* Tablet: el detalle conserva su lugar a la derecha sin invadir el nombre. */
+@media (min-width: 681px) and (max-width: 1099px) {
+  .page .head {
+    padding-right: 130px;
+  }
+
+  .page .glyph {
+    width: 88px;
+  }
+
+  .page .experience[data-theme='dark'] .glyph {
+    width: 124px;
+  }
+}
+
+@media (max-width: 960px) {
+  .page .heroInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .page .heroCopy {
+    padding-bottom: clamp(28px, 5vw, 44px);
+  }
+
+  .page .heroTitle {
+    max-width: 16ch;
+  }
+
+  /* La constelación baja bajo el texto, centrada, y la cúpula siguiente cubre su borde inferior. */
+  .page .heroVisual {
+    --bleed: 0px;
+    width: min(62vw, 360px);
+    margin-top: -28px;
+    margin-bottom: calc(var(--dome-h) * .3);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .page .hero {
+    padding-top: calc(var(--header-space, 84px) + 18px);
+  }
+
+  .page .heroTitle {
+    max-width: none;
+    font-size: clamp(2.05rem, 1.25rem + 4.2vw, 2.6rem);
+    line-height: 1.05;
+  }
+
+  .page .heroLead {
+    margin-top: 18px;
+    font-size: 1.02rem;
+    line-height: 1.6;
+  }
+
+  .page .heroNote {
+    padding-left: 14px;
+    font-size: 1.15rem;
+  }
+
+  .page .heroActions {
+    margin-top: 26px;
+  }
+
+  /* Móvil: composición simplificada (sin órbitas ni deriva), más baja y apenas metida bajo el botón. */
+  .page .heroVisual {
+    width: min(74vw, 300px);
+    margin-top: -18px;
+    margin-bottom: calc(var(--dome-h) * .7);
+  }
+
+  .page .orbits {
+    display: none;
+  }
+
+  .page .head .kicker {
+    display: flex;
+  }
+
+  .page .glyph {
+    display: none;
+  }
+
+  .page .experience[data-theme='dark'] .intro {
+    font-size: clamp(1.35rem, 1.05rem + 1.6vw, 1.6rem);
+  }
+}
+
+/* 375 px: «Hablemos de tu siguiente etapa» con sus dos filetes cabe en una línea. */
+@media (max-width: 480px) {
+  .page p.closingEyebrow {
+    gap: 10px;
+    letter-spacing: .15em;
+  }
+}

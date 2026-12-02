@@ -2,30 +2,64 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: calc(100svh - var(--c-concept-offset) - var(--hero-nav-height));
+  /* La cápsula de navegación flota encima: el hero ocupa la pantalla completa y reserva su alto arriba. */
+  min-height: calc(100svh - var(--c-concept-offset));
+  padding-top: var(--landing-nav-space, 96px);
   overflow: clip;
+  background:
+    radial-gradient(60% 70% at 18% 30%, rgba(76, 74, 128, 0.38), transparent 70%),
+    var(--navy);
 }
 
+/* Lavanda difuminada detrás del retrato: ya no es una forma sólida, sino luz que respira y se desplaza lentamente. */
 .hero::before {
   content: '';
   position: absolute;
   z-index: 0;
-  top: -14%;
-  right: -28%;
-  width: 40%;
-  height: 116%;
-  border-radius: 55% 0 0 55%;
-  transform: rotate(16deg);
-  background: #d4cde2;
+  top: -18%;
+  right: -22%;
+  width: 62%;
+  height: 130%;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side at 62% 46%, rgba(212, 205, 226, 0.78), rgba(212, 205, 226, 0.34) 46%, transparent 78%),
+    radial-gradient(closest-side at 30% 80%, rgba(173, 164, 207, 0.4), transparent 72%);
+  filter: blur(36px);
+  transform-origin: 70% 50%;
 }
 
+/* Segunda capa de luz: un halo violeta amplio que deriva en sentido contrario (profundidad y fluidez). */
 .hero::after {
   content: '';
   position: absolute;
   z-index: 0;
-  inset: 0;
-  background: radial-gradient(ellipse 72% 88% at 60% 58%, rgba(99, 96, 151, 0.14), transparent 74%);
+  inset: -10%;
+  background:
+    radial-gradient(38% 46% at 66% 62%, rgba(124, 118, 186, 0.26), transparent 70%),
+    radial-gradient(30% 36% at 40% 92%, rgba(213, 166, 74, 0.08), transparent 70%);
+  filter: blur(24px);
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    animation: heroDrift 22s ease-in-out infinite alternate;
+  }
+
+  .hero::after {
+    animation: heroGlow 28s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes heroDrift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(-4%, 3%, 0) rotate(-6deg) scale(1.06); }
+  100% { transform: translate3d(2%, -3%, 0) rotate(4deg) scale(0.97); }
+}
+
+@keyframes heroGlow {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+  100% { transform: translate3d(-6%, -4%, 0) scale(1.12); opacity: 1; }
 }
 
 .curve {
@@ -42,6 +76,37 @@
   stroke: var(--gold);
   stroke-width: 1.15px;
   stroke-opacity: 0.68;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Eco de la curva principal: más tenue, da profundidad alrededor del retrato. */
+.curve .echo {
+  stroke-width: 0.9px;
+  stroke-opacity: 0.3;
+}
+
+.edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: 4;
+  width: 100%;
+  height: clamp(28px, 4.5vw, 72px);
+  pointer-events: none;
+}
+
+.edgeFill {
+  fill: var(--ivory);
+}
+
+.edgeLine {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.2px;
+  stroke-opacity: 0.75;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
   vector-effect: non-scaling-stroke;
@@ -137,8 +202,10 @@
 .media {
   position: absolute;
   z-index: 2;
-  inset: 0 0 0 auto;
-  width: min(55%, 800px);
+  /* Retrato algo más contenido: menos alto y anclado abajo, deja respirar al titular. */
+  inset: auto clamp(0px, 2vw, 40px) 0 auto;
+  width: min(47%, 680px);
+  height: calc(100% - var(--landing-nav-space, 96px) - 12px);
   pointer-events: none;
 }
 
@@ -154,7 +221,7 @@
 .portrait[data-eze-cms-editable] { pointer-events: auto; }
 
 @media (min-width: 960px) and (max-width: 1100px) {
-  .media { width: 50%; }
+  .media { width: 45%; height: 82%; }
 }
 
 @media (max-width: 959.98px) {
@@ -188,8 +255,9 @@
 
   .media {
     position: relative;
+    inset: auto;
     align-self: flex-end;
-    width: min(76%, 650px);
+    width: min(70%, 600px);
     height: clamp(380px, 57vw, 560px);
     margin-top: -36px;
   }

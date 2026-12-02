@@ -1,121 +1,149 @@
-// Copy de la landing /diseno-de-carrera (docs: rediseño integral de la landing, cinco secciones).
+// Copy de la landing /diseno-de-carrera (versión definitiva: Diseño de Carrera con dos programas).
+// Recorrido: hero → el siguiente movimiento → método LIFE → Reconexión / Plenitud → testimonios y cierre.
+// Los textos son literales de la versión aprobada por Claudia: no se reescriben ni se resumen.
 // Los textos de varios párrafos se guardan en un único string separado por línea en blanco ("\n\n");
 // un "\n" simple es un salto de línea dentro del mismo párrafo.
+import { BOOKING_URL } from './booking.js';
+
 export const site = {
   meta: {
     title: 'Diseño de Carrera | Claudia Sánchez Urencio',
     description:
-      'Programa de acompañamiento estratégico para ejecutivos con experiencia que quieren definir su siguiente etapa profesional con claridad, dirección y un plan de acción.',
+      'Acompaño a directivos a anticipar y repensar su transición de manera estratégica, para que cada transición sea el inicio de lo que sigue, con un nuevo propósito y las mejores herramientas de empleabilidad.',
   },
 
   brand: 'Claudia Sánchez Urencio',
 
   // Orden definitivo de la navegación; cada id corresponde a una sección existente.
+  // «Agendar» es el botón del header (ctaLink) y agenda en Calendly.
   nav: [
     { id: 'situaciones', label: 'Tu siguiente movimiento' },
+    { id: 'metodo-life', label: 'Método LIFE' },
+    { id: 'programas', label: 'Los programas' },
     { id: 'testimonios', label: 'Testimonios' },
-    { id: 'enfoque', label: 'Enfoque' },
-    { id: 'sobre-mi', label: 'Sobre mí' },
   ],
 
   hero: {
-    eyebrow: 'Claudia Sánchez Urencio · EXECUTIVE CAREER COACH & ADVISOR',
+    eyebrow: 'DISEÑO DE CARRERA',
     title: 'No solo diseñes tu carrera.',
     highlightedTitle: 'Diseña lo que sigue.',
     subtitle:
-      'Anticipa tu siguiente etapa profesional con una estrategia que conecte tu experiencia, tus prioridades y las posibilidades que quieres construir para los próximos años.',
+      'Acompaño a directivos a anticipar y repensar su transición de manera estratégica, para que cada transición sea el inicio de lo que sigue, con un nuevo propósito y las mejores herramientas de empleabilidad.',
     complement: 'CAREER LONGEVITY · ESTRATEGIA DE CARRERA EJECUTIVA',
   },
 
+  // Dos momentos, uno por programa: `label` es el título, `text` la descripción y `href` el ancla interna de su programa.
   situations: {
     eyebrow: 'EL SIGUIENTE MOVIMIENTO',
     title: 'Has construido una carrera. ¿Qué quieres construir ahora?',
-    intro:
-      'Una carrera exitosa también merece un plan para lo que viene.\nTal vez quieras seguir creciendo, replantear tu camino o abrir nuevas posibilidades antes de necesitar un cambio.',
+    intro: 'Una carrera exitosa también merece un plan para lo que viene.',
     items: [
       {
-        _id: 'anticipar-futuro',
+        _id: 'reconexion',
         number: '01',
-        label: 'ANTICIPAR TU FUTURO',
-        text: 'Tu carrera va bien, pero quieres anticipar tu siguiente etapa y tomar decisiones antes de que las circunstancias lo hagan por ti.',
+        descriptor: 'TRANSICIÓN DE CARRERA',
+        label: 'Reconexión Profesional',
+        text: 'Estás en transición y buscas tu siguiente paso.',
+        actionLabel: 'Conocer Reconexión',
+        href: '#reconexion-profesional',
       },
       {
-        _id: 'repensar-camino',
+        _id: 'plenitud',
         number: '02',
-        label: 'REPENSAR TU CAMINO',
-        text: 'Llevas años creciendo en una misma dirección y te preguntas si ese camino es el que quieres seguir durante los próximos años.',
-      },
-      {
-        _id: 'ampliar-opciones',
-        number: '03',
-        label: 'AMPLIAR TUS OPCIONES',
-        text: 'Quieres explorar una ruta paralela en consultoría, consejos, docencia o un proyecto propio, aprovechando la experiencia que ya tienes.',
-      },
-    ],
-    closing: 'No necesitas esperar una transición para empezar a diseñar lo que sigue.',
-  },
-
-  approach: {
-    eyebrow: 'CÓMO TRABAJO',
-    title: 'Primero claridad. Después, una estrategia para avanzar.',
-    intro:
-      'Diseño de Carrera te ayuda a mirar más allá de tu próximo puesto, explorar escenarios y elegir una dirección alineada con la vida que quieres construir.\n\nA través del coaching y la planificación estratégica, transformarás esa visión en una hoja de ruta concreta para tus próximos años.',
-    steps: [
-      {
-        _id: 'claridad',
-        number: '01',
-        label: 'CLARIDAD',
-        text: 'Reconocer tus prioridades y definir qué quieres construir en tu siguiente etapa profesional.',
-      },
-      {
-        _id: 'estrategia',
-        number: '02',
-        label: 'ESTRATEGIA',
-        text: 'Evaluar escenarios y elegir una dirección que integre tu carrera y tu vida personal.',
-      },
-      {
-        _id: 'movimiento',
-        number: '03',
-        label: 'MOVIMIENTO',
-        text: 'Convertir esa dirección en una hoja de ruta con decisiones y próximos pasos concretos.',
+        descriptor: 'DISEÑO DE CARRERA A LARGO PLAZO',
+        label: 'Plenitud Profesional',
+        text: 'Tu carrera va bien, pero ya piensas en lo que sigue.',
+        actionLabel: 'Conocer Plenitud',
+        href: '#plenitud-profesional',
       },
     ],
   },
 
-  // Modelo L.I.F.E. integrado en «Mi enfoque» (bloque claro tras «Cómo trabajo»): `title` es el H3 y `intro` la descripción breve.
+  // Método LIFE: cuatro dimensiones (no son etapas). `label` es el nombre, `question` la pregunta y `text` la descripción.
   life: {
+    eyebrow: 'MÉTODO LIFE',
     title: 'Una mirada integral a tu carrera.',
     intro:
-      'El Modelo L.I.F.E. integra seis dimensiones de tu vida: identidad, salud, finanzas, relaciones, carrera y legado. Porque planificar tu futuro profesional también implica decidir cómo quieres vivirlo.',
-    // Las dimensiones no son etapas ni una secuencia: sin numeración. El texto breve solo se muestra al seleccionar.
+      'El método LIFE conecta cuatro componentes para diseñar una estrategia profesional alineada con la vida que quieres construir.',
     dimensions: [
-      { _id: 'identidad', id: 'identidad', label: 'IDENTIDAD', text: 'Quién eres más allá de un cargo y cómo quieres definir esta etapa.' },
-      { _id: 'salud', id: 'salud', label: 'SALUD', text: 'Tu energía y bienestar al pensar decisiones sostenibles.' },
-      { _id: 'finanzas', id: 'finanzas', label: 'FINANZAS', text: 'Los recursos y condiciones que influyen en tus opciones.' },
-      { _id: 'relaciones', id: 'relaciones', label: 'RELACIONES', text: 'Las personas y conexiones que forman parte de tus próximos movimientos.' },
-      { _id: 'carrera', id: 'carrera', label: 'CARRERA', text: 'Tu experiencia, posicionamiento y oportunidades posibles.' },
-      { _id: 'legado', id: 'legado', label: 'LEGADO', text: 'Lo que quieres aportar y construir con los años que vienen.' },
+      {
+        _id: 'life-priorities',
+        id: 'life-priorities',
+        letter: 'L',
+        label: 'Life Priorities',
+        question: '¿Qué vida quieres que sostenga tu carrera?',
+        text: 'Exploramos tus prioridades a través de seis esferas: identidad, salud, finanzas, relaciones, carrera y legado.',
+      },
+      {
+        _id: 'inner-drivers',
+        id: 'inner-drivers',
+        letter: 'I',
+        label: 'Inner Drivers',
+        question: '¿Qué te mueve realmente?',
+        text: 'Identificamos tus talentos, motivaciones, valores y aquello que da sentido a tus decisiones.',
+      },
+      {
+        _id: 'future-strategy',
+        id: 'future-strategy',
+        letter: 'F',
+        label: 'Future Strategy',
+        question: '¿Hacia dónde vas en los próximos años?',
+        text: 'Exploramos escenarios y oportunidades para construir tu estrategia y hoja de ruta profesional.',
+      },
+      {
+        _id: 'external-positioning',
+        id: 'external-positioning',
+        letter: 'E',
+        label: 'External Positioning',
+        question: '¿Cómo te ve el mercado?',
+        text: 'Trabajamos tu narrativa profesional, CV, LinkedIn, red de contactos y posicionamiento.',
+      },
     ],
-    closing:
-      'No se trata solo del próximo puesto.\nSe trata de construir una etapa profesional que tenga sentido para ti.',
+    // Declaración editorial de Claudia: cierre del método y puente visual hacia los programas.
+    statement:
+      'Cuando una carrera se mueve, se mueve todo lo demás.\nPor eso no miro solo el puesto: diseño tu carrera completa con una mirada integral.\nSubir, moverte o reinventarte: lo importante es progresar.',
   },
 
-  about: {
-    eyebrow: 'SOBRE MÍ',
-    title: 'Conozco el mundo corporativo. También lo que viene después.',
-    paragraphs: [
-      'Soy Claudia Sánchez Urencio. Durante más de 20 años he trabajado con organizaciones y líderes en procesos de cambio y transformación, ocupando posiciones de liderazgo en Recursos Humanos en compañías como Diageo y Kraft Foods.',
-      'Mi trayectoria incluye responsabilidades regionales y experiencia acompañando a ejecutivos en México, Latinoamérica, Estados Unidos y España. Conozco de cerca las decisiones, los desafíos y las oportunidades que aparecen en distintas etapas de una carrera ejecutiva.',
-      'También he rediseñado mi propia carrera. Hoy combino esa experiencia corporativa con el coaching y la planificación estratégica para ayudar a otros ejecutivos a anticipar su futuro y construir su siguiente etapa profesional.',
-    ],
-    facts: [
-      { _id: 'trayectoria', value: '20+', label: 'AÑOS DE TRAYECTORIA PROFESIONAL' },
-      // Cifra que Claudia comunica públicamente (ver src/data/claudia/testimonials.js y la demo original).
-      { _id: 'ejecutivos', value: '500+', label: 'EJECUTIVOS ACOMPAÑADOS' },
+  // Dos programas de Diseño de Carrera con igual jerarquía: no son niveles comerciales de un mismo paquete.
+  // Cada `_id` es también el ancla del programa (/diseno-de-carrera#reconexion-profesional, #plenitud-profesional).
+  programs: {
+    eyebrow: 'DOS CAMINOS, UNA ESTRATEGIA',
+    title: 'Elige cómo quieres construir tu siguiente etapa.',
+    intro: 'Dos programas de diseño de carrera para momentos profesionales diferentes.',
+    resultLabel: 'TE LLEVAS',
+    // Las cuatro áreas del ecosistema de especialistas de Plenitud (sin nombres de especialistas).
+    ecosystemLabel: 'Ecosistema de especialistas de Plenitud Profesional',
+    ecosystem: ['Búsqueda ejecutiva', 'Planeación financiera', 'Bienestar', 'Desarrollo de fortalezas'],
+    items: [
+      {
+        _id: 'reconexion-profesional',
+        name: 'Reconexión Profesional',
+        descriptor: 'Transición de carrera',
+        summary: 'Estás en transición y no sabes cuál es tu siguiente paso, ni cómo empezar a buscarlo.',
+        support:
+          'Reconectas con quién eres hoy y con tus fortalezas, defines hacia dónde ir, construyes tu narrativa, CV y LinkedIn, mapeas empresas y caminos, y activas tu red. Incluye sesiones con Head Hunter.',
+        differential: '',
+        result: 'Tu One Pager de estrategia, tus herramientas actualizadas (narrativa, CV y LinkedIn) y un plan de visibilidad activado.',
+        ctaLabel: 'Quiero explorar Reconexión',
+        ctaHref: BOOKING_URL,
+      },
+      {
+        _id: 'plenitud-profesional',
+        name: 'Plenitud Profesional',
+        descriptor: 'Diseño de carrera a largo plazo',
+        summary: 'Tu carrera va bien, pero ya piensas en lo que sigue. Diséñalo antes de que llegue.',
+        support:
+          'Todo lo de Reconexión, más diseño y planeación estratégica de carrera a largo plazo y rutas paralelas (consultoría, consejos, proyecto propio).',
+        differential:
+          'Un ecosistema de especialistas que trabajan conmigo como equipo: búsqueda ejecutiva, planeación financiera, bienestar y desarrollo de fortalezas.',
+        result: 'Una estrategia de carrera para los próximos años, sostenible en lo profesional, lo financiero y lo personal.',
+        ctaLabel: 'Quiero explorar Plenitud',
+        ctaHref: BOOKING_URL,
+      },
     ],
   },
 
-  // Bloque de reserva integrado al final de «Sobre mí».
+  // Cierre de conversión, integrado a continuación de los testimonios.
   closing: {
     eyebrow: 'TU SIGUIENTE MOVIMIENTO',
     title: 'Tu siguiente etapa comienza con una conversación.',

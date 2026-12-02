@@ -38,7 +38,15 @@ export default function Hero({ hero, portrait }) {
           .from(q('[data-hero="description"]'), { opacity: 0, y: 14, duration: 0.7 }, 0.82)
           .from(q('[data-hero="cta"]'), { opacity: 0, y: 12, duration: 0.65 }, 1.02)
           .from(q('[data-hero="descriptor"]'), { opacity: 0, duration: 0.65 }, 1.18)
-          .from(q('[data-hero="curve"]'), { strokeDashoffset: 1, duration: 1.8, ease: 'power2.inOut' }, 0.28);
+          .from(q('[data-hero="curve"]'), { strokeDashoffset: 1, duration: 1.8, ease: 'power2.inOut' }, 0.28)
+          .from(q('[data-hero="echo"]'), { strokeDashoffset: 1, duration: 2.2, ease: 'power2.inOut' }, 0.7)
+          .from(q('[data-hero="edge-line"]'), { strokeDashoffset: 1, duration: 1.6, ease: 'power2.inOut' }, 1.1);
+
+        // Al salir: las curvas se desplazan más lento que la página (profundidad) y el texto cede el paso.
+        // La fotografía no se mueve ni se escala.
+        const scroll = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.6 };
+        gsap.to(q('[data-hero="curves"]'), { yPercent: 9, ease: 'none', scrollTrigger: scroll });
+        gsap.to(q('[data-hero="copy"]'), { y: -36, opacity: 0.35, ease: 'none', scrollTrigger: { ...scroll, start: 'top+=8% top' } });
       });
       return () => mm.revert();
     },
@@ -47,11 +55,18 @@ export default function Hero({ hero, portrait }) {
 
   return (
     <section className={styles.hero} id="inicio" ref={root} aria-labelledby="hero-title" data-tone="dark">
-      <svg className={styles.curve} viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <svg className={styles.curve} data-hero="curves" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path data-hero="curve" pathLength="1" d="M 820 840 C 790 590, 930 415, 1120 355 S 1320 165, 1490 160" />
+        <path className={styles.echo} data-hero="echo" pathLength="1" d="M 700 840 C 700 640, 860 470, 1080 410 S 1330 250, 1490 262" />
       </svg>
 
-      <div className={styles.copy}>
+      {/* Borde inferior en arco: el hero se abre hacia «El siguiente movimiento» en lugar de cortarse. */}
+      <svg className={styles.edge} viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path className={styles.edgeFill} d="M0 80 V56 C 360 8, 1080 8, 1440 56 V80 Z" />
+        <path className={styles.edgeLine} data-hero="edge-line" pathLength="1" d="M0 56 C 360 8, 1080 8, 1440 56" />
+      </svg>
+
+      <div className={styles.copy} data-hero="copy">
         <CmsEditable config={cmsRuntimeConfig} pageRoute={PAGE_ROUTE} sectionKey={SECTION_KEY} fieldPath="eyebrow">
           <p className={styles.eyebrow} data-hero="eyebrow">
             {/* Desktop: una línea con « · ». Mobile: nombre y cargo en dos líneas, sin separador. */}

@@ -22,9 +22,3 @@ export const isWhatsappUrl = href => typeof href === 'string' && href.startsWith
 
 // Los enlaces de WhatsApp se abren en pestaña nueva; el resto de enlaces no cambia.
 export const whatsappLinkProps = href => isWhatsappUrl(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {};
-
-// /personas se lee de content.json (ids del CMS), por eso se asigna por id de ítem.
-export const PERSONAS_WHATSAPP_HREFS = {
-  'item-2': WHATSAPP_URLS.transicionCarrera,
-  'item-1': WHATSAPP_URLS.nextLevelLeader,
-};

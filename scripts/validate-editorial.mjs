@@ -55,9 +55,15 @@ try {
       }
     }
   }
-  assert.deepEqual(content['/personas'].servicios.items.map(i => i._id), manifest.pages.find(p => p.route === '/personas').sections.find(s => s.key === 'servicios').initialContent.items.map(i => i._id));
-  for (const item of manifest.pages.find(p => p.route === '/personas').sections.find(s => s.key === 'servicios').initialContent.items) assert.ok(!item.href.startsWith('/contacto?'), `Personas › ${item._id} conserva un href antiguo`);
-  assert.deepEqual(manifest.pages.find(p => p.route === '/empresas').sections.find(s => s.key === 'testimonios').initialContent.items.map(i => i._id), ['ana-cristina', 'pedro-fondevila', 'ricardo-schmidt'], 'Orden definitivo de Empresas');
+  // Ejecutivos: misma página del CMS (clave «personas»), ruta nueva; cada programa agenda en el Calendly de Claudia.
+  const executives = manifest.pages.find(p => p.route === '/ejecutivos');
+  assert.deepEqual([executives.key, executives.slug], ['personas', 'personas'], 'Ejecutivos conserva su identidad en el CMS');
+  assert.ok(!manifest.pages.some(p => p.route === '/personas'), 'La ruta /personas ya no es una página');
+  const executiveSection = key => executives.sections.find(s => s.key === key).initialContent;
+  assert.deepEqual(executiveSection('programas').items.map(i => i._id), ['reconexion-profesional', 'plenitud-profesional', 'liderazgo-siguiente-nivel']);
+  for (const item of executiveSection('programas').items) assert.ok(item.ctaHref.startsWith('https://calendly.com/claudiasanchezurencio/45min?') && item.ctaHref.endsWith(`utm_content=${item._id}`), `Ejecutivos › ${item._id}: destino del programa`);
+  for (const item of executiveSection('situaciones').items) assert.equal(item.href, `#${item._id}`, `Ejecutivos › la situación ${item._id} lleva a su programa`);
+  assert.deepEqual(manifest.pages.find(p => p.route === '/empresas').sections.find(s => s.key === 'testimonios').initialContent.items.map(i => i._id), ['ana-cristina', 'daniel-iturbe', 'ricardo-schmidt'], 'Orden definitivo de Empresas');
   assert.ok(manifest.pages.find(p => p.route === '/comunidad-y-experiencias'), 'Falta Comunidad y Experiencias');
   assert.equal(manifest.globals.find(g => g.key === 'institutional-navbar').initialContent.community.href, '/comunidad-y-experiencias');
 
@@ -83,7 +89,9 @@ try {
     for (const key of Object.keys(section.initialContent)) assert.ok(section.fields.some(f => f.path === key || f.path.startsWith(`${key}.`)), `landing/${spec.key}/${key} sin declarar`);
     for (const field of section.fields) assert.notEqual(valueAt(section.initialContent, field.path), undefined, `landing/${spec.key}/${field.path} sin valor inicial`);
   }
-  assert.deepEqual(landing.sections.find(s => s.key === 'career-testimonials').initialContent.items.map(i => i._id), ['aldo-barrios', 'jose-herrera', 'manuel-mirabent']);
+  assert.deepEqual(landing.sections.find(s => s.key === 'career-testimonials').initialContent.items.map(i => i._id), ['aldo-barrios', 'ovidio-uribe']);
+  assert.deepEqual(landing.sections.find(s => s.key === 'programs').initialContent.items.map(i => i._id), ['reconexion-profesional', 'plenitud-profesional'], 'Los dos programas de Diseño de Carrera');
+  for (const item of landing.sections.find(s => s.key === 'programs').initialContent.items) assert.equal(item.ctaHref, 'https://calendly.com/claudiasanchezurencio/45min', `Programa ${item._id}: Calendly`);
   assert.ok(!manifest.pages.some(p => p.route === '/disena-tu-futuro'), 'La página antigua no debe estar en el manifiesto');
 
   // Selección contextual: cada campo/colección que la landing marca como editable existe en el manifiesto.
@@ -107,7 +115,7 @@ try {
   const pageOf = route => manifest.pages.find(p => p.route === route);
   const institutionalFiles = {
     'src/pages/HomePage/HomePage.jsx': { route: '/', single: 'sobre-mi' },
-    'src/pages/PersonasPage/PersonasPage.jsx': { route: '/personas' },
+    'src/pages/EjecutivosPage/EjecutivosPage.jsx': { route: '/ejecutivos' },
     'src/pages/EmpresasPage/EmpresasPage.jsx': { route: '/empresas' },
     'src/pages/ComunidadPage/ComunidadPage.jsx': { route: '/comunidad-y-experiencias' },
     'src/pages/ContactoPage/ContactoPage.jsx': { route: '/contacto', single: 'intro' },
@@ -148,9 +156,9 @@ try {
   } else console.warn(`AVISO: no se encontró ${CMS_VALIDATOR}; se omite la validación del CMS.`);
 
   assert.equal(content['/articulos'].listado.items.length, 0, 'No invented published articles');
-  assert.equal(content['/personas'].servicios.items.length, 3); assert.equal(content['/empresas'].servicios.items.length, 2);
-  assert.equal(content['/'].testimonios.items.length, 3); assert.equal(content['/personas'].testimonios.items.length, 3); assert.equal(content['/empresas'].testimonios.items.length, 3);
-  assert.equal(content['/personas'].situaciones.items.length, 4); assert.equal(content['/empresas'].desafios.items.length, 2);
+  assert.equal(content['/ejecutivos'].programas.items.length, 3); assert.equal(content['/empresas'].servicios.items.length, 2);
+  assert.equal(content['/'].testimonios.items.length, 3); assert.equal(content['/ejecutivos'].testimonios.items.length, 3); assert.equal(content['/empresas'].testimonios.items.length, 3);
+  assert.equal(content['/ejecutivos'].situaciones.items.length, 3); assert.equal(content['/empresas'].desafios.items.length, 2);
   console.log(`OK: ${manifest.pages.length} páginas, ${manifest.globals.length} globales, ${count} campos institucionales, ${landingSections.length} secciones de la landing y ${editables} editables con paridad.`);
 } finally {
   await server.close();

@@ -1,7 +1,87 @@
-/* Banda clara de L.I.F.E. dentro de «Mi enfoque», diferenciada de «Cómo trabajo». */
+/* 03 · Método LIFE: banda clara y compacta entre «El siguiente movimiento» (marfil) y los programas (navy). */
 .band {
   background: var(--white);
-  padding-block: var(--c-landing-pad);
+  padding-top: clamp(72px, 7vw, 104px);
+}
+
+/* Hilo dorado sobre el antetítulo (mismo recurso que los capítulos de Inicio). */
+.copy {
+  position: relative;
+}
+
+.thread {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 0;
+  width: 1px;
+  height: clamp(44px, 5vw, 76px);
+  background: linear-gradient(180deg, rgba(213, 166, 74, 0) 0%, var(--gold) 100%);
+  pointer-events: none;
+}
+
+/* ───── Declaración editorial: cierre del método y puente hacia los programas ───── */
+.band > .statement.statement {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(64px, 7vw, 104px);
+  /* Sin corte con los programas: solapa 2px la banda navy siguiente y el hilo dorado cruza el límite. */
+  margin-bottom: -2px;
+  z-index: 1;
+  padding: clamp(96px, 11vw, 168px) 0 clamp(120px, 11vw, 176px);
+  border-radius: 50% 50% 0 0 / clamp(56px, 9vw, 150px) clamp(56px, 9vw, 150px) 0 0;
+  background: transparent;
+  text-align: center;
+}
+
+.dome {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(93, 92, 134, 0.45), transparent 70%),
+    var(--navy);
+}
+
+.statementInner {
+  display: grid;
+  justify-items: center;
+}
+
+.statementText {
+  max-width: 30em;
+  margin: 0;
+  font-family: var(--c-serif);
+  font-size: clamp(1.35rem, 0.9rem + 1.6vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.28;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+
+.statementLead {
+  display: block;
+  margin-bottom: 0.35em;
+  font-style: italic;
+  color: var(--gold);
+}
+
+.statementBody {
+  display: block;
+}
+
+.statementBody + .statementBody {
+  margin-top: 0.3em;
+}
+
+/* Desciende desde la declaración hasta el inicio de los programas. */
+.statementThread {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  height: clamp(88px, 9vw, 140px);
+  background: linear-gradient(180deg, rgba(213, 166, 74, 0) 0%, rgba(213, 166, 74, 0.8) 100%);
 }
 
 .layout {
@@ -9,9 +89,8 @@
   grid-template-areas:
     'copy'
     'stage'
-    'panel'
-    'closing';
-  gap: clamp(24px, 4vw, 36px);
+    'dimensions';
+  gap: clamp(28px, 4vw, 40px);
 }
 
 .copy {
@@ -21,20 +100,19 @@
   gap: clamp(16px, 2vw, 22px);
 }
 
-.title {
-  max-width: 20ch;
-  font-family: var(--c-serif);
-  font-size: var(--c-section-title);
-  font-weight: 500;
-  line-height: 1.02;
-  color: var(--navy);
-  text-wrap: balance;
+.head {
+  display: grid;
+  gap: 16px;
+}
+
+.head h2 {
+  max-width: 12em;
 }
 
 .intro {
   display: grid;
   gap: 1em;
-  max-width: 50ch;
+  max-width: 52ch;
 }
 
 .stage {
@@ -42,148 +120,120 @@
   min-width: 0;
 }
 
-/* Área de descripción dinámica: altura estable para que la selección no desplace el contenido. */
-.panel {
-  grid-area: panel;
-  min-height: 7.5rem;
-  padding-top: 18px;
+.stage :global([data-life='diagram']) {
+  max-width: 236px;
+}
+
+/* Las cuatro dimensiones, siempre legibles: letra, nombre, pregunta y descripción. */
+.dimensions {
+  grid-area: dimensions;
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   border-top: 1px solid var(--rule);
 }
 
-.instruction {
+.dimension {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  gap: 0 14px;
+  padding: 18px 14px 20px;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.5s var(--c-ease);
+}
+
+/* Dimensión que el scroll está recorriendo: franja cálida suave, en sintonía con su letra en el diagrama. */
+.dimension[data-active] {
+  background: linear-gradient(180deg, rgba(213, 166, 74, 0.11), rgba(213, 166, 74, 0.03));
+}
+
+/* Filete dorado que se extiende al resaltar la dimensión (desde el diagrama o con el puntero). */
+.dimension::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--c-ease);
+}
+
+.dimension[data-active]::before {
+  transform: scaleX(1);
+}
+
+.letter {
+  font-family: var(--c-serif);
+  font-size: 2.35rem;
+  font-weight: 600;
+  line-height: 0.95;
+  color: var(--gold);
+  transition: color 0.3s var(--c-ease);
+}
+
+.dimension[data-active] .letter {
+  color: var(--navy);
+}
+
+.dimensionBody {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--c-sans);
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1.45;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
   text-transform: uppercase;
   color: var(--gold-deep);
 }
 
-.panelTitle {
-  margin-bottom: 8px;
+.question {
   font-family: var(--c-serif);
-  font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.9rem);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  line-height: 1.05;
-  color: var(--navy);
-}
-
-.panelText {
-  max-width: 36ch;
-  font-family: var(--c-serif);
-  font-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--navy);
-  /* Líneas de largo parejo: evita una palabra suelta en la segunda línea. */
-  text-wrap: balance;
-}
-
-.closing {
-  grid-area: closing;
-  max-width: 100%;
-  padding-left: 22px;
-  border-left: 2px solid var(--gold);
-  font-family: var(--c-serif);
-  font-size: var(--c-quote);
-  font-style: italic;
+  font-size: clamp(1.3rem, 1.18rem + 0.4vw, 1.5rem);
   font-weight: 500;
   line-height: 1.15;
-  color: #9a681d;
+  color: var(--navy);
   text-wrap: balance;
 }
 
-/* Cada oración en su propia línea, sin margen entre ellas. */
-.closingLine {
-  display: block;
+.text {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--fg-soft);
+  text-wrap: pretty;
 }
 
-/* Mobile: composición centrada alrededor del diagrama. */
-@media (max-width: 599.98px) {
-  .copy {
-    justify-items: center;
-    text-align: center;
+@media (min-width: 600px) {
+  .stage :global([data-life='diagram']) {
+    max-width: 360px;
   }
 
-  .title {
-    max-width: 17ch;
-  }
-
-  .intro {
-    max-width: 36ch;
-  }
-
-  .intro p {
-    text-wrap: balance;
-  }
-
-  /*
-   * Altura fija para título + dos líneas: la selección no desplaza la frase final.
-   * Sin filete superior y algo más cerca del diagrama, para que se lea como parte de él.
-   */
-  .panel {
-    display: grid;
-    min-height: 92px;
-    margin-top: -6px;
-    padding: 0 0 8px;
-    border-top: 0;
-    text-align: center;
-  }
-
-  /* Sin selección, la instrucción queda centrada en ese mismo espacio. */
-  .panel[data-empty] {
-    align-content: center;
-    padding-bottom: 0;
-  }
-
-  .panelTitle {
-    margin-bottom: 6px;
-  }
-
-  .panelText {
-    max-width: 34ch;
-    margin-inline: auto;
-  }
-
-  /* Sin filete lateral: en una composición centrada desplazaría la frase. */
-  .closing {
-    justify-self: center;
-    max-width: 100%;
-    padding-left: 0;
-    border-left: 0;
-    text-align: center;
-  }
-
-  /* Separador breve y centrado que introduce la frase final. */
-  .closing::before {
-    content: '';
-    display: block;
-    width: 60px;
-    height: 1px;
-    margin: 0 auto 24px;
-    background: rgba(213, 166, 74, 0.7);
+  .dimensions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(24px, 3vw, 40px);
   }
 }
 
 @media (min-width: 960px) {
-  /* La fila flexible final absorbe la altura sobrante del diagrama: la frase queda pegada al panel. */
+  /* Texto y dimensiones a la izquierda; el diagrama ocupa la columna derecha a la altura de ambos. */
   .layout {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto auto;
     grid-template-areas:
-      'copy stage'
-      'panel stage'
-      'closing stage';
-    gap: clamp(22px, 2.4vw, 32px) clamp(36px, 5vw, 84px);
-  }
-
-  .copy {
-    align-self: end;
-  }
-
-  .panel {
-    align-self: start;
+      'copy copy'
+      'dimensions stage';
+    gap: clamp(32px, 3.4vw, 44px) clamp(40px, 5vw, 88px);
   }
 
   .stage {
@@ -191,21 +241,31 @@
   }
 
   .stage :global([data-life='diagram']) {
-    max-width: 540px;
+    max-width: 440px;
   }
 
-  /*
-   * Tres líneas de largo similar: la primera oración no se corta y fija el ancho del bloque (min-content);
-   * la segunda se reparte en dos líneas equilibradas dentro de ese ancho.
-   */
-  .closing {
+  /* Encabezado a lo ancho de las dos columnas: equilibra la sección frente al diagrama. */
+  .head h2 {
+    max-width: none;
+  }
+
+  .intro {
+    max-width: 66ch;
+  }
+
+  .dimensions {
     align-self: start;
-    width: min-content;
-    font-size: clamp(1.4rem, 0.95rem + 0.75vw, 1.75rem);
   }
 
-  .closingLine:first-child {
-    padding-right: 0.6em;
-    white-space: nowrap;
+  .dimension {
+    padding-block: 16px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dimension,
+  .dimension::before,
+  .letter {
+    transition: none;
   }
 }

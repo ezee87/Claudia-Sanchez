@@ -6,7 +6,7 @@
   min-height: 44px;
   padding: 0 20px;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: 10px;
   font-family: var(--c-sans);
   font-size: 0.875rem;
   font-weight: 700;

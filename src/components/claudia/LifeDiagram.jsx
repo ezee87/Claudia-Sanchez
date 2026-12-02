@@ -1,11 +1,10 @@
 import { motion } from 'motion/react';
-import { useMediaQuery } from '../../utils/useMediaQuery.js';
 import { ClaudiaEditable } from '../../integration/eze-cms/ClaudiaCms.jsx';
 import styles from './LifeDiagram.module.css';
 
-// Geometría en % del lado del diagrama. En pantallas estrechas los nodos crecen para que las etiquetas
-// (p. ej. RELACIONES) quepan y el área táctil siga siendo cómoda.
-const GEOMETRY = { regular: { radius: 36, node: 19 }, compact: { radius: 33, node: 27 } };
+// Geometría en % del lado del diagrama: cuatro nodos en rombo (L arriba, I derecha, F abajo, E izquierda).
+const RADIUS = 35;
+const NODE = 21;
 const START = -90;
 
 function polar(index, count, radius) {
@@ -14,28 +13,31 @@ function polar(index, count, radius) {
 }
 
 const NODE_REST = { scale: 1, backgroundColor: '#fbfaf7', color: '#1b1a44', borderColor: '#1b1a44' };
-const NODE_ACTIVE = { scale: 1.07, backgroundColor: '#1b1a44', color: '#d5a64a', borderColor: '#1b1a44' };
+const NODE_ACTIVE = { scale: 1.08, backgroundColor: '#1b1a44', color: '#d5a64a', borderColor: '#1b1a44' };
+
+/** Inicial visible en el nodo; si el CMS aún no tiene `letter`, se usa la primera letra del nombre. */
+export const dimensionLetter = (dimension) => (dimension.letter || dimension.label || '').trim().charAt(0).toUpperCase();
 
 /**
- * Diagrama L.I.F.E.: composición SVG (líneas, dibujadas con GSAP) + seis botones DOM reales (estado con Motion).
- * Las dimensiones no son etapas: no hay numeración ni orden de lectura obligatorio.
+ * Diagrama del método LIFE: composición SVG (líneas, dibujadas con GSAP) + un botón DOM real por dimensión (estado con Motion).
+ * Las dimensiones no son etapas: sin numeración. Cada botón resalta su dimensión en la lista que acompaña al diagrama.
  */
-export default function LifeDiagram({ dimensions, selected, onSelect, panelId, cmsSection, hubLabel }) {
-  const compact = useMediaQuery('(max-width: 599.98px)');
-  const { radius, node: nodeSize } = compact ? GEOMETRY.compact : GEOMETRY.regular;
-  const points = dimensions.map((_, index) => polar(index, dimensions.length, radius));
-  const hexagon = points.map(({ x, y }) => `${x.toFixed(2)},${y.toFixed(2)}`);
+export default function LifeDiagram({ dimensions, selected, onSelect, cmsSection, hubLabel, itemId }) {
+  const points = dimensions.map((_, index) => polar(index, dimensions.length, RADIUS));
+  const shape = points.map(({ x, y }) => `${x.toFixed(2)},${y.toFixed(2)}`);
 
   return (
-    <div className={styles.diagram} data-life="diagram" data-compact={compact ? '' : undefined}>
+    <div className={styles.diagram} data-life="diagram">
       <svg className={styles.svg} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-        <polygon className={styles.hexagon} points={hexagon.join(' ')} />
+        <polygon className={styles.shape} points={shape.join(' ')} />
         <circle className={styles.ring} data-life="draw" pathLength="1" cx="50" cy="50" r="47.5" />
         {points.map((point, index) => {
           const next = points[(index + 1) % points.length];
+          const activeIndex = dimensions.findIndex(({ id }) => id === selected);
+          const lit = activeIndex >= 0 && (index === activeIndex || (index + 1) % points.length === activeIndex);
           return (
             <line
-              className={styles.edge}
+              className={`${styles.edge} ${lit ? styles.edgeActive : ''}`}
               data-life="draw-edge"
               pathLength="1"
               key={`edge-${dimensions[index].id}`}
@@ -73,13 +75,14 @@ export default function LifeDiagram({ dimensions, selected, onSelect, panelId, c
             className={styles.slot}
             data-life="node"
             key={dimension.id}
-            style={{ left: `${x - nodeSize / 2}%`, top: `${y - nodeSize / 2}%`, width: `${nodeSize}%` }}
+            style={{ left: `${x - NODE / 2}%`, top: `${y - NODE / 2}%`, width: `${NODE}%` }}
           >
             <motion.button
               type="button"
               className={styles.node}
               aria-pressed={isSelected}
-              aria-controls={panelId}
+              aria-controls={itemId(dimension)}
+              aria-label={dimension.label}
               onClick={() => onSelect(isSelected ? null : dimension.id)}
               initial={false}
               animate={isSelected ? NODE_ACTIVE : NODE_REST}
@@ -87,7 +90,7 @@ export default function LifeDiagram({ dimensions, selected, onSelect, panelId, c
               whileTap={{ scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 380, damping: 30 }}
             >
-              <ClaudiaEditable sectionKey={cmsSection} fieldPath={`dimensions.${index}.label`}><span>{dimension.label}</span></ClaudiaEditable>
+              <ClaudiaEditable sectionKey={cmsSection} fieldPath={`dimensions.${index}.letter`}><span aria-hidden="true">{dimensionLetter(dimension)}</span></ClaudiaEditable>
             </motion.button>
           </span>
         );

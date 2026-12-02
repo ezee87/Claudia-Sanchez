@@ -59,7 +59,7 @@ const sectionReads = (calls) => calls.filter(([fn]) => fn === 'get_public_sectio
 // Realmente faltante: error de integridad, aunque otras estén ocultas.
 await assert.rejects(build(fakeSupabase({ '/::testimonios': false }, { missing: ['/::hero'] })), /\/::hero: no existe en Supabase/);
 // Visible en el índice pero sin fila pública: inconsistencia, el build falla.
-await assert.rejects(build(fakeSupabase({}, { noContent: ['/personas::hero'] })), /\/personas::hero: se esperaba 1 fila y llegaron 0/);
+await assert.rejects(build(fakeSupabase({}, { noContent: ['/ejecutivos::hero'] })), /\/ejecutivos::hero: se esperaba 1 fila y llegaron 0/);
 // Supabase no disponible o RPC sin instalar: el build falla y nunca supone secciones ocultas.
 const failing = (response) => ({ fetchImpl: async () => { if (response instanceof Error) throw response; return response; } });
 await assert.rejects(build(failing(new TypeError('fetch failed'))), /índice de secciones: fetch failed/);
@@ -90,12 +90,14 @@ try {
   const { CmsEditable } = await server.ssrLoadModule('/src/integration/eze-cms/CmsEditable.tsx');
   const render = (route) => renderToStaticMarkup(React.createElement(MemoryRouter, { initialEntries: [route] }, React.createElement(App)));
   const order = (html, ids) => ids.map((id) => html.indexOf(`id="${id}"`));
+  // Los títulos de Inicio van en dos tonos (la segunda parte en <em>): el texto se compara sin etiquetas.
+  const textOf = (html) => html.replace(/<[^>]+>/g, '');
   const increasing = (positions) => positions.every((p, i) => p >= 0 && (i === 0 || p > positions[i - 1]));
 
   // Primer render: las ocultas no aparecen (ni con el contenido local) y las visibles conservan su orden.
   let home = render('/');
   assert.ok(!home.includes('id="testimonios"') && !home.includes(content['/'].testimonios.items[0].quote), 'Sin testimonios ni su texto local');
-  assert.ok(increasing(order(home, ['sobre-mi', 'servicios', 'enfoque', 'articulos', 'contacto'])), 'Orden de las visibles');
+  assert.ok(increasing(order(home, ['por-que-conmigo', 'sobre-mi', 'resultados', 'momentos', 'articulos', 'contacto'])), 'Orden de las visibles');
   assert.equal((home.match(/<h1[ >]/g) || []).length, 1);
   const empresas = render('/empresas');
   assert.ok(!empresas.includes('id="servicios"') && !empresas.includes('id="testimonios"'));
@@ -105,12 +107,13 @@ try {
   const landing = render('/diseno-de-carrera');
   assert.ok(!landing.includes('id="testimonios"') && !landing.includes(careerTestimonials.items[0].quote), 'Sin testimonios de la landing');
   assert.ok(!landing.includes('href="#testimonios"'), 'Sin enlaces de navegación a la sección oculta');
-  assert.ok(!landing.includes('data-rv="reserve"') && landing.includes('id="sobre-mi"'), 'Cierre oculto, Sobre mí visible');
-  assert.ok(increasing(order(landing, ['inicio', 'situaciones', 'enfoque', 'sobre-mi'])));
+  assert.ok(!landing.includes('data-rv="reserve"') && landing.includes('id="programas"'), 'Cierre oculto, programas visibles');
+  assert.ok(!landing.includes('href="#agendar"'), 'Con el cierre oculto, «Agendar» no apunta a un ancla inexistente');
+  assert.ok(increasing(order(landing, ['inicio', 'situaciones', 'metodo-life', 'programas'])));
   const articulos = render('/articulos');
   assert.ok(!articulos.includes('articles-listing') && articulos.includes('id="intro"'), 'Listado oculto, intro visible');
   assert.ok(render('/articulos/no-disponible').includes('article-detail'), 'El detalle de artículo sigue funcionando');
-  for (const route of ['/personas', '/comunidad-y-experiencias', '/gracias', '/no-existe']) assert.equal((render(route).match(/<h1[ >]/g) || []).length, 1, route);
+  for (const route of ['/ejecutivos', '/comunidad-y-experiencias', '/gracias', '/no-existe']) assert.equal((render(route).match(/<h1[ >]/g) || []).length, 1, route);
   const config = { siteSlug: 'claudia-sanchez', supabaseUrl: '', supabasePublishableKey: '' };
   const child = React.createElement('p', null, 'texto');
   assert.equal(CmsEditable({ config, pageRoute: '/', sectionKey: 'testimonios', fieldPath: 'title', children: child }), null, 'Campo de sección oculta: no se renderiza');
@@ -127,19 +130,19 @@ try {
     return { content: null, error: null };
   };
   const index = (entries) => new Map(allIds.map((id) => [id, !hiddenAtBuild.includes(id)]).concat(entries));
-  await runtime.applyCmsSectionIndex(site, index([['/::servicios', false], ['/::testimonios', true], ['/empresas::servicios', true], ['/empresas::testimonios', true]]), readSection);
+  await runtime.applyCmsSectionIndex(site, index([['/::momentos', false], ['/::testimonios', true], ['/empresas::servicios', true], ['/empresas::testimonios', true]]), readSection);
   assert.ok(!reads.includes('/::hero'), 'Las secciones que ya estaban visibles no se vuelven a leer');
   home = render('/');
-  assert.ok(!home.includes('id="servicios"'), 'Ocultada con la página abierta');
-  assert.ok(home.includes('Testimonios desde Eze CMS') && !home.includes(content['/'].testimonios.title), 'Revelada con el contenido de Eze CMS, no con el local');
-  assert.ok(increasing(order(home, ['sobre-mi', 'enfoque', 'testimonios', 'articulos', 'contacto'])), 'Recupera su posición original');
+  assert.ok(!home.includes('id="momentos"'), 'Ocultada con la página abierta');
+  assert.ok(textOf(home).includes('Testimonios desde Eze CMS') && !textOf(home).includes(content['/'].testimonios.title), 'Revelada con el contenido de Eze CMS, no con el local');
+  assert.ok(increasing(order(home, ['por-que-conmigo', 'resultados', 'testimonios', 'articulos', 'contacto'])), 'Recupera su posición original');
   assert.ok(visibility.isCmsSectionHidden(site, '/empresas', 'servicios'), 'Sin contenido legible (error) sigue oculta');
   assert.ok(visibility.isCmsSectionHidden(site, '/empresas', 'testimonios'), 'Sin fila pública sigue oculta');
   // Una sección ausente del índice no cambia de estado.
   await runtime.applyCmsSectionIndex(site, new Map([['/::hero', false]]), readSection);
   assert.ok(visibility.isCmsSectionHidden(site, '/', 'hero'));
-  assert.ok(!visibility.isCmsSectionHidden(site, '/', 'testimonios') && !visibility.isCmsSectionHidden(site, '/', 'enfoque'), 'Las ausentes del índice conservan su estado');
-  visibility.updateCmsSectionVisibility(site, new Map([['/::hero', true], ['/::servicios', true]]));
+  assert.ok(!visibility.isCmsSectionHidden(site, '/', 'testimonios') && !visibility.isCmsSectionHidden(site, '/', 'resultados'), 'Las ausentes del índice conservan su estado');
+  visibility.updateCmsSectionVisibility(site, new Map([['/::hero', true], ['/::momentos', true]]));
   // Supabase no disponible durante la navegación: el lector devuelve error (nunca un índice vacío) y nada cambia.
   const before = render('/');
   for (const rpc of [async () => { throw new TypeError('Failed to fetch'); }, async () => ({ data: null, error: { message: 'HTTP 503' } }), async () => ({ data: { rows: [] }, error: null }), async () => ({ data: [{ page_route: '/' }], error: null })]) {
@@ -155,19 +158,19 @@ try {
 
   // Aviso de visibilidad del preview de Eze CMS (EZE_CMS_UPDATE_SECTION_VISIBILITY).
   const notify = (data, read = async () => ({ content: null, error: null })) => runtime.applyPreviewSectionVisibility(site, data, read);
-  const msg = (extra) => ({ type: 'EZE_CMS_UPDATE_SECTION_VISIBILITY', site, pageRoute: '/', sectionKey: 'enfoque', ...extra });
+  const msg = (extra) => ({ type: 'EZE_CMS_UPDATE_SECTION_VISIBILITY', site, pageRoute: '/', sectionKey: 'por-que-conmigo', ...extra });
   assert.equal(await notify(msg({ visible: false })), true);
-  assert.ok(!render('/').includes('id="enfoque"'), 'Ocultar desmonta la sección');
-  assert.equal(await notify(msg({ visible: true, content: { title: 'Enfoque desde el preview' } })), true);
+  assert.ok(!render('/').includes('id="por-que-conmigo"'), 'Ocultar desmonta la sección');
+  assert.equal(await notify(msg({ visible: true, content: { title: 'Razones desde el preview' } })), true);
   home = render('/');
-  assert.ok(home.includes('Enfoque desde el preview') && !home.includes(content['/'].enfoque.title), 'Mostrar usa el contenido del CMS, no el local');
-  assert.ok(increasing(order(home, ['sobre-mi', 'servicios', 'enfoque', 'testimonios', 'articulos'])), 'Vuelve a su posición');
+  assert.ok(textOf(home).includes('Razones desde el preview') && !textOf(home).includes(content['/']['por-que-conmigo'].title), 'Mostrar usa el contenido del CMS, no el local');
+  assert.ok(increasing(order(home, ['por-que-conmigo', 'sobre-mi', 'resultados', 'momentos', 'testimonios', 'articulos'])), 'Vuelve a su posición');
   // Sin contenido en el aviso: se lee el público; si no hay, sigue oculta.
-  await notify(msg({ sectionKey: 'servicios', visible: false }));
-  assert.equal(await notify(msg({ sectionKey: 'servicios', visible: true }), async () => ({ content: null, error: new Error('red caída') })), false);
-  assert.ok(visibility.isCmsSectionHidden(site, '/', 'servicios'), 'Sin contenido disponible no se muestra el fallback');
-  assert.equal(await notify(msg({ sectionKey: 'servicios', visible: true }), async () => ({ content: { title: 'Servicios públicos' }, error: null })), true);
-  assert.ok(render('/').includes('Servicios públicos'));
+  await notify(msg({ sectionKey: 'momentos', visible: false }));
+  assert.equal(await notify(msg({ sectionKey: 'momentos', visible: true }), async () => ({ content: null, error: new Error('red caída') })), false);
+  assert.ok(visibility.isCmsSectionHidden(site, '/', 'momentos'), 'Sin contenido disponible no se muestra el fallback');
+  assert.equal(await notify(msg({ sectionKey: 'momentos', visible: true }), async () => ({ content: { title: 'Servicios públicos' }, error: null })), true);
+  assert.ok(textOf(render('/')).includes('Servicios públicos'));
   // Avisos consecutivos: si llega «ocultar» mientras «mostrar» espera su contenido, gana el último.
   let release; const slow = new Promise((resolve) => { release = resolve; });
   const showing = notify(msg({ sectionKey: 'contacto', visible: true }), () => slow);

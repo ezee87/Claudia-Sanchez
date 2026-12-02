@@ -96,24 +96,24 @@ assert.equal(globalIndexing({ allow: '1', siteUrl: SITE, host: 'claudiasanchez.e
 console.log('SEO CMS OK: bloqueo global, noindex individual y /404 y /gracias siempre fuera');
 
 // 5. Páginas: get_public_page_seo > sección seo (si no está oculta) > nada.
-const section = { title: 'Para personas | Claudia Sánchez Urencio', description: 'Descripción de la sección.' };
+const section = { title: 'Programas para ejecutivos | Claudia Sánchez Urencio', description: 'Descripción de la sección.' };
 assert.deepEqual(resolvePageSeo({ pageSeo: null, section, hidden: false }), { title: section.title, description: section.description, canonical: null, noindex: false });
 assert.deepEqual(resolvePageSeo({ pageSeo: { seo_title: 'SEO de página', meta_description: 'Desc. CMS', canonical_url: `${SITE}/p`, noindex: true }, section, hidden: false }),
   { title: 'SEO de página', description: 'Desc. CMS', canonical: `${SITE}/p`, noindex: true });
 assert.deepEqual(resolvePageSeo({ pageSeo: { seo_title: '', meta_description: null, noindex: false }, section, hidden: true }), { title: undefined, description: undefined, canonical: null, noindex: false }, 'Sección oculta: sin título ni descripción');
-assert.equal(resolveCanonical({ cmsCanonical: null, origin: null, path: '/personas' }), '', 'Sin dominio ni canonical_url: ninguno');
+assert.equal(resolveCanonical({ cmsCanonical: null, origin: null, path: '/ejecutivos' }), '', 'Sin dominio ni canonical_url: ninguno');
 console.log('SEO CMS OK: fallbacks seguros de páginas');
 
 // 6. HTML por página del build.
 {
-  const manifest = { site: { key: 'claudia-sanchez' }, pages: ['/', '/personas', '/gracias', '/articulos/:slug', '/404', '/diseno-de-carrera'].map(route => ({ route })) };
+  const manifest = { site: { key: 'claudia-sanchez' }, pages: ['/', '/ejecutivos', '/gracias', '/articulos/:slug', '/404', '/diseno-de-carrera'].map(route => ({ route })) };
   const sources = await loadPageSeoSources(process.cwd());
   const snapshot = {
     site: 'claudia-sanchez', globals: {}, hidden: ['/diseno-de-carrera::seo'],
-    sections: { '/personas::seo': { title: 'Personas (CMS) | Claudia Sánchez Urencio', description: 'Desc. de la sección en el CMS' } },
+    sections: { '/ejecutivos::seo': { title: 'Ejecutivos (CMS) | Claudia Sánchez Urencio', description: 'Desc. de la sección en el CMS' } },
     pageSeo: {
       '/': { seo_title: 'Coaching ejecutivo | Claudia Sánchez Urencio', meta_description: 'Meta de inicio desde el CMS', canonical_url: null, noindex: false },
-      '/personas': { seo_title: null, meta_description: null, canonical_url: 'https://claudia-sanchez.vercel.app/personas', noindex: false },
+      '/ejecutivos': { seo_title: null, meta_description: null, canonical_url: 'https://claudia-sanchez.vercel.app/ejecutivos', noindex: false },
       '/gracias': { seo_title: null, meta_description: null, canonical_url: null, noindex: false },
       '/404': null,
       '/diseno-de-carrera': { seo_title: null, meta_description: null, canonical_url: null, noindex: true },
@@ -121,15 +121,15 @@ console.log('SEO CMS OK: fallbacks seguros de páginas');
   };
   const pages = prerenderPages({ template: SHELL, manifest, snapshot, sources, env: finalEnv });
   const byRoute = Object.fromEntries(pages.map(page => [page.route, page]));
-  assert.deepEqual(pages.map(page => page.file), ['index.html', 'personas/index.html', 'gracias/index.html', '404.html', 'diseno-de-carrera/index.html'], 'Sin /articulos/:slug');
+  assert.deepEqual(pages.map(page => page.file), ['index.html', 'ejecutivos/index.html', 'gracias/index.html', '404.html', 'diseno-de-carrera/index.html'], 'Sin /articulos/:slug');
   for (const page of pages) {
     single(page.html, page.route);
     assert.ok(page.html.includes('<div id="root"></div>') && page.html.includes('/assets/app.js'), `${page.route}: la SPA monta igual`);
   }
   assert.ok(byRoute['/'].html.includes('<title>Coaching ejecutivo | Claudia Sánchez Urencio</title>') && byRoute['/'].html.includes('content="Meta de inicio desde el CMS"'), 'SEO de página del CMS');
   assert.ok(byRoute['/'].html.includes(`content="${INDEX}" data-ssr-seo="/"`) && byRoute['/'].html.includes(`<link rel="canonical" href="${SITE}/"`));
-  assert.ok(byRoute['/personas'].html.includes('<title>Personas (CMS) | Claudia Sánchez Urencio</title>'), 'Sin seo_title: sección seo del CMS');
-  assert.ok(byRoute['/personas'].html.includes(`<link rel="canonical" href="${SITE}/personas"`), 'canonical_url temporal ignorada: dominio definitivo');
+  assert.ok(byRoute['/ejecutivos'].html.includes('<title>Ejecutivos (CMS) | Claudia Sánchez Urencio</title>'), 'Sin seo_title: sección seo del CMS');
+  assert.ok(byRoute['/ejecutivos'].html.includes(`<link rel="canonical" href="${SITE}/ejecutivos"`), 'canonical_url temporal ignorada: dominio definitivo');
   assert.ok(byRoute['/gracias'].html.includes(`content="${NOINDEX}"`), '/gracias fuera de indexación');
   assert.ok(byRoute['/404'].html.includes(`content="${NOINDEX}"`) && !byRoute['/404'].html.includes('rel="canonical"'), '/404 sin canonical y fuera de indexación');
   assert.ok(byRoute['/404'].html.includes('<title>Página no encontrada | Claudia Sánchez Urencio</title>'), 'Fallback local');
@@ -138,7 +138,7 @@ console.log('SEO CMS OK: fallbacks seguros de páginas');
   assert.ok(landing.includes('<title>Claudia</title>') && !landing.includes('name="description"'), 'Sección seo oculta: se conserva el título de la plantilla y no hay descripción');
   const local = prerenderPages({ template: SHELL, manifest, snapshot: null, sources, env: {} });
   assert.ok(local.every(page => page.html.includes(`content="${NOINDEX}"`) && !page.html.includes('rel="canonical"')), 'Modo local y sin dominio: bloqueo y sin canonical');
-  assert.ok(local.find(page => page.route === '/personas').html.includes('<title>Para personas | Claudia Sánchez Urencio</title>'), 'Modo local: fallback de content.js');
+  assert.ok(local.find(page => page.route === '/ejecutivos').html.includes('<title>Programas para ejecutivos | Claudia Sánchez Urencio</title>'), 'Modo local: fallback de content.js');
   assert.equal(outputFile('/comunidad-y-experiencias'), 'comunidad-y-experiencias/index.html');
   console.log('SEO CMS OK: HTML por página con SEO del CMS, fallbacks, robots y canonical');
 }
@@ -151,10 +151,10 @@ assert.throws(() => parsePageSeo({}));
 {
   const calls = [];
   const fetchImpl = async (url, init) => { calls.push(JSON.parse(init.body)); return new Response(JSON.stringify(calls.at(-1).p_page_route === '/' ? [{ route: '/' }] : [])); };
-  const manifest = { site: { key: 'claudia-sanchez' }, pages: [{ route: '/' }, { route: '/articulos/:slug' }, { route: '/personas' }] };
+  const manifest = { site: { key: 'claudia-sanchez' }, pages: [{ route: '/' }, { route: '/articulos/:slug' }, { route: '/ejecutivos' }] };
   const result = await fetchPageSeoSnapshot({ url: 'https://example.supabase.co/', key: 'sb_publishable_test', manifest, fetchImpl, attempts: 1 });
-  assert.deepEqual(result, { '/': { route: '/' }, '/personas': null });
-  assert.deepEqual(calls.map(call => call.p_page_route).sort(), ['/', '/personas'], 'Sin /articulos/:slug');
+  assert.deepEqual(result, { '/': { route: '/' }, '/ejecutivos': null });
+  assert.deepEqual(calls.map(call => call.p_page_route).sort(), ['/', '/ejecutivos'], 'Sin /articulos/:slug');
   assert.ok(calls.every(call => call.p_site_slug === 'claudia-sanchez'));
   await assert.rejects(fetchPageSeoSnapshot({ url: 'https://example.supabase.co', key: 'sb_publishable_test', manifest, attempts: 1, fetchImpl: async () => new Response('{}', { status: 401 }) }), /SEO de/);
   console.log('SEO CMS OK: lectura de get_public_page_seo en el build');

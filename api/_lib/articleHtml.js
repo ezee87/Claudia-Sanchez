@@ -1,6 +1,6 @@
 // HTML estático del artículo para api/articulo.js. El cuerpo replica RichNode/renderMarks de
 // src/components/institutional/articles.jsx (scripts/test-article-ssr.mjs verifica que el resultado sea idéntico).
-import { safeHref, safeImage } from '../../src/utils/safeUrl.js';
+import { linkedInSource, safeHref, safeImage } from '../../src/utils/safeUrl.js';
 import { ARTICLE_AUTHOR, articleCoverAlt, articleMediaUrlFrom, editorialDate, formatDate } from '../../src/integration/eze-cms/articleShared.js';
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' };
@@ -61,9 +61,9 @@ export function renderArticleMain(article, { labels, mediaBase }) {
   const validDate = Number.isFinite(Date.parse(date));
   const cover = safeImage(articleMediaUrlFrom(mediaBase, article.cover_image));
   const author = footer.signature?.replace(/^Por\s+/i, '') || ARTICLE_AUTHOR;
-  const source = article.source_url ? safeHref(article.source_url, '') : '';
+  const source = linkedInSource(article.source_url);
   const back = footer.back?.href ? safeHref(footer.back.href, '/articulos') : '';
-  return '<main class="site-container article-detail">'
+  return '<div class="site-container article-detail">'
     + (header.backLabel ? `<a class="article-back" href="/articulos"><span aria-hidden="true">←</span> ${escapeHtml(header.backLabel)}</a>` : '')
     + '<article><header class="article-detail-header">'
     + (header.collection ? `<p class="eyebrow">${escapeHtml(header.collection)}</p>` : '')
@@ -75,9 +75,10 @@ export function renderArticleMain(article, { labels, mediaBase }) {
     + renderArticleBody(article.content, mediaBase)
     + '<footer class="article-end"><div class="article-author">'
     + (footer.signature ? `<p class="article-signature">${escapeHtml(footer.signature)}</p>` : '')
+    + (footer.authorDescription ? `<p class="article-author-line">${escapeHtml(footer.authorDescription)}</p>` : '')
     + '</div>'
     + (source && footer.sourceLabel ? `<a class="article-source" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(footer.sourceLabel)} <span aria-hidden="true">↗</span></a>` : '')
     + '</footer></article>'
     + (back && footer.back.label ? `<a class="article-back-all" href="${escapeHtml(back)}">${escapeHtml(footer.back.label)}</a>` : '')
-    + '</main>';
+    + '</div>';
 }

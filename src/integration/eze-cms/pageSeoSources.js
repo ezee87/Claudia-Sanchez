@@ -4,6 +4,7 @@ import { content } from '../../components/institutional/content.js';
 import { site } from '../../data/claudia/site.js';
 import { LANDING_ROUTE, seoFallback } from '../../data/claudia/landingCms.js';
 
+export { approvedSection } from '../../components/institutional/content.js';
 export { mergeCmsContent } from './useCmsSection';
 
 export function pageSeoFallback(route) {

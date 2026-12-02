@@ -6,8 +6,16 @@ import { articleMediaUrl } from '../../integration/eze-cms/cmsRuntime';
 import { useCmsArticles } from '../../integration/eze-cms/useCmsArticles';
 import { articleCoverAlt } from '../../integration/eze-cms/articleShared.js';
 import Seo from './Seo';
+import { redirectedArticleSlug } from '../../integration/eze-cms/articleSlugRedirects';
+import { linkedInSource } from '../../utils/safeUrl';
 
 const editorialDate = article => article.original_published_at || article.published_at;
+const newestFirst = articles => [...articles].sort((a, b) =>
+  (Date.parse(editorialDate(b)) || 0) - (Date.parse(editorialDate(a)) || 0));
+
+function ArticleDate({ date }) {
+  return Number.isFinite(Date.parse(date)) ? <time dateTime={date}>{formatDate(date)}</time> : null;
+}
 
 // `rest` receives the CMS preview handlers when the status text is wrapped in <Field>.
 function ArticleStatus({ children, kind = '', ...rest }) {
@@ -21,9 +29,9 @@ function ArticleCard({ article, readLabel }) {
   const cover = articleMediaUrl(article.cover_image);
   const date = editorialDate(article);
   return <article className="article-card">
-    <Link to={`/articulos/${article.slug}`} aria-label={`Leer ${article.title}`}>
+    <Link to={`/articulos/${redirectedArticleSlug(article.slug) || article.slug}`} aria-label={`Leer ${article.title}`}>
       <div className="article-cover">{safeImage(cover) && <img src={cover} alt="" width="720" height="480" loading="lazy" />}</div>
-      <div className="article-card-copy"><div className="article-card-text"><time dateTime={date}>{formatDate(date)}</time><h3>{article.title}</h3>{article.excerpt && <p>{article.excerpt}</p>}</div>{listingField('readLabel', <span className="article-read">{readLabel} <span aria-hidden="true">→</span></span>)}</div>
+      <div className="article-card-copy"><div className="article-card-text"><ArticleDate date={date}/><h3>{article.title}</h3>{article.excerpt && <p>{article.excerpt}</p>}</div>{listingField('readLabel', <span className="article-read">{readLabel} <span aria-hidden="true">→</span></span>)}</div>
     </Link>
   </article>;
 }
@@ -48,11 +56,16 @@ export function ArticleCards({ limit, paged = false }) {
   if (loading) return listingField('loading', <ArticleStatus>{labels.loading}</ArticleStatus>);
   if (error) return <ArticleStatus kind="is-error">{listingField('error', <strong>{labels.error}</strong>)}<span>{error.message}</span></ArticleStatus>;
   const total = articles.length;
-  const visible = paged ? articles.slice(0, count) : articles.slice(0, limit);
+  const visible = paged ? newestFirst(articles).slice(0, count) : articles.slice(0, limit);
   if (!visible.length) return listingField('empty', <ArticleStatus>{labels.empty}</ArticleStatus>);
   const allShown = visible.length >= total;
+  const showMore = () => {
+    setCount(Math.min(count + PAGE_SIZE, total));
+    requestAnimationFrame(() => gridRef.current?.children[count]?.querySelector('a')?.focus({ preventScroll: true }));
+  };
   const showLess = () => {
     setCount(PAGE_SIZE);
+    gridRef.current?.querySelector('a')?.focus({ preventScroll: true });
     // Evita quedar desplazado en una zona vacía tras colapsar la lista.
     const top = gridRef.current?.getBoundingClientRect().top;
     if (top !== undefined && top < 0) {
@@ -65,12 +78,11 @@ export function ArticleCards({ limit, paged = false }) {
   // Separate text nodes per placeholder, as the original JSX produced: a single joined string renders with different kerning.
   const countText = labels.countTemplate.split(/(\{n\}|\{total\})/).filter(Boolean)
     .map(part => part === '{n}' ? visible.length : part === '{total}' ? total : part);
-  return <>{grid}{total > PAGE_SIZE && <div className="article-pager">
+  return <>{grid}<div className="article-pager">
     {listingField('countTemplate', <p className="article-count" role="status" aria-live="polite">{countText}</p>)}
-    {allShown
-      ? listingField('lessLabel', <button type="button" className="editorial-button article-more" onClick={showLess}>{labels.lessLabel}</button>)
-      : listingField('moreLabel', <button type="button" className="editorial-button article-more" onClick={() => setCount(c => Math.min(c + PAGE_SIZE, total))}>{labels.moreLabel}</button>)}
-  </div>}</>;
+    {!allShown && listingField('moreLabel', <button type="button" className="editorial-button article-more" onClick={showMore}>{labels.moreLabel}</button>)}
+    {visible.length > PAGE_SIZE && listingField('lessLabel', <button type="button" className="editorial-button article-more" onClick={showLess}>{labels.lessLabel}</button>)}
+  </div></>;
 }
 
 function renderMarks(node, content) {
@@ -120,11 +132,11 @@ export function ArticleDetail() {
   const article = articles[0];
   const date = article && editorialDate(article);
   const cover = article && articleMediaUrl(article.cover_image);
-  const related = article ? relatedArticles(allArticles, article) : [];
+  const related = article ? relatedArticles(newestFirst(allArticles), article) : [];
   // La firma pertenece a pie-articulo: si esa sección está oculta, el autor sale del global del pie.
   const author = (!footerHidden && footer.signature?.replace(/^Por\s+/i, '')) || site.brand;
-  const sourceHref = article?.source_url ? safeHref(article.source_url, '') : '';
-  return <><Seo route="/articulos/:slug" article={article} missing={!loading && !error && !article} /><main className="site-container article-detail">
+  const sourceHref = linkedInSource(article?.source_url);
+  return <><Seo route="/articulos/:slug" article={article} missing={!loading && !error && !article} /><div className="site-container article-detail">
     {detailField('encabezado', 'backLabel', <Link className="article-back" to="/articulos"><span aria-hidden="true">←</span> {header.backLabel}</Link>)}
     {loading && <ArticleStatus>{detailField('contenido', 'loading', <h1>{body.loading}</h1>)}</ArticleStatus>}
     {error && <ArticleStatus kind="is-error">{detailField('contenido', 'error', <strong>{body.error}</strong>)}<span>{error.message}</span></ArticleStatus>}
@@ -133,14 +145,14 @@ export function ArticleDetail() {
       <header className="article-detail-header">
         <Field route="/articulos/:slug" section="encabezado" path="collection"><p className="eyebrow">{header.collection}</p></Field>
         <h1>{article.title}</h1>
-        <p className="article-meta"><time dateTime={date}>{formatDate(date)}</time><span aria-hidden="true">·</span><span>{author}</span></p>
+        <p className="article-meta"><ArticleDate date={date}/><span aria-hidden="true">·</span><span>{author}</span></p>
       </header>
       {safeImage(cover) && <figure className="article-figure"><img className="article-hero" src={cover} alt={articleCoverAlt(article)} width="1000" height="650" /></figure>}
       <ArticleBody content={article.content} />
       <footer className="article-end">
         <div className="article-author">
           <Field route="/articulos/:slug" section="pie-articulo" path="signature"><p className="article-signature">{footer.signature}</p></Field>
-          {site.line && <p className="article-author-line">{site.line}</p>}
+          {detailField('pie-articulo', 'authorDescription', <p className="article-author-line">{footer.authorDescription}</p>)}
         </div>
         {sourceHref && detailField('pie-articulo', 'sourceLabel', <a className="article-source" href={sourceHref} target="_blank" rel="noopener noreferrer">{footer.sourceLabel} <span aria-hidden="true">↗</span></a>)}
       </footer>
@@ -150,5 +162,5 @@ export function ArticleDetail() {
       <div className="article-grid">{related.map(item => <ArticleCard key={item.id} article={item} readLabel={labels.readLabel} />)}</div>
     </aside>}
     <CmsLink route="/articulos/:slug" section="pie-articulo" path="back" value={footer.back} className="article-back-all" />
-  </main></>;
+  </div></>;
 }

@@ -4,7 +4,7 @@ import { Field, useSection } from './Cms';
 import { content, safeHref } from './content';
 import { WHATSAPP_URLS } from '../../data/institutional/whatsapp';
 
-const TYPES = [['persona', 'personLabel'], ['empresa', 'companyLabel'], ['otro', 'otherLabel']];
+const TYPES = [['persona', 'personLabel'], ['empresa', 'companyLabel'], ['comunidad', 'communityLabel'], ['otro', 'otherLabel']];
 
 function Arrow() {
   return <svg className="cc-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>;
@@ -23,11 +23,12 @@ export default function ContactForm({ sendInquiry }) {
   const { content: c, hidden: formHidden } = useSection('/contacto', 'formulario');
   const { content: direct, hidden: directHidden } = useSection('/contacto', 'contacto-directo');
   const [query] = useSearchParams();
-  const queryType = query.get('tipo');
-  const [type, setType] = useState(queryType === 'empresa' ? 'empresa' : 'persona');
+  const requested = query.get('tipo');
+  const queryType = TYPES.some(([value]) => value === requested) ? requested : '';
+  const [type, setType] = useState(queryType);
   const [status, setStatus] = useState('idle');
   const busy = useRef(false);
-  useEffect(() => setType(queryType === 'empresa' ? 'empresa' : 'persona'), [queryType]);
+  useEffect(() => setType(queryType), [queryType]);
   const field = (path, child) => <Field route="/contacto" section="formulario" path={path}>{child}</Field>;
 
   async function submit(e) {
@@ -44,6 +45,7 @@ export default function ContactForm({ sendInquiry }) {
       if (result?.ok !== true) throw new Error('Submission failed');
       setStatus('success');
       form.reset();
+      setType(queryType);
     } catch { setStatus('error'); } finally { busy.current = false; }
   }
 
@@ -75,7 +77,7 @@ export default function ContactForm({ sendInquiry }) {
           </div>
         </fieldset>
         {type === 'empresa' && <div className="cf-field">{field('companyFieldLabel', <label htmlFor="contact-company">{c.companyFieldLabel}</label>)}{field('companyPlaceholder', <input id="contact-company" name="company" autoComplete="organization" placeholder={c.companyPlaceholder} maxLength={200}/>)}</div>}
-        <div className="cf-field">{field('messageLabel', <label htmlFor="contact-message">{c.messageLabel}</label>)}{field('messagePlaceholder', <textarea id="contact-message" name="message" placeholder={c.messagePlaceholder} required rows={5} maxLength={5000}/>)}</div>
+        <div className="cf-field">{field('messageLabel', <label htmlFor="contact-message">{c.messageLabel}</label>)}{field('messagePlaceholder', <textarea id="contact-message" name="message" placeholder={c.messagePlaceholder} required rows={4} maxLength={5000}/>)}</div>
         {field('submitLabel', <button type="submit" className="cf-submit" disabled={status === 'loading'}><span>{status === 'loading' ? c.loading : c.submitLabel}</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg></button>)}
         <div id="contact-status" role={status === 'error' ? 'alert' : 'status'} aria-live="polite">
           {status === 'unavailable' && field('pending', <p className="cf-unavailable">{c.pending}</p>)}

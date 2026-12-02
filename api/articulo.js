@@ -2,6 +2,7 @@
 // (título, metadatos, JSON-LD y cuerpo) sobre el index.html del build, y React monta encima como en el resto del sitio.
 // 200 publicado · 404 inexistente o no publicado · 503 Supabase no disponible · 500 configuración incompleta.
 import { readFile } from 'node:fs/promises';
+import { previousArticleSlug } from '../src/integration/eze-cms/articleSlugRedirects.js';
 import { fetchPublishedArticle } from './_lib/articleSource.js';
 import { articleResponse, assertTemplate, seoPolicy } from './_lib/articlePage.js';
 
@@ -42,7 +43,12 @@ export default async function handler(req, res) {
     return;
   }
   const slug = new URL(req.url, 'http://localhost').searchParams.get('slug');
-  const result = isValidSlug(slug) ? await fetchPublishedArticle(slug, { env: process.env }) : { status: 'missing' };
+  let result = isValidSlug(slug) ? await fetchPublishedArticle(slug, { env: process.env }) : { status: 'missing' };
+  const previous = previousArticleSlug(slug);
+  if (result.status === 'missing' && previous) {
+    result = await fetchPublishedArticle(previous, { env: process.env });
+    if (result.status === 'found') result = { ...result, article: { ...result.article, slug } };
+  }
   if (result.error) console.error(`[articulo] ${result.status} (${slug}):`, result.error.message);
   const policy = seoPolicy(process.env, req.headers['x-forwarded-host'] || req.headers.host);
   send(res, req.method, articleResponse(result, { template: html, policy, labels: await readLabels(), mediaBase: process.env.VITE_SUPABASE_URL?.trim() }));

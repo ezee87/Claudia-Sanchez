@@ -11,6 +11,7 @@ import { articleResponse, seoPolicy } from '../api/_lib/articlePage.js';
 import { fetchPublishedArticle } from '../api/_lib/articleSource.js';
 import { loadPageSeoSources, prerenderPages } from './seo-prerender-plugin.mjs';
 import { NOINDEX } from '../src/integration/eze-cms/seoShared.js';
+import { ARTICLE_SLUG_REDIRECTS } from '../src/integration/eze-cms/articleSlugRedirects.js';
 
 const root = process.cwd();
 // VERCEL_CONFIG permite comprobar otra versión de la configuración (p. ej. que la anterior fallaba).
@@ -62,7 +63,7 @@ const server = http.createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
   for (const rule of redirects) {
     const match = pathname.match(rule.pattern);
-    if (match) { res.writeHead(rule.permanent ? 308 : 307, { Location: fill(rule.destination, match.groups ?? {}) }); res.end(); return; }
+    if (match) { res.writeHead(rule.statusCode ?? (rule.permanent ? 308 : 307), { Location: fill(rule.destination, match.groups ?? {}) }); res.end(); return; }
   }
   const file = staticFile(pathname);
   if (file) { res.writeHead(200, { 'Content-Type': file.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/plain' }); res.end(fs.readFileSync(file)); return; }
@@ -95,7 +96,7 @@ try {
     assert.equal(response.status, 200, `${page.route} debe responder 200`);
     assert.equal(response.body, page.html, `${page.route}: su HTML prerenderizado`);
   }
-  for (const pathname of ['/personas/', '/contacto?tipo=empresa', '/assets/app.js', '/robots.txt']) assert.equal((await get(pathname)).status, 200, pathname);
+  for (const pathname of ['/ejecutivos/', '/contacto?tipo=empresa', '/assets/app.js', '/robots.txt']) assert.equal((await get(pathname)).status, 200, pathname);
   console.log(`HTTP OK: ${pages.length - 1} páginas existentes responden 200 con su HTML prerenderizado`);
 
   // Rutas inexistentes: 404 real con la página 404 actual y noindex.
@@ -119,8 +120,17 @@ try {
   assert.equal((await get('/articulos/algo')).status, 404, '…que termina en 404 si el artículo no existe');
   assert.deepEqual(await get(`/newsletter/${ARTICLE.slug}`).then(r => [r.status, r.location]), [308, `/articulos/${ARTICLE.slug}`]);
   assert.deepEqual(await get('/newsletter').then(r => [r.status, r.location]), [308, '/articulos']);
+  for (const [oldSlug,newSlug] of Object.entries(ARTICLE_SLUG_REDIRECTS)) {
+    for (const source of [`/articulos/${oldSlug}`, `/articulos/${oldSlug}/`, `/newsletter/${oldSlug}`, `/newsletter/${oldSlug}/`]) {
+      assert.deepEqual(await get(source).then(r => [r.status,r.location]), [308, `/articulos/${newSlug}`], `${source}: un solo salto al slug definitivo`);
+    }
+  }
   assert.deepEqual(await get('/disena-tu-futuro').then(r => [r.status, r.location]), [308, '/diseno-de-carrera']);
-  console.log('HTTP OK: artículos 200/404 y redirecciones 308 (barra final, newsletter, diseña tu futuro)');
+  // Ejecutivos: la URL anterior responde 301 permanente hacia la nueva (con y sin barra final); sus subrutas siguen en 404.
+  for (const source of ['/personas', '/personas/']) assert.deepEqual(await get(source).then(r => [r.status, r.location]), [301, '/ejecutivos'], source);
+  assert.equal((await get('/ejecutivos')).status, 200, '/ejecutivos responde 200');
+  assert.ok(!pages.some(page => page.route === '/personas'), 'No se genera HTML para la ruta retirada');
+  console.log('HTTP OK: artículos 200/404, redirecciones 308 (barra final, newsletter, diseña tu futuro) y 301 /personas → /ejecutivos');
 } finally {
   server.close();
   fs.rmSync(dist, { recursive: true, force: true });

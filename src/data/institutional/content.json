@@ -1,195 +1,192 @@
 {
   "/": {
     "hero": {
-      "title": "Coaching ejecutivo, desarrollo de liderazgo y estrategia de carrera.",
-      "paragraph1": "Acompaño a líderes, ejecutivos y organizaciones a reconocer nuevas posibilidades, tomar mejores decisiones y avanzar con claridad, combinando más de 20 años de experiencia corporativa con una mirada estratégica y humana.",
-      "eyebrow": "Claudia Sánchez Urencio",
+      "eyebrow": "Transiciones de carrera para directivos",
+      "title": "Tu carrera sostiene mucho más que un puesto.",
+      "paragraph1": "Acompaño a directivos a anticipar y repensar su transición de manera estratégica, para que cada transición sea el inicio de lo que sigue, con un nuevo propósito y las mejores herramientas de empleabilidad.",
       "cta": {
-        "label": "Conoce mi trabajo",
-        "href": "#servicios"
+        "label": "Agenda una conversación",
+        "href": "https://calendly.com/claudiasanchezurencio/45min"
+      },
+      "secondaryCta": {
+        "label": "Soy empresa",
+        "href": "/empresas"
       },
       "image": "/assets/claudia-sanchez/claudia-bg-hero.png",
       "alt": "Claudia Sánchez Urencio"
     },
-    "sobre-mi": {
-      "title": "Una trayectoria construida desde el liderazgo, las personas y la transformación.",
-      "paragraph1": "Soy Claudia Sánchez Urencio, coach ejecutiva y especialista en desarrollo de liderazgo y estrategia de carrera.",
-      "paragraph2": "Mi trayectoria profesional comenzó dentro de grandes organizaciones, donde durante más de 20 años trabajé de cerca con líderes, equipos y áreas de negocio, acompañando decisiones relacionadas con talento, desarrollo organizacional y transformación.",
-      "paragraph3": "Ocupé posiciones de liderazgo en Recursos Humanos en compañías internacionales como Diageo y Kraft Foods, con responsabilidades regionales en América Latina.",
-      "paragraph4": "Esa experiencia me permitió conocer de primera mano los desafíos que enfrentan quienes lideran organizaciones, desarrollan equipos o atraviesan decisiones importantes en su carrera.",
-      "paragraph5": "Hoy combino esa perspectiva corporativa con mi formación en coaching para acompañar tanto a ejecutivos que buscan construir su siguiente etapa como a empresas que quieren fortalecer su liderazgo y desarrollar su talento.",
-      "experienceHeading": "Experiencia corporativa",
-      "metricValue": "20",
-      "metricSuffix": "+",
-      "metricLabelMobile": "Años de experiencia corporativa",
-      "metricLabel": "años de experiencia\ncorporativa",
-      "primaryLogo": "/assets/claudia-sanchez/testimonials/diageo-crop.png",
-      "primaryLogoAlt": "Diageo",
-      "secondaryLogo": "/assets/claudia-sanchez/testimonials/kraft.png",
-      "secondaryLogoAlt": "Kraft Foods",
-      "roleLine": "Liderazgo en Recursos Humanos",
-      "regionLine": "Responsabilidades regionales en América Latina",
-      "regionLineDesktop": "Responsabilidades regionales\nAmérica Latina",
-      "credentials": [
-        {
-          "_id": "item-1",
-          "visible": 0,
-          "title": "Psicología Organizacional — Universidad Iberoamericana",
-          "status": "pendiente"
-        },
-        {
-          "_id": "item-2",
-          "visible": 0,
-          "title": "ACC — International Coaching Federation (ICF)",
-          "status": "pendiente"
-        },
-        {
-          "_id": "item-3",
-          "visible": 0,
-          "title": "Certified Master of Career Services — NCDA",
-          "status": "pendiente"
-        },
-        {
-          "_id": "item-4",
-          "visible": 0,
-          "title": "Transition Certified Coach — Coaching.com",
-          "status": "pendiente"
-        },
-        {
-          "_id": "item-5",
-          "visible": 0,
-          "title": "Máster en Diversidad Generacional — LUXONOMY",
-          "status": "pendiente"
-        }
-      ]
-    },
-    "servicios": {
-      "title": "Tres formas de construir la siguiente etapa con estrategia.",
+    "por-que-conmigo": {
+      "title": "Por qué conmigo",
+      "paragraph1": "Cuando una carrera se mueve, se mueve todo lo demás. Por eso no miro solo el puesto: diseño tu carrera completa con una mirada integral. Subir, moverte o reinventarte: lo importante es progresar.",
       "items": [
         {
-          "_id": "item-1",
+          "_id": "carreras-largas",
           "visible": 1,
-          "eyebrow": "Para personas",
-          "title": "Construir una carrera con dirección, propósito y nuevas posibilidades.",
-          "description": "Acompaño a ejecutivos y profesionales con experiencia que buscan fortalecer su liderazgo, prepararse para una transición o diseñar estratégicamente la siguiente etapa de su trayectoria. El trabajo combina reflexión, claridad, herramientas prácticas y acciones concretas para avanzar hacia sus objetivos.",
-          "href": "/personas"
-        },
-        {
-          "_id": "item-2",
-          "visible": 1,
-          "eyebrow": "Para empresas",
-          "title": "Fortalecer el liderazgo y acompañar el cambio organizacional.",
-          "description": "Trabajo con organizaciones que buscan desarrollar a sus líderes, potenciar el desempeño de sus equipos y acompañar procesos de transformación y transición profesional. A través del coaching ejecutivo, la facilitación y programas de desarrollo, contribuyo a conectar el crecimiento de las personas con los desafíos del negocio.",
-          "href": "/empresas"
-        },
-        {
-          "_id": "comunidad",
-          "visible": 1,
-          "eyebrow": "Comunidad y Experiencias",
-          "title": "Perspectiva compartida para decisiones relevantes.",
-          "description": "Espacios de encuentro y experiencias grupales para ejecutivos y líderes que buscan ampliar su perspectiva, reflexionar sobre su siguiente etapa y explorar nuevas posibilidades. A través de conversaciones, aprendizaje compartido y experiencias inmersivas, propongo salir de la dinámica cotidiana para conectar con nuevas ideas, fortalecer relaciones y tomar decisiones con mayor claridad.",
-          "href": "/comunidad-y-experiencias"
-        }
-      ],
-      "cta": {
-        "label": "Conversemos sobre tus necesidades",
-        "href": "/contacto"
-      }
-    },
-    "enfoque": {
-      "title": "Comprender el contexto. Encontrar claridad. Transformarla en acción.",
-      "paragraph1": "Cada persona, equipo y organización tiene una historia, desafíos y objetivos diferentes.",
-      "paragraph2": "Por eso, mi enfoque comienza por escuchar y comprender el contexto antes de proponer soluciones.",
-      "paragraph3": "Combino una mirada sistémica con experiencia corporativa y herramientas de coaching para identificar oportunidades, cuestionar perspectivas y construir estrategias que puedan llevarse a la práctica.",
-      "paragraph4": "Creo en un acompañamiento cercano, que desafía cuando es necesario y que permite a las personas encontrar sus propias respuestas.",
-      "steps": [
-        {
-          "_id": "anticipacion",
-          "visible": 1,
-          "title": "Anticipación",
-          "description": "Leer el contexto, identificar tendencias y abrir nuevas posibilidades."
-        },
-        {
-          "_id": "estrategia",
-          "visible": 1,
-          "title": "Estrategia",
-          "description": "Transformar la reflexión en dirección y planes concretos."
+          "title": "Carreras largas",
+          "description": "Las vidas se extendieron y las carreras también. Te ayudo a diseñar no solo tu siguiente paso, sino una carrera que dure."
         },
         {
           "_id": "ecosistema",
           "visible": 1,
-          "title": "Ecosistema",
-          "description": "Conectar personas, ideas y recursos para potenciar el impacto."
+          "title": "Un ecosistema, no una sola persona",
+          "description": "Trabajo con un ecosistema de especialistas para darte una mirada integral de tu carrera y de todo lo que sostiene."
+        },
+        {
+          "_id": "vision",
+          "visible": 1,
+          "title": "Visión de quien decide y de quien ha migrado",
+          "description": "15 años dirigiendo talento en multinacionales y una carrera construida en México, Brasil y Estados Unidos."
         }
-      ],
-      "highlight": "Porque el desarrollo y la transformación requieren algo más que buenas ideas: necesitan claridad, compromiso y acción."
+      ]
+    },
+    "sobre-mi": {
+      "eyebrow": "Sobre mí",
+      "title": "Conozco las transiciones de carrera desde ambos lados.",
+      "paragraph1": "Durante 15 años diseñé la estrategia de talento de multinacionales como Kraft Foods y Diageo: planes de sucesión, desarrollo de líderes y carreras ejecutivas. Estuve en la mesa donde se decide quién crece, quién sucede a quién y quién sale.",
+      "paragraph2": "Después de los 40 me tocó vivirlo a mí. Viví una reestructura desde dentro, dejé el corporativo y tuve que volver a ser aprendiz. Más tarde reinicié en otros países. Aprendí que lo que más asusta no es el cambio, sino la transición.",
+      "paragraph3": "Hoy mi especialidad es la longevidad de carrera: acompaño a directivos que tienen 20 o 30 años de trabajo por delante, con la mirada de quien decide y de quien ha tenido que reinventarse.",
+      "credentials": "Master Career & Leadership Coach acreditada por la ICF · Máster en Diversidad Intergeneracional",
+      "image": "/assets/claudia-sanchez/claudia-sobre-mi.jpg",
+      "alt": "Claudia Sánchez Urencio"
+    },
+    "resultados": {
+      "eyebrow": "Trayectoria y experiencia",
+      "title": "Una trayectoria construida acompañando decisiones importantes.",
+      "items": [
+        {
+          "_id": "horas",
+          "visible": 1,
+          "value": "2,000+",
+          "label": "Horas de coaching"
+        },
+        {
+          "_id": "ejecutivos",
+          "visible": 1,
+          "value": "500+",
+          "label": "Ejecutivos"
+        },
+        {
+          "_id": "recomendacion",
+          "visible": 1,
+          "value": "100%",
+          "label": "De los clientes encuestados lo recomienda."
+        }
+      ]
+    },
+    "momentos": {
+      "title": "¿En qué momento estás?",
+      "items": [
+        {
+          "_id": "reconexion-profesional",
+          "visible": 1,
+          "quote": "Estoy en una transición de carrera y no sé cuál es mi siguiente paso ni cómo buscarlo.",
+          "label": "Reconexión Profesional",
+          "href": "/ejecutivos#reconexion-profesional"
+        },
+        {
+          "_id": "plenitud-profesional",
+          "visible": 1,
+          "quote": "Mi carrera va bien, pero ya pienso en lo que sigue y quiero diseñarlo.",
+          "label": "Plenitud Profesional",
+          "href": "/ejecutivos#plenitud-profesional"
+        },
+        {
+          "_id": "liderazgo-siguiente-nivel",
+          "visible": 1,
+          "quote": "Me promovieron o cambié de empresa o país, y necesito liderar distinto.",
+          "label": "Liderazgo para el Siguiente Nivel",
+          "href": "/ejecutivos#liderazgo-siguiente-nivel"
+        },
+        {
+          "_id": "coaching-ejecutivo-directores",
+          "visible": 1,
+          "quote": "Tengo directores que dan resultados y quiero llevarlos al siguiente nivel.",
+          "label": "Coaching Ejecutivo para Directores",
+          "href": "/empresas#coaching-ejecutivo-directores"
+        },
+        {
+          "_id": "equipos-culturas-fascinantes",
+          "visible": 1,
+          "quote": "Mi equipo directivo necesita alinearse en un momento de cambio.",
+          "label": "Equipos y Culturas Fascinantes",
+          "href": "/empresas#equipos-culturas-fascinantes"
+        },
+        {
+          "_id": "lifeplacement",
+          "visible": 1,
+          "quote": "Quiero vivir mi transición en comunidad, con otros directivos en la misma etapa.",
+          "label": "LifePlacement",
+          "href": "/comunidad-y-experiencias#experience-lifeplacement"
+        }
+      ]
     },
     "testimonios": {
-      "eyebrow": "Recomendaciones",
-      "title": "La experiencia de quienes han trabajado conmigo",
-      "paragraph1": "Cada proceso tiene sus propios desafíos. Estas son algunas de las experiencias de profesionales y organizaciones a los que he acompañado.",
-      "closingEyebrow": "MÁS EXPERIENCIAS COMPARTIDAS",
+      "eyebrow": "Experiencias compartidas",
+      "title": "Lo que dicen quienes han trabajado conmigo.",
       "closingTitle": "Más de 50 recomendaciones públicas en LinkedIn.",
-      "closingDescription": "Conoce otras experiencias de profesionales que han trabajado conmigo.",
       "closingLink": {
-        "label": "Ver todas las recomendaciones ↗",
+        "label": "Ver todas las recomendaciones",
         "href": "https://www.linkedin.com/in/claudiasanchezurencio/details/recommendations/?detailScreenTabIndex=0"
       },
       "items": [
         {
           "_id": "item-1",
           "visible": 1,
-          "author": "Aldo Barrios",
-          "role": "Managing Director",
-          "quote": "I had the chance to work with Claudia, and she was a fantastic partner in clarifying my next career steps. Her blend of clarity and constructive challenge helped turn future thinking into action.",
-          "image": "/assets/claudia-sanchez/testimonials/aldo-barrios.jpg",
-          "alt": "Aldo Barrios",
-          "sourceLabel": "RECOMENDACIÓN PÚBLICA EN LINKEDIN",
-          "linkedinUrl": "https://www.linkedin.com/in/claudiasanchezurencio/details/recommendations/?detailScreenTabIndex=0"
+          "author": "Fabián Fuentes",
+          "role": "Country Lead | Business Unit Director",
+          "programLabel": "Reconexión Profesional",
+          "quote": "Lo que distingue a Claudia no es solo su experiencia en desarrollo de talento y liderazgo —que es amplia— sino su capacidad de hacer las preguntas correctas en el momento correcto, y de acompañar sin imponer. No te da respuestas fáciles; te ayuda a encontrar las tuyas, con honestidad y con una perspectiva que solo da haber trabajado de cerca con líderes en decisiones reales durante años.",
+          "image": "/assets/claudia-sanchez/testimonials/fabian-fuentes.jpg",
+          "alt": "Fabián Fuentes",
+          "sourceLabel": "Ver recomendación en LinkedIn",
+          "linkedinUrl": ""
         },
         {
           "_id": "item-2",
           "visible": 1,
-          "author": "Dulce Cano",
-          "role": "Customer Marketing Director",
-          "quote": "During my recent career transition she played a key role to improve my empowerment, recognize my unique ser of talents, reconnect with my purpose and set my long term vision.",
-          "image": "/assets/claudia-sanchez/testimonials/dulce-cano.jpg",
-          "alt": "Dulce Cano",
-          "sourceLabel": "RECOMENDACIÓN PÚBLICA EN LINKEDIN",
-          "linkedinUrl": "https://www.linkedin.com/in/claudiasanchezurencio/details/recommendations/?detailScreenTabIndex=0"
+          "author": "Lucía López Sarre",
+          "role": "Marketing Director | Brand Strategist",
+          "programLabel": "Plenitud Profesional",
+          "quote": "Trabajar con Clau ha sido un verdadero punto de inflexión para mí. Llegué con mil ideas, ruido y varias decisiones pendientes, y ella logró algo que valoro profundamente: darme orden, claridad y dirección.",
+          "image": "/assets/claudia-sanchez/testimonials/lucia-lopez.jpg",
+          "alt": "Lucía López Sarre",
+          "sourceLabel": "Ver recomendación en LinkedIn",
+          "linkedinUrl": ""
         },
         {
           "_id": "item-3",
           "visible": 1,
-          "author": "Eduardo Díaz Cortazar",
-          "role": "Exlíder corporativo y emprendedor",
-          "quote": "Claudia es un gran coach con alta empatía y capacidad de escucha, pero sobre todo con un auténtico interés por ayudar a los demás en el logro de sus metas.",
-          "image": "/assets/claudia-sanchez/testimonials/eduardo-diaz.jpg",
-          "alt": "Eduardo Díaz Cortazar",
-          "sourceLabel": "RECOMENDACIÓN PÚBLICA EN LINKEDIN",
-          "linkedinUrl": "https://www.linkedin.com/in/claudiasanchezurencio/details/recommendations/?detailScreenTabIndex=0"
+          "author": "Carlota H.",
+          "role": "Global HR Executive | Culture & Talent Transformation",
+          "programLabel": "Liderazgo para el Siguiente Nivel",
+          "quote": "Clau fue un parteaguas en mi vida: un antes y un después. Con ella redescubrí mis fortalezas, encontré mi propio lenguaje para fascinar y construí un strategy plan personal que sigo aplicando cada día para alcanzar mis metas.",
+          "image": "/assets/claudia-sanchez/testimonials/carlota-h.jpg",
+          "alt": "Carlota H.",
+          "sourceLabel": "Ver recomendación en LinkedIn",
+          "linkedinUrl": ""
         }
       ]
     },
     "articulos": {
       "eyebrow": "Ideas y perspectivas",
-      "title": "Reflexiones sobre liderazgo, carrera y transformación.",
-      "paragraph1": "Comparto ideas, experiencias y perspectivas sobre los desafíos que enfrentan los líderes, las organizaciones y los profesionales a lo largo de su trayectoria.",
-      "paragraph2": "Un espacio para explorar nuevas formas de pensar el desarrollo profesional, el liderazgo y el futuro del trabajo.",
+      "title": "Ideas para los próximos 30 años de tu carrera.",
+      "paragraph1": "Comparto reflexiones sobre liderazgo, transiciones profesionales y el futuro del trabajo.",
       "cta": {
         "label": "Ver todos los artículos",
         "href": "/articulos"
+      },
+      "newsletter": {
+        "label": "Suscríbete al newsletter",
+        "href": "https://substack.com/@claudiasanchezurencio"
       }
     },
     "contacto": {
-      "eyebrow": "Comencemos",
       "image": "/assets/claudia-sanchez/claudia-bg-contacto.png",
       "title": "Toda transformación comienza con una conversación.",
-      "paragraph1": "Ya sea que estés explorando nuevas posibilidades para tu carrera o buscando fortalecer el liderazgo dentro de tu organización, podemos comenzar por entender tus desafíos y objetivos.",
-      "paragraph2": "Cuéntame qué necesitas y exploremos cómo puedo acompañarte.",
+      "paragraph1": "Conversemos sobre tu siguiente etapa profesional o los desafíos de liderazgo de tu organización.",
       "cta": {
-        "label": "Hablemos",
-        "href": "/contacto"
+        "label": "Agenda una conversación",
+        "href": "https://calendly.com/claudiasanchezurencio/45min"
       }
     },
     "navbar": {
@@ -207,12 +204,16 @@
       },
       "servicesLabel": "Servicios",
       "people": {
-        "label": "Para personas",
-        "href": "/personas"
+        "label": "Ejecutivos",
+        "href": "/ejecutivos"
       },
       "business": {
-        "label": "Para empresas",
+        "label": "Empresas",
         "href": "/empresas"
+      },
+      "community": {
+        "label": "Comunidad",
+        "href": "/comunidad-y-experiencias"
       },
       "articles": {
         "label": "Artículos",
@@ -228,322 +229,468 @@
     },
     "footer": {
       "brand": "Claudia Sánchez Urencio",
-      "line": "Coaching ejecutivo, desarrollo de liderazgo y estrategia de carrera.",
+      "line": "Career Longevity · Coaching ejecutivo y advisory de transición de carrera para ejecutivos senior.",
+      "connectHeading": "Conectar",
       "linkedin": {
         "label": "LinkedIn",
         "href": "https://www.linkedin.com/in/careertransitioncoachclau/"
       },
-      "menuLabel": "Menú",
+      "newsletter": {
+        "label": "Substack",
+        "href": "https://substack.com/@claudiasanchezurencio"
+      },
+      "calendly": {
+        "label": "Calendly",
+        "href": "https://calendly.com/claudiasanchezurencio/45min"
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "href": "https://api.whatsapp.com/send?phone=16892306889"
+      },
+      "email": {
+        "label": "Correo electrónico",
+        "href": "mailto:clausurencio@gmail.com"
+      },
       "rightsText": "Todos los derechos reservados."
     },
     "seo": {
-      "title": "Inicio | Claudia Sánchez Urencio",
-      "description": "Acompaño a líderes, ejecutivos y organizaciones en momentos de desarrollo, transformación y cambio."
+      "title": "Claudia Sánchez Urencio | Transiciones de carrera para directivos",
+      "description": "Acompañamiento estratégico para directivos en transición de carrera. Diseño de carrera a largo plazo, liderazgo y herramientas de empleabilidad."
     }
   },
-  "/personas": {
+  "/ejecutivos": {
     "hero": {
-      "title": "Tu carrera puede seguir evolucionando. Hazlo con claridad y estrategia.",
-      "paragraph1": "Cada etapa profesional trae nuevos desafíos, decisiones y oportunidades.",
-      "paragraph2": "Acompaño a ejecutivos y profesionales con experiencia a fortalecer su liderazgo, explorar nuevas posibilidades y construir una trayectoria alineada con sus objetivos y prioridades.",
-      "eyebrow": "Para personas",
+      "eyebrow": "PARA EJECUTIVOS",
+      "title": "Tu carrera tiene más de una vida. Diseña la siguiente.",
+      "paragraph1": "Acompaño a directivos a anticipar y repensar su transición de manera estratégica, para que cada transición sea el inicio de lo que sigue, con un nuevo propósito y las mejores herramientas de empleabilidad.",
       "cta": {
-        "label": "Conoce mis servicios",
-        "href": "#servicios"
-      }
+        "label": "Encuentra tu programa",
+        "href": "#situaciones"
+      },
+      "image": "/assets/claudia-sanchez/claudia-ejecutivos.webp",
+      "alt": "Claudia Sánchez Urencio"
+    },
+    "diferencial": {
+      "paragraph1": "Cuando una carrera se mueve, se mueve todo lo demás. Por eso no miro solo el puesto: diseño tu carrera completa con una mirada integral. Subir, moverte o reinventarte: lo importante es progresar."
     },
     "situaciones": {
+      "eyebrow": "TU SIGUIENTE PASO",
       "title": "¿En qué momento de tu carrera te encuentras?",
-      "paragraph1": "No todas las decisiones profesionales comienzan con la búsqueda de un nuevo empleo. A veces, el desafío está en crecer dentro de una organización, redefinir prioridades o descubrir qué queremos construir a partir de ahora.",
-      "items": [
-        {
-          "_id": "item-1",
-          "visible": 1,
-          "title": "Estás considerando un cambio profesional",
-          "description": "Quieres explorar nuevas oportunidades, cambiar de dirección o prepararte para una transición profesional después de una trayectoria consolidada."
-        },
-        {
-          "_id": "item-2",
-          "visible": 1,
-          "title": "Quieres fortalecer tu liderazgo",
-          "description": "Buscas desarrollar nuevas capacidades, ampliar tu perspectiva y afrontar con mayor seguridad los desafíos y responsabilidades de tu rol profesional."
-        },
-        {
-          "_id": "item-3",
-          "visible": 1,
-          "title": "Necesitas claridad para tomar decisiones",
-          "description": "Te encuentras frente a diferentes posibilidades profesionales y quieres evaluar tus opciones con mayor claridad, perspectiva y una mirada estratégica."
-        },
-        {
-          "_id": "item-4",
-          "visible": 1,
-          "title": "Estás pensando en tu siguiente etapa",
-          "description": "Has construido una carrera importante y quieres definir cómo seguir creciendo, contribuyendo y disfrutando de los próximos años de tu vida profesional."
-        }
-      ]
-    },
-    "servicios": {
-      "title": "Un acompañamiento adaptado a tu momento profesional",
+      "paragraph1": "Cada programa responde a un momento distinto de la transición. Empieza por ubicar el tuyo. Reconexión Profesional y Plenitud Profesional son programas de diseño de carrera; Liderazgo para el Siguiente Nivel es de desarrollo de liderazgo.",
       "programLabel": "Programa",
       "items": [
         {
-          "_id": "item-3",
+          "_id": "reconexion-profesional",
           "visible": 1,
-          "title": "Diseño de Carrera",
-          "description": "Para ejecutivos con experiencia que quieren anticipar su siguiente etapa, explorar nuevas posibilidades y construir una carrera alineada con sus prioridades personales.\n\nIntegra la metodología LIFE, planeación estratégica y un ecosistema de especialistas para evaluar escenarios de futuro y diseñar una hoja de ruta de largo plazo.",
-          "subtitle": "Planeación estratégica de carrera para anticipar tus próximos años.",
-          "label": "Conocer Diseño de Carrera",
-          "href": "/diseno-de-carrera"
+          "title": "Estás en transición y buscas tu siguiente paso",
+          "label": "Reconexión Profesional",
+          "descriptor": "Transición de carrera",
+          "summary": "Recupera claridad sobre tu siguiente etapa, fortalece tu posicionamiento y transforma la incertidumbre en una estrategia para avanzar.",
+          "href": "#reconexion-profesional"
         },
         {
-          "_id": "item-2",
+          "_id": "plenitud-profesional",
           "visible": 1,
-          "title": "Transición de Carrera",
-          "description": "Para ejecutivos con trayectoria que necesitan afrontar una salida laboral, evaluar nuevas oportunidades o reposicionarse en el mercado con claridad y estrategia.\n\nCombina coaching, mentoría, Head Hunter internacional y herramientas de posicionamiento profesional para construir una oferta de valor y una estrategia de búsqueda de 90 días.",
-          "subtitle": "Tu siguiente movimiento, decidido con estrategia y ejecutado con método.",
-          "label": "Consultar por Transición de Carrera",
-          "href": "/contacto?tipo=persona&servicio=transicion-carrera"
+          "title": "Tu carrera va bien, pero ya piensas en lo que sigue",
+          "label": "Plenitud Profesional",
+          "descriptor": "Diseño de carrera a largo plazo",
+          "summary": "Anticipa tus próximos años profesionales con una estrategia que integre tu carrera, tus prioridades personales y nuevas posibilidades de desarrollo.",
+          "href": "#plenitud-profesional"
         },
         {
-          "_id": "item-1",
+          "_id": "liderazgo-siguiente-nivel",
           "visible": 1,
-          "title": "Next Level Leader",
-          "description": "Para ejecutivos que buscan avanzar hacia una posición de mayor liderazgo o consolidarse en un nuevo rol, fortaleciendo su posicionamiento y sus capacidades directivas.\n\nCombina mentoría individual, evaluación Leadership Circle Profile 360 y herramientas de integración y liderazgo para desarrollar un plan de acción de 90 días.",
-          "subtitle": "Eleva tu carrera: posiciónate para el siguiente nivel, o consolídate en él.",
-          "label": "Consultar por Next Level Leader",
-          "href": "/contacto?tipo=persona&servicio=coaching-ejecutivo"
+          "title": "Llegaste, o estás por llegar, a un rol mayor",
+          "label": "Liderazgo para el Siguiente Nivel",
+          "descriptor": "Desarrollo de liderazgo",
+          "summary": "Desarrolla las capacidades, la presencia ejecutiva y la estrategia necesarias para responder a las exigencias de tu siguiente nivel.",
+          "href": "#liderazgo-siguiente-nivel"
+        }
+      ]
+    },
+    "herramientas": {
+      "eyebrow": "UNA BASE PARA AVANZAR",
+      "title": "Claridad para decidir. Herramientas para avanzar.",
+      "paragraph1": "Los tres programas incorporan herramientas de empleabilidad, diagnósticos de fortalezas y una estrategia personalizada para avanzar con claridad.",
+      "items": [
+        {
+          "_id": "posicionamiento",
+          "visible": 1,
+          "title": "Posicionamiento profesional",
+          "description": "Narrativa de valor, CV, LinkedIn y herramientas para comunicar tu experiencia y fortalecer tu posicionamiento."
+        },
+        {
+          "_id": "diagnostico",
+          "visible": 1,
+          "title": "Diagnóstico de fortalezas",
+          "description": "Herramientas como How to Fascinate o Gallup para reconocer tus capacidades y comprender cómo aportas valor."
+        },
+        {
+          "_id": "estrategia",
+          "visible": 1,
+          "title": "Estrategia personal",
+          "description": "Un One Pager que sintetiza tu estrategia, prioridades y próximos pasos."
+        }
+      ]
+    },
+    "programas": {
+      "audienceLabel": "A quién va dirigido",
+      "solvesLabel": "Qué resuelve",
+      "approachLabel": "Cómo lo trabajamos",
+      "workLabel": "Qué trabajaremos",
+      "resultLabel": "Resultado",
+      "items": [
+        {
+          "_id": "reconexion-profesional",
+          "visible": 1,
+          "title": "Reconexión Profesional",
+          "descriptor": "Transición de carrera",
+          "intro": "Estás en transición y no sabes cuál es tu siguiente paso, ni cómo empezar a buscarlo.",
+          "description": "Directivos que dejaron o están por dejar una empresa, un rol o un país, y directivos que llevan mucho tiempo en una organización y hoy necesitan una nueva forma de buscar su siguiente paso, pero no saben cómo empezar a explorar otras opciones de carrera.",
+          "solves": "La incertidumbre de no saber qué sigue. Pasas de la confusión a una decisión y a un plan.",
+          "work": "Reconectar con quién eres hoy y reconocer tus fortalezas.\nDefinir hacia dónde orientar tu siguiente etapa profesional.\nConstruir tu narrativa profesional y actualizar tu CV y LinkedIn.\nIdentificar empresas, oportunidades y posibles caminos de carrera.\nActivar estratégicamente tu red de contactos.\nIncorporar sesiones con un Head Hunter.",
+          "result": "Tu One Pager de estrategia, tus herramientas actualizadas (narrativa, CV y LinkedIn) y un plan de visibilidad activado.",
+          "ctaLabel": "Agenda una conversación",
+          "ctaHref": "https://calendly.com/claudiasanchezurencio/45min?utm_source=sitio-web&utm_medium=ejecutivos&utm_content=reconexion-profesional"
+        },
+        {
+          "_id": "plenitud-profesional",
+          "visible": 1,
+          "title": "Plenitud Profesional",
+          "descriptor": "Diseño de carrera a largo plazo",
+          "intro": "Tu carrera va bien, pero ya piensas en lo que sigue. Diséñalo antes de que llegue.",
+          "audience": "Directivos con trabajo que quieren planear con tiempo los próximos años de su carrera, cambien o no de empleo.",
+          "solves": "Diseñar una carrera larga con una mirada integral. No solo el siguiente puesto, sino todo lo que tu carrera sostiene: finanzas, bienestar, familia, propósito.",
+          "approach": "Todo lo de Reconexión, más diseño y planeación estratégica de carrera a largo plazo y rutas paralelas (consultoría, consejos, proyecto propio).",
+          "differentialTitle": "Una mirada integral, acompañada por especialistas.",
+          "differential": "Un ecosistema de especialistas que trabajan conmigo como equipo: búsqueda ejecutiva, planeación financiera, bienestar y desarrollo de fortalezas.",
+          "ecosystem": "Búsqueda ejecutiva\nPlaneación financiera\nBienestar\nDesarrollo de fortalezas",
+          "result": "Una estrategia de carrera para los próximos años, sostenible en lo profesional, lo financiero y lo personal.",
+          "ctaLabel": "Agenda una conversación",
+          "ctaHref": "https://calendly.com/claudiasanchezurencio/45min?utm_source=sitio-web&utm_medium=ejecutivos&utm_content=plenitud-profesional"
+        },
+        {
+          "_id": "liderazgo-siguiente-nivel",
+          "visible": 1,
+          "title": "Liderazgo para el Siguiente Nivel",
+          "descriptor": "Desarrollo de liderazgo",
+          "intro": "Te promovieron, cambiaste de empresa o de país, o te preparas para un rol mayor.",
+          "audience": "Directivos que asumen un rol con más alcance, o que se preparan para él, y necesitan liderar distinto.",
+          "solves": "Dar el salto de nivel. Lo que te trajo hasta aquí no basta para lo que sigue.",
+          "work": "Diagnóstico de liderazgo mediante Leadership Circle Profile 360 o How to Fascinate.\nPresencia ejecutiva.\nComunicación con alta dirección.\nManejo de grupos de interés.\nAdaptación cultural.",
+          "result": "Un plan para tus primeros 90 días y un liderazgo a la altura del nuevo rol.",
+          "ctaLabel": "Agenda una conversación",
+          "ctaHref": "https://calendly.com/claudiasanchezurencio/45min?utm_source=sitio-web&utm_medium=ejecutivos&utm_content=liderazgo-siguiente-nivel"
         }
       ]
     },
     "enfoque": {
       "eyebrow": "CÓMO TRABAJAMOS",
-      "title": "Un proceso que parte de ti y se convierte en acción",
-      "paragraph1": "No existen dos trayectorias iguales. Por eso, el acompañamiento comienza por comprender tu situación, tus desafíos y aquello que quieres lograr.",
-      "paragraph2": "A partir de esa conversación, trabajamos para identificar fortalezas, explorar nuevas perspectivas y construir una estrategia que puedas llevar a la práctica.",
-      "paragraph3": "Mi enfoque combina experiencia corporativa, escucha, reflexión y herramientas de desarrollo profesional.",
-      "paragraph4": "Transformamos tus reflexiones en decisiones y acciones concretas, para que avances con mayor claridad, confianza y seguridad.",
-      "step1Title": "Comprender tu momento",
-      "step2Title": "Explorar nuevas perspectivas",
-      "step3Title": "Construir una estrategia"
+      "title": "Un proceso que parte de ti y se convierte en acción.",
+      "items": [
+        {
+          "_id": "conversacion-de-carrera",
+          "visible": 1,
+          "title": "Conversación de Carrera",
+          "description": "Comenzamos con una conversación de 45 minutos, sin costo y por Zoom, para entender tu momento profesional y lo que quieres lograr."
+        },
+        {
+          "_id": "propuesta-a-tu-medida",
+          "visible": 1,
+          "title": "Propuesta a tu medida",
+          "description": "Definimos el programa y el alcance del acompañamiento según tus objetivos, prioridades y necesidades."
+        },
+        {
+          "_id": "estrategia-y-accion",
+          "visible": 1,
+          "title": "Proceso con entregable",
+          "description": "Trabajamos con objetivos claros, herramientas y acciones concretas para que avances con una estrategia que puedas llevar a la práctica."
+        }
+      ],
+      "cta": {
+        "label": "Agenda una conversación",
+        "href": "https://calendly.com/claudiasanchezurencio/45min?utm_source=sitio-web&utm_medium=ejecutivos&utm_content=como-trabajamos"
+      }
+    },
+    "trayectoria": {
+      "eyebrow": "TRAYECTORIA",
+      "title": "Experiencia para acompañar decisiones importantes.",
+      "items": [
+        {
+          "_id": "experiencia-corporativa",
+          "visible": 1,
+          "value": "15 años",
+          "label": "De experiencia corporativa."
+        },
+        {
+          "_id": "ejecutivos-acompanados",
+          "visible": 1,
+          "value": "500+",
+          "label": "Ejecutivos acompañados."
+        },
+        {
+          "_id": "horas-de-coaching",
+          "visible": 1,
+          "value": "2.000+",
+          "label": "Horas de coaching."
+        }
+      ]
     },
     "testimonios": {
       "eyebrow": "TESTIMONIOS",
-      "title": "Experiencias de quienes han dado el siguiente paso",
-      "paragraph1": "Cada trayectoria es diferente. Conoce cómo otros profesionales han encontrado claridad, fortalecido sus capacidades y avanzado hacia sus objetivos.",
+      "title": "Experiencias de quienes han dado el siguiente paso.",
       "items": [
         {
-          "_id": "item-1",
+          "_id": "jose-herrera",
           "visible": 1,
-          "author": "Manuel Mirabent",
-          "role": "Head of Marketing | Marketing Director",
-          "quote": "Claudia ha sido mi coach durante los últimos meses, y puedo recomendarla ampliamente en dos aspectos. Primero, si buscas orientación en tu desarrollo profesional dentro de tu empresa actual o en la exploración de nuevos retos y segundo, si deseas clarificar tu visión a futuro y definir lo que realmente necesitas para sentirte realizado.",
-          "image": "/assets/claudia-sanchez/testimonials/manuel-mirabent.jpg",
-          "alt": "Retrato de Manuel Mirabent",
+          "author": "José Herrera",
+          "role": "Director General",
+          "programLabel": "Reconexión Profesional",
+          "quote": "La transición profesional en sí es un gran desafío, el cual puede ser abrumador en muchas ocasiones y para ello es necesario ordenar tu pensamiento, así como tener mucha claridad de cuáles son tus fortalezas y debilidades. En ese sentido, Claudia es la persona ideal para acompañarte.",
+          "lang": "es",
+          "image": "/assets/claudia-sanchez/testimonials/jose-herrera.jpg",
+          "alt": "Retrato de José Herrera",
           "sourceLabel": "RECOMENDACIÓN PÚBLICA EN LINKEDIN",
-          "linkedinUrl": "https://www.linkedin.com/in/claudiasanchezurencio/details/recommendations/?detailScreenTabIndex=0"
+          "linkedinUrl": ""
         },
         {
-          "_id": "item-2",
+          "_id": "monica-ruiz",
           "visible": 1,
-          "author": "Ovidio Uribe",
-          "role": "Sales Director / Trade Marketing / Operations Director",
-          "quote": "Gracias a su acompañamiento, recuperé la claridad, la confianza y la energía para reenfocar mis objetivos, fortalecer mis capacidades y reconectar con mi propósito.",
-          "image": "/assets/claudia-sanchez/testimonials/ovidio-urbe.jpg",
-          "alt": "Retrato de Ovidio Uribe",
+          "author": "Mónica Ruiz",
+          "role": "Business Development Leader | B2B Growth Specialist",
+          "programLabel": "Plenitud Profesional",
+          "quote": "Claudia no me pidió reinventarme, me enseñó a mirar mi realidad desde nuevos ángulos. Me acompañó con herramientas valiosas y se apoyó en otros expertos para que dejara de vivir con respuestas prestadas, permitiéndome reconocer que había cambiado pero que también se abría un nuevo panorama para explorar nuevas formas de seguir contribuyendo.",
+          "lang": "es",
+          "image": "/assets/claudia-sanchez/testimonials/monica-ruiz.jpg",
+          "alt": "Retrato de Mónica Ruiz",
           "sourceLabel": "RECOMENDACIÓN PÚBLICA EN LINKEDIN",
-          "linkedinUrl": "https://www.linkedin.com/in/claudiasanchezurencio/details/recommendations/?detailScreenTabIndex=0"
+          "linkedinUrl": ""
         },
         {
-          "_id": "item-3",
+          "_id": "atma-s",
           "visible": 1,
-          "author": "Eduardo Díaz Cortazar",
-          "role": "Exlíder corporativo y emprendedor",
-          "quote": "Claudia es un gran coach con alta empatía y capacidad de escucha, pero sobre todo con un auténtico interés por ayudar a los demás en el logro de sus metas.",
-          "image": "/assets/claudia-sanchez/testimonials/eduardo-diaz.jpg",
-          "alt": "Retrato de Eduardo Díaz Cortazar",
+          "author": "Atma S.",
+          "role": "HR Strategy | Talent & Culture Strategy | Leadership Advisor",
+          "programLabel": "Liderazgo para el Siguiente Nivel",
+          "quote": "Working with Clau was much more than a coaching process. It was an opportunity to gain clarity, understand myself better, and challenge the way I was thinking about my career and what could come next.",
+          "lang": "en",
+          "image": "/assets/claudia-sanchez/testimonials/atma-s.jpg",
+          "alt": "Retrato de Atma S.",
           "sourceLabel": "RECOMENDACIÓN PÚBLICA EN LINKEDIN",
-          "linkedinUrl": "https://www.linkedin.com/in/claudiasanchezurencio/details/recommendations/?detailScreenTabIndex=0"
+          "linkedinUrl": ""
         }
       ]
     },
     "contacto": {
-      "eyebrow": "CHARLEMOS",
+      "eyebrow": "COMENCEMOS",
       "title": "¿Qué te gustaría construir en tu siguiente etapa?",
-      "paragraph1": "Ya sea que estés considerando un cambio, buscando crecer como líder o necesites claridad para tomar una decisión importante, podemos comenzar con una conversación.",
-      "paragraph2": "Cuéntame dónde estás y qué te gustaría lograr.",
+      "paragraph1": "Ya sea que estés considerando una transición, anticipando nuevas posibilidades o preparándote para un rol de mayor liderazgo, podemos comenzar con una conversación.",
       "cta": {
-        "label": "Hablemos de tu carrera",
-        "href": "/contacto?tipo=persona"
+        "label": "Agenda una conversación",
+        "href": "https://calendly.com/claudiasanchezurencio/45min?utm_source=sitio-web&utm_medium=ejecutivos&utm_content=cierre"
       }
     },
     "seo": {
-      "title": "Para personas | Claudia Sánchez Urencio",
-      "description": "Cada etapa profesional trae nuevos desafíos, decisiones y oportunidades."
+      "title": "Programas para ejecutivos | Claudia Sánchez Urencio",
+      "description": "Reconexión Profesional, Plenitud Profesional y Liderazgo para el Siguiente Nivel: programas de transición, diseño de carrera y liderazgo para directivos."
     }
   },
   "/empresas": {
     "hero": {
-      "title": "El desarrollo de tus líderes impulsa la evolución de tu organización.",
-      "paragraph1": "Acompaño a empresas y equipos de liderazgo a fortalecer sus capacidades, afrontar procesos de cambio y transformar los desafíos del negocio en oportunidades de desarrollo.",
-      "paragraph2": "Combino experiencia corporativa, coaching ejecutivo y una mirada estratégica de las personas y las organizaciones.",
-      "eyebrow": "Para empresas",
+      "eyebrow": "PARA EMPRESAS",
+      "title": "Cuando una organización cambia, sus líderes también necesitan evolucionar.",
+      "paragraph1": "Trabajo con líderes y equipos que tienen que reacomodarse ante una transición: la que ya pasó, la que están viviendo o la que viene. Cada programa entra en un momento preciso de esa transición.",
       "cta": {
-        "label": "Explora los servicios",
-        "href": "#servicios"
-      }
+        "label": "Explora las soluciones",
+        "href": "#desafios"
+      },
+      "image": "/assets/claudia-sanchez/claudia-empresas.webp",
+      "alt": "Claudia Sánchez Urencio"
     },
     "desafios": {
-      "title": "Los desafíos del negocio también son desafíos de liderazgo.",
-      "paragraph1": "Las organizaciones evolucionan constantemente. Nuevas responsabilidades, cambios de dirección y equipos con distintas necesidades exigen líderes capaces de adaptarse, tomar decisiones y desarrollar a las personas.",
+      "eyebrow": "ENCUENTRA TU PROGRAMA",
+      "title": "Momento de la organización",
       "items": [
         {
-          "_id": "item-1",
+          "_id": "coaching-ejecutivo-directores",
           "visible": 1,
-          "title": "Desarrollar líderes para nuevos desafíos",
-          "description": "Preparar a quienes asumen mayores responsabilidades o necesitan fortalecer sus capacidades de liderazgo."
+          "title": "Tienes directores que quieres preparar para el siguiente nivel, acompañar en un cambio de puesto o integrar a un nuevo equipo",
+          "label": "Coaching Ejecutivo para Directores",
+          "cta": "Conocer el programa",
+          "href": "#coaching-ejecutivo-directores"
         },
         {
-          "_id": "item-2",
+          "_id": "equipos-culturas-fascinantes",
           "visible": 1,
-          "title": "Mejorar la colaboración y el desempeño de los equipos",
-          "description": "Construir relaciones de trabajo más efectivas, aprovechar las fortalezas individuales y alinear esfuerzos hacia objetivos compartidos."
-        },
-        {
-          "_id": "item-3",
-          "visible": 1,
-          "title": "Acompañar procesos de transformación",
-          "description": "Ayudar a líderes y equipos a gestionar cambios organizacionales con mayor claridad, compromiso y capacidad de adaptación."
-        },
-        {
-          "_id": "item-4",
-          "visible": 1,
-          "title": "Gestionar transiciones profesionales",
-          "description": "Acompañar a profesionales y organizaciones durante cambios de rol, reestructuraciones o nuevas etapas laborales."
+          "title": "Tu equipo directivo se está formando, se integra o viene de un cambio",
+          "label": "Equipos y Culturas Fascinantes",
+          "cta": "Conocer el programa",
+          "href": "#equipos-culturas-fascinantes"
         }
       ]
     },
     "servicios": {
-      "title": "Soluciones de desarrollo adaptadas a tu organización",
+      "audienceLabel": "A quién va dirigido",
+      "solvesLabel": "Qué resuelve",
+      "approachLabel": "Cómo lo trabajamos",
+      "resultLabel": "Resultado",
       "items": [
         {
-          "_id": "item-1",
+          "_id": "coaching-ejecutivo-directores",
           "visible": 1,
-          "title": "Coaching ejecutivo para líderes",
-          "description": "Acompañamiento para directivos y profesionales con responsabilidades de liderazgo que buscan fortalecer sus capacidades, ampliar su perspectiva y afrontar desafíos de gestión y toma de decisiones.\n\nUn espacio de desarrollo individual que conecta el crecimiento del líder con las necesidades de su organización.",
-          "subtitle": "",
-          "label": "Consultar por coaching ejecutivo",
-          "href": "/contacto?tipo=empresa&servicio=coaching-ejecutivo"
+          "category": "01 / COACHING EJECUTIVO",
+          "title": "Coaching Ejecutivo para Directores",
+          "intro": "Tus directores dan resultados. ¿Están listos para el siguiente nivel?",
+          "audience": "directores de alto desempeño a quienes la empresa quiere preparar para un rol de mayor alcance, directores en transición de puesto y directores que se integran a un nuevo equipo.",
+          "solves": "los resultados que los trajeron hasta aquí no bastan para el siguiente nivel. Muchas veces el “qué” está resuelto y lo que hay que trabajar es el “cómo”.",
+          "approach": "diagnóstico 360 con Leadership Circle Profile y How to Fascinate, proceso 1:1 con objetivos acordados con la empresa, y sesiones de alineación y resultados con el jefe directo y RH. Incluye planeación de carrera y, para quien llega a un nuevo rol o equipo, el proceso de New Leader Assimilation para acelerar su integración. Se puede hacer de forma individual o con un grupo de directores.",
+          "phases": "",
+          "result": "un nuevo liderazgo, colaborativo, y directores listos para crecer dentro de la organización.",
+          "ctaLabel": "Solicitar información",
+          "ctaHref": "/contacto"
         },
         {
-          "_id": "item-2",
+          "_id": "equipos-culturas-fascinantes",
           "visible": 1,
-          "title": "Desarrollo de equipos y liderazgo",
-          "description": "Experiencias de aprendizaje y desarrollo orientadas a fortalecer las capacidades de liderazgo, la colaboración y el desempeño de los equipos.\n\nSegún las necesidades de la organización, el acompañamiento puede integrar talleres, sesiones de trabajo y procesos de coaching.",
-          "subtitle": "",
-          "label": "Consultar por desarrollo de equipos",
-          "href": "/contacto?tipo=empresa&servicio=desarrollo-equipos"
+          "category": "02 / DESARROLLO DE EQUIPOS",
+          "title": "Equipos y Culturas Fascinantes",
+          "intro": "Tu equipo directivo se está formando, se integra o viene de un cambio.",
+          "audience": "equipos directivos, áreas funcionales, equipos comerciales y mandos medios que se reorganizan, integran nuevos miembros o tienen que cumplir una nueva estrategia juntos.",
+          "solves": "un equipo de muy buenos líderes no siempre funciona como equipo. Resolvemos la fricción y la convertimos en comunicación: el equipo se conoce mejor, conversa distinto y avanza hacia un fin común.",
+          "approach": "en cuatro momentos:",
+          "phases": "01. Diagnóstico\nHow to Fascinate de cada integrante, entrevistas 1:1 y grupos de enfoque.\n\n02. Radiografía del equipo como sistema\nel equipo ve cómo es y cómo lo perciben, sus patrones de comunicación y la huella que quiere dejar.\n\n03. Team coaching\nse trabajan los hallazgos: conversaciones, acuerdos, toma de decisiones y responsabilidad.\n\n04. Cascadeo\nlo que construyó el equipo se lleva a los diferentes equipos de la organización.",
+          "result": "dejamos de trabajar en silos para convertirnos en un sistema de equipo. En Grisi acompañamos durante dos años a directores y mandos medios de toda la cadena de valor; en Nestlé, un equipo de 30 personas se mantuvo integrado y cohesionado durante dos años.",
+          "ctaLabel": "Solicitar información",
+          "ctaHref": "/contacto"
+        }
+      ]
+    },
+    "herramientas": {
+      "eyebrow": "HERRAMIENTAS DE DIAGNÓSTICO",
+      "title": "Diagnósticos reconocidos",
+      "paragraph1": "Trabajamos con diagnósticos reconocidos: How to Fascinate (cómo te perciben y cómo aportas valor), Gallup CliftonStrengths (fortalezas) y Leadership Circle Profile (360 de liderazgo).",
+      "items": [
+        {
+          "_id": "how-to-fascinate",
+          "visible": 1,
+          "title": "How to Fascinate",
+          "description": "Cómo te perciben y cómo aportas valor."
         },
         {
-          "_id": "item-3",
+          "_id": "gallup-cliftonstrengths",
           "visible": 1,
-          "title": "Acompañamiento en procesos de cambio y transición",
-          "description": "Apoyo a organizaciones y líderes que atraviesan transformaciones, cambios de responsabilidades o transiciones profesionales.\n\nEl trabajo se orienta a comprender el contexto, identificar prioridades y desarrollar herramientas para afrontar estos procesos de manera estratégica.",
-          "subtitle": "",
-          "label": "Consultar por este servicio",
-          "href": "/contacto?tipo=empresa&servicio=cambio-transicion"
+          "title": "Gallup CliftonStrengths",
+          "description": "Fortalezas."
+        },
+        {
+          "_id": "leadership-circle-profile",
+          "visible": 1,
+          "title": "Leadership Circle Profile",
+          "description": "360 de liderazgo."
         }
       ]
     },
     "experiencia": {
+      "eyebrow": "EXPERIENCIA CORPORATIVA",
       "title": "Experiencia dentro de las organizaciones. Perspectiva para acompañarlas.",
-      "paragraph1": "Antes de dedicarme al coaching ejecutivo, desarrollé una extensa trayectoria en Recursos Humanos y desarrollo organizacional, ocupando posiciones de liderazgo en compañías internacionales como Diageo y Kraft Foods.",
-      "paragraph2": "Trabajar de cerca con líderes, equipos y áreas de negocio me permitió comprender cómo se conectan las decisiones sobre talento, cultura y desarrollo con los objetivos de una organización.",
-      "paragraph3": "Hoy llevo esa experiencia a cada proceso de acompañamiento, combinando conocimiento del entorno corporativo, herramientas de coaching y una mirada humana del liderazgo.",
-      "highlight": "Porque desarrollar personas también implica comprender el negocio en el que trabajan."
+      "paragraph1": "Durante 15 años trabajé en Recursos Humanos y desarrollo organizacional en compañías internacionales como Diageo y Kraft Foods, participando en decisiones de talento, liderazgo y transformación.",
+      "paragraph2": "Porque desarrollar personas también implica comprender el negocio en el que trabajan."
     },
     "proceso": {
+      "eyebrow": "CÓMO TRABAJAMOS",
       "title": "Cada organización tiene desafíos propios. El acompañamiento también debe serlo.",
       "items": [
         {
-          "_id": "item-1",
+          "_id": "diagnostico",
           "visible": 1,
-          "title": "Comprender el contexto",
-          "description": "Escuchar las necesidades de la organización, conocer sus desafíos e identificar los objetivos del proceso."
+          "title": "Diagnóstico",
+          "description": "Conversamos con Recursos Humanos o la dirección para comprender el contexto, los desafíos y los objetivos de la organización."
         },
         {
-          "_id": "item-2",
+          "_id": "propuesta-a-tu-medida",
           "visible": 1,
-          "title": "Definir el enfoque",
-          "description": "Construir una propuesta de acompañamiento que considere las características de los líderes, los equipos y el entorno de trabajo."
+          "title": "Propuesta a tu medida",
+          "description": "Diseñamos una intervención alineada con las necesidades de los líderes, los equipos y el negocio."
         },
         {
-          "_id": "item-3",
+          "_id": "intervencion-y-resultados",
           "visible": 1,
-          "title": "Llevarlo a la práctica",
-          "description": "Trabajar mediante conversaciones, herramientas y experiencias de desarrollo que permitan trasladar los aprendizajes a situaciones reales."
-        },
-        {
-          "_id": "item-4",
-          "visible": 1,
-          "title": "Revisar los avances",
-          "description": "Generar espacios de reflexión y seguimiento para identificar aprendizajes, reconocer avances y ajustar el camino cuando sea necesario."
+          "title": "Intervención y resultados",
+          "description": "Implementamos el acompañamiento y compartimos un reporte de hallazgos y avances para orientar los siguientes pasos."
         }
       ],
-      "eyebrow": "CÓMO TRABAJAMOS"
+      "cta": {
+        "label": "Solicitar información",
+        "href": "/contacto"
+      }
     },
     "testimonios": {
-      "title": "Experiencias de quienes han trabajado conmigo",
-      "paragraph1": "Conocé cómo el acompañamiento a líderes y equipos se traduce en nuevas perspectivas, desarrollo y cambios dentro de las organizaciones.",
+      "eyebrow": "TESTIMONIOS",
+      "title": "Lo que cambia en los equipos que acompaño.",
       "items": [
-        {
-          "_id": "pedro-fondevila",
-          "visible": 1,
-          "author": "Pedro Fondevila",
-          "role": "",
-          "quote": "The transformation has been so visible and reflected in KPI improvements that we have decided to organize a second wave.",
-          "image": "/assets/claudia-sanchez/testimonials/pedro-fondevila.jpg",
-          "alt": "Retrato de Pedro Fondevila"
-        },
         {
           "_id": "ana-cristina",
           "visible": 1,
           "author": "Ana Cristina del Ángel Nájera",
-          "role": "Subdirector Comercial en Softys.",
-          "quote": "en Marzo 2025 tuvimos la oportunidad mi equipo y yo de tener un taller de Fascinated Groups liderado por Claudia, una experiencia única y 100% recomendable para equipos multifuncionales y diversos que requieren maximizar el talento de cada individuo y potenciar los resultados de los equipos, fue una sesión de verdad memorable para los equipos.",
+          "role": "Subdirectora Comercial en Softys",
+          "programLabel": "Equipos y Culturas Fascinantes",
+          "quote": "En Marzo 2025 tuvimos la oportunidad mi equipo y yo de tener un taller de Fascinated Groups liderado por Claudia, una experiencia única y 100% recomendable para equipos multifuncionales y diversos que requieren maximizar el talento de cada individuo y potenciar los resultados de los equipos, fue una sesión de verdad memorable para los equipos.",
           "image": "/assets/claudia-sanchez/testimonials/ana-cristina.jpg",
-          "alt": "Retrato de Ana Cristina del Ángel Nájera"
+          "alt": "Retrato de Ana Cristina del Ángel Nájera",
+          "initials": "",
+          "lang": "es",
+          "sourceLabel": "Ver recomendación en LinkedIn",
+          "linkedinUrl": ""
+        },
+        {
+          "_id": "daniel-iturbe",
+          "visible": 1,
+          "author": "Daniel Iturbe",
+          "role": "HR Director | HRBP Head | Strategic HR Advisory",
+          "programLabel": "Coaching ejecutivo",
+          "quote": "Claudia is one of the most remarkable professionals and human beings I have ever met. She coaches with true mastery, blending solid preparation with a holistic perspective that inspires lasting transformation.",
+          "image": "/assets/claudia-sanchez/testimonials/daniel-iturbe.jpg",
+          "alt": "Retrato de Daniel Iturbe",
+          "initials": "",
+          "lang": "en",
+          "sourceLabel": "Ver recomendación en LinkedIn",
+          "linkedinUrl": ""
         },
         {
           "_id": "ricardo-schmidt",
           "visible": 1,
           "author": "Ricardo Schmidt",
-          "role": "Gerente General at DON SATUR SRL.",
+          "role": "Gerente General en DON SATUR SRL",
+          "programLabel": "Experiencia profesional",
           "quote": "Brinda soluciones muy profesionales, es muy prolija tanto en la planificación como en la ejecución, y realiza un seguimiento detallado durante los procesos en los que participa, y luego de los mismos para validar su correcta implementación.",
           "image": "",
-          "alt": ""
+          "alt": "",
+          "initials": "RS",
+          "lang": "es",
+          "sourceLabel": "Ver recomendación en LinkedIn",
+          "linkedinUrl": ""
         }
       ]
     },
     "contacto": {
-      "title": "Hablemos de los desafíos de tu organización.",
-      "paragraph1": "Si buscas fortalecer el liderazgo, desarrollar a tus equipos o acompañar un proceso de transformación, podemos comenzar por conocer las necesidades de tu empresa.",
-      "paragraph2": "Conversemos sobre los objetivos que quieres alcanzar y exploremos cómo puedo ayudarte.",
+      "eyebrow": "HABLEMOS DE TU ORGANIZACIÓN",
+      "title": "Diseñemos una intervención acorde con tu organización.",
+      "paragraph1": "Cuéntame qué desafío están enfrentando y exploremos cómo acompañar a tus líderes y equipos.",
       "cta": {
-        "label": "Conversemos",
-        "href": "/contacto?tipo=empresa"
+        "label": "Solicitar información",
+        "href": "/contacto"
       }
     },
     "seo": {
-      "title": "Para empresas | Claudia Sánchez Urencio",
-      "description": "Acompaño a empresas y equipos de liderazgo a fortalecer sus capacidades, afrontar procesos de cambio y transformar los desafíos del negocio en oportunidades de desarrollo."
+      "title": "Soluciones para empresas | Claudia Sánchez Urencio",
+      "description": "Coaching Ejecutivo para Directores y Equipos y Culturas Fascinantes: programas para líderes y equipos de tu organización."
     }
   },
   "/contacto": {
     "intro": {
-      "eyebrow": "Contacto",
+      "eyebrow": "CONTACTO",
       "title": "Conversemos sobre lo que necesitas.",
-      "paragraph1": "Cada persona y cada organización enfrenta desafíos diferentes. Me gustaría conocer tu situación y explorar cómo puedo acompañarte.",
-      "paragraph2": "Completa el formulario y cuéntame brevemente qué estás buscando. Me pondré en contacto contigo para continuar la conversación."
+      "paragraph1": "Cada ejecutivo y cada organización enfrenta desafíos diferentes. Cuéntame qué estás buscando y exploremos cómo puedo acompañarte."
     },
     "formulario": {
       "nameLabel": "Nombre completo *",
@@ -551,7 +698,7 @@
       "emailLabel": "Correo electrónico *",
       "emailPlaceholder": "nombre@correo.com",
       "typeLabel": "¿Qué tipo de consulta deseas realizar? *",
-      "personLabel": "Servicios para personas",
+      "personLabel": "Servicios para ejecutivos",
       "companyLabel": "Servicios para empresas",
       "otherLabel": "Otra consulta",
       "companyFieldLabel": "Empresa",
@@ -563,7 +710,8 @@
       "error": "No fue posible enviar tu mensaje. Inténtalo nuevamente en unos momentos.",
       "loading": "Enviando consulta…",
       "successTitle": "¡Gracias por escribirme!",
-      "successText": "Recibí tu mensaje. Me pondré en contacto contigo lo antes posible."
+      "successText": "Recibí tu mensaje. Me pondré en contacto contigo lo antes posible.",
+      "communityLabel": "Comunidad y experiencias"
     },
     "contacto-directo": {
       "title": "¿Prefieres escribir directamente?",
@@ -575,7 +723,7 @@
     },
     "seo": {
       "title": "Contacto | Claudia Sánchez Urencio",
-      "description": "Cada persona y cada organización enfrenta desafíos diferentes. Me gustaría conocer tu situación y explorar cómo puedo acompañarte."
+      "description": "Consulta con Claudia Sánchez Urencio sobre coaching ejecutivo, desarrollo de carrera, soluciones para empresas y experiencias para líderes senior."
     }
   },
   "/gracias": {
@@ -631,10 +779,13 @@
   },
   "/articulos": {
     "intro": {
-      "title": "Artículos",
-      "eyebrow": "How to Thrive Beyond 40",
-      "subtitle": "Un newsletter para líderes que buscan evolucionar más allá de los éxitos convencionales.",
-      "paragraph1": "Reflexiones sobre liderazgo, desarrollo profesional, transiciones de carrera y las decisiones que nos permiten construir nuevas etapas con claridad y propósito."
+      "title": "Ideas para los próximos 30 años de tu carrera.",
+      "eyebrow": "HOW TO THRIVE BEYOND 40",
+      "paragraph1": "Reflexiones sobre liderazgo, decisiones y transiciones profesionales para diseñar lo que sigue.",
+      "cta": {
+        "label": "Suscríbete al newsletter",
+        "href": "https://substack.com/@claudiasanchezurencio"
+      }
     },
     "listado": {
       "loading": "Cargando artículos…",
@@ -647,13 +798,13 @@
       "items": []
     },
     "seo": {
-      "title": "Artículos | Claudia Sánchez Urencio",
-      "description": "Reflexiones sobre liderazgo, desarrollo profesional, transiciones de carrera y las decisiones que nos permiten construir nuevas etapas con claridad y propósito."
+      "title": "Liderazgo y carrera después de los 40 | Claudia Sánchez Urencio",
+      "description": "Artículos de How to Thrive Beyond 40 sobre liderazgo, transición de carrera, Career Longevity y decisiones profesionales para la siguiente etapa."
     }
   },
   "/articulos/:slug": {
     "encabezado": {
-      "collection": "How to Thrive Beyond 40",
+      "collection": "HOW TO THRIVE BEYOND 40",
       "backLabel": "Volver a artículos"
     },
     "contenido": {
@@ -665,11 +816,12 @@
     "pie-articulo": {
       "signature": "Por Claudia Sánchez Urencio",
       "sourceLabel": "Ver publicación original en LinkedIn",
-      "relatedTitle": "Continuá leyendo",
+      "relatedTitle": "Continúa leyendo",
       "back": {
-        "label": "Volver a Artículos",
+        "label": "Volver a artículos",
         "href": "/articulos"
-      }
+      },
+      "authorDescription": "Coaching ejecutivo y advisory de transición de carrera para ejecutivos senior."
     },
     "seo": {
       "title": "Artículo | Claudia Sánchez Urencio",

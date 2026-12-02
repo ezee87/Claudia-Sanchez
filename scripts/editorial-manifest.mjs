@@ -11,7 +11,8 @@ const check = process.argv.includes('--check');
 // Identidad de las páginas en el CMS: `key` es permanente (la sync la usa para encontrar la página).
 const PAGES = {
   '/': { key: 'inicio', name: 'Inicio' },
-  '/personas': { key: 'personas', name: 'Personas' },
+  // La página conserva su clave «personas» en el CMS; solo cambió su ruta pública (antes /personas).
+  '/ejecutivos': { key: 'personas', name: 'Ejecutivos' },
   '/empresas': { key: 'empresas', name: 'Empresas' },
   '/comunidad-y-experiencias': { key: 'comunidad-y-experiencias', name: 'Comunidad y Experiencias' },
   '/contacto': { key: 'contacto', name: 'Contacto' },
@@ -25,14 +26,13 @@ const GLOBAL_SECTIONS = { '/': ['navbar', 'footer'] };
 
 const COMMON_LABELS = { eyebrow: 'Antetítulo', title: 'Título', closing: 'Cierre', ctaLink: 'Botón de reserva' };
 const LANDING_SCHEMA = {
-  hero: { name: 'Hero', type: 'hero', labels: { highlightedTitle: 'Título destacado', description: 'Descripción', complement: 'Complemento', portrait: 'Retrato (también en Sobre mí)', portraitAlt: 'Texto alternativo del retrato' }, required: ['ctaLink'] },
-  situations: { name: 'El siguiente movimiento', type: 'content', labels: { intro: 'Introducción (cada línea se muestra por separado)', items: 'Situaciones', number: 'Número', label: 'Etiqueta', text: 'Texto', closing: 'Cierre (también al pie del menú móvil)' }, required: ['ctaLink'] },
-  'career-testimonials': { name: 'Testimonios', type: 'testimonials', labels: { subtitle: 'Subtítulo', items: 'Testimonios', author: 'Autor', role: 'Cargo', quote: 'Cita textual', image: 'Foto', alt: 'Texto alternativo', lang: 'Idioma de la cita (es/en)', sourceLabel: 'Etiqueta de la fuente', linkedinUrl: 'Enlace de la recomendación' }, required: ['ctaLink'] },
-  approach: { name: 'Cómo trabajo', type: 'process', labels: { intro: 'Introducción (línea en blanco = párrafo nuevo)', steps: 'Etapas', number: 'Número', label: 'Etiqueta', text: 'Texto' } },
-  life: { name: 'Modelo L.I.F.E.', type: 'method', labels: { intro: 'Introducción', instruction: 'Instrucción', hubLabel: 'Centro del diagrama', dimensions: 'Dimensiones', id: 'Identificador técnico (no modificar)', label: 'Etiqueta', text: 'Texto', closing: 'Cierre (cada línea se muestra por separado)' } },
-  about: { name: 'Sobre mí', type: 'about', labels: { 'paragraphs.0': 'Párrafo 1', 'paragraphs.1': 'Párrafo 2', 'paragraphs.2': 'Párrafo 3', facts: 'Datos', value: 'Valor', label: 'Etiqueta' } },
-  closing: { name: 'Cierre y reserva', type: 'cta', labels: { text: 'Texto' }, required: ['ctaLink'] },
-  'site-header': { name: 'Navegación principal', type: 'header', labels: { skipLabel: 'Enlace «Saltar al contenido»', menuEyebrow: 'Título del menú móvil', menuHomeLabel: 'Enlace «Inicio» del menú móvil', brandLink: 'Marca', navLink0: 'Enlace 1', navLink1: 'Enlace 2', navLink2: 'Enlace 3', navLink3: 'Enlace 4', ctaLink: 'Botón de reserva' }, keys: { brandLink: 'brand-link', navLink0: 'nav-0', navLink1: 'nav-1', navLink2: 'nav-2', navLink3: 'nav-3', ctaLink: 'cta-link' }, required: ['brandLink', 'navLink0', 'navLink1', 'navLink2', 'navLink3', 'ctaLink'] },
+  hero: { name: 'Hero', type: 'hero', labels: { highlightedTitle: 'Título destacado', description: 'Descripción', complement: 'Complemento', portrait: 'Retrato', portraitAlt: 'Texto alternativo del retrato' }, required: ['ctaLink'] },
+  situations: { name: 'El siguiente movimiento', type: 'content', labels: { intro: 'Descripción', items: 'Momentos', number: 'Número', descriptor: 'Descriptor', label: 'Título', text: 'Descripción', actionLabel: 'Texto del enlace', href: 'Ancla del programa (no modificar)' } },
+  life: { name: 'Método LIFE', type: 'method', labels: { intro: 'Descripción', hubLabel: 'Centro del diagrama', dimensions: 'Dimensiones', id: 'Identificador técnico (no modificar)', letter: 'Letra', label: 'Nombre', question: 'Pregunta', text: 'Descripción', statement: 'Declaración editorial' } },
+  programs: { name: 'Los programas', type: 'programs', labels: { intro: 'Descripción', resultLabel: 'Etiqueta del resultado («Te llevas:»)', ecosystemLabel: 'Nombre accesible del ecosistema (lectores de pantalla)', 'ecosystem.0': 'Ecosistema de Plenitud · área 1', 'ecosystem.1': 'Ecosistema de Plenitud · área 2', 'ecosystem.2': 'Ecosistema de Plenitud · área 3', 'ecosystem.3': 'Ecosistema de Plenitud · área 4', items: 'Programas', name: 'Nombre', descriptor: 'Descriptor', summary: 'Frase principal', support: 'Descripción', differential: 'Diferencial (vacío si no aplica)', result: 'Resultado', ctaLabel: 'Texto del botón', ctaHref: 'Destino del botón' } },
+  'career-testimonials': { name: 'Testimonios', type: 'testimonials', labels: { items: 'Testimonios', author: 'Autor', role: 'Cargo', programLabel: 'Etiqueta del acompañamiento', quote: 'Cita textual', image: 'Foto', alt: 'Texto alternativo', lang: 'Idioma de la cita (es/en)', sourceLabel: 'Texto del enlace', linkedinUrl: 'Enlace de la recomendación' } },
+  closing: { name: 'Cierre y reserva', type: 'cta', labels: { text: 'Descripción' }, required: ['ctaLink'] },
+  'site-header': { name: 'Navegación principal', type: 'header', labels: { skipLabel: 'Enlace «Saltar al contenido»', menuEyebrow: 'Título del menú móvil', menuHomeLabel: 'Enlace «Inicio» del menú móvil', brandLink: 'Marca', navLink0: 'Enlace 1', navLink1: 'Enlace 2', navLink2: 'Enlace 3', navLink3: 'Enlace 4', ctaLink: 'Botón «Agendar»' }, keys: { brandLink: 'brand-link', navLink0: 'nav-0', navLink1: 'nav-1', navLink2: 'nav-2', navLink3: 'nav-3', ctaLink: 'cta-link' }, required: ['brandLink', 'navLink0', 'navLink1', 'navLink2', 'navLink3', 'ctaLink'] },
   'site-footer': { name: 'Pie de página', type: 'footer', labels: { brand: 'Marca', line: 'Especialidad', description: 'Descripción', copyright: 'Copyright', exploreHeading: 'Título de navegación', connectHeading: 'Título de contacto', homeLink: 'Inicio', navLink0: 'Enlace 1', navLink1: 'Enlace 2', navLink2: 'Enlace 3', navLink3: 'Enlace 4', linkedinLink: 'LinkedIn', calendlyLink: 'Calendly' }, keys: { homeLink: 'home-link', navLink0: 'nav-0', navLink1: 'nav-1', navLink2: 'nav-2', navLink3: 'nav-3', linkedinLink: 'linkedin-link', calendlyLink: 'calendly-link' }, required: ['homeLink', 'navLink0', 'navLink1', 'navLink2', 'navLink3', 'linkedinLink', 'calendlyLink'] },
   seo: { name: 'SEO', type: 'seo', labels: { title: 'Título de la pestaña', description: 'Meta descripción' } },
 };
@@ -40,7 +40,8 @@ const LANDING_SCHEMA = {
 // Texto que no debe volver a publicarse nunca (páginas, enlaces, nombres y secciones retirados).
 const OBSOLETE_PATTERNS = [
   /disena-tu-futuro/, /Diseña tu futuro/, /Sanchez Urencio/, /"#life"/, /titleLines/, /accentFrom/, /"key": "impact"/,
-  /"key": "testimonials"/, /Jorge/, /Lucía López/, /Fabián Fuentes/, /Santiago Porrero/, /Alejandra García/, /servicio=(transicion-carrera|coaching-ejecutivo)/,
+  /"key": "testimonials"/, /Jorge/, /Santiago Porrero/, /Alejandra García/, /servicio=(transicion-carrera|coaching-ejecutivo)/,
+  /Next Level Leader/, /"\/personas/,
 ];
 
 const article = { slug: '', title: '', publishedAt: '', cover: '', alt: '', body: '', status: 'draft', visible: 1 };
@@ -100,8 +101,12 @@ try {
       { key: 'institutional-footer', name: 'Pie institucional', published: true, initialContent: content['/'].footer, fields: [
         { key: 'brand', path: 'brand', label: 'Marca', type: 'string', required: true },
         { key: 'line', path: 'line', label: 'Descripción', type: 'string', required: true },
+        { key: 'connectHeading', path: 'connectHeading', label: 'Nombre del grupo de íconos de contacto (lectores de pantalla)', type: 'string' },
         { key: 'linkedin', path: 'linkedin', label: 'LinkedIn', type: 'link', required: true },
-        { key: 'menuLabel', path: 'menuLabel', label: 'Botón «Menú»', type: 'string' },
+        { key: 'newsletter', path: 'newsletter', label: 'Newsletter', type: 'link' },
+        { key: 'calendly', path: 'calendly', label: 'Calendly', type: 'link' },
+        { key: 'whatsapp', path: 'whatsapp', label: 'WhatsApp', type: 'link' },
+        { key: 'email', path: 'email', label: 'Correo electrónico', type: 'link' },
         { key: 'rightsText', path: 'rightsText', label: 'Derechos reservados', type: 'string' },
       ] },
     ],

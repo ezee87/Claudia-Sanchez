@@ -10,10 +10,11 @@ import { seoIndexing, usePageSeo } from '../../integration/eze-cms/pageSeo.js';
 import SiteHeader from './SiteHeader.jsx';
 import Hero from './Hero.jsx';
 import Situations from './Situations.jsx';
+import LifeModel from './LifeModel.jsx';
+import Programs from './Programs.jsx';
 import CareerTestimonials from './CareerTestimonials.jsx';
-import Approach from './Approach.jsx';
-import About from './About.jsx';
-import SiteFooter from './SiteFooter.jsx';
+import Closing from './Closing.jsx';
+import InstitutionalFooter from '../institutional/InstitutionalFooter.jsx';
 import './claudia.css';
 import './landing.css';
 
@@ -34,8 +35,9 @@ function setMeta(name, content) {
 }
 
 /**
- * Landing independiente de Claudia Sánchez Urencio: /diseno-de-carrera.
- * Cinco secciones: hero, tu siguiente movimiento, testimonios, mi enfoque (+ L.I.F.E.) y sobre mí (+ reserva).
+ * Landing independiente de Claudia Sánchez Urencio: /diseno-de-carrera (Diseño de Carrera).
+ * Cinco secciones: hero, el siguiente movimiento, método LIFE, los programas (Reconexión y Plenitud Profesional)
+ * y un cierre integrado de testimonios + reserva.
  */
 export default function ClaudiaSite() {
   const { content: seo, hidden: seoHidden } = useClaudiaCmsSection('seo', seoFallback(site.meta));
@@ -63,6 +65,25 @@ export default function ClaudiaSite() {
     };
   }, []);
 
+  // Llegada con ancla desde otra página (p. ej. /ejecutivos → /diseno-de-carrera#programas): la sección se monta después
+  // del salto nativo del navegador, así que se desplaza aquí, con las fuentes ya cargadas para no caer en una posición vieja.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return undefined;
+    let cancelled = false;
+    const go = () => {
+      if (cancelled) return;
+      ScrollTrigger.refresh();
+      document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    const frame = requestAnimationFrame(go);
+    document.fonts?.ready.then(go);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   useEffect(() => {
     const refresh = () => ScrollTrigger.refresh();
     document.fonts?.ready.then(refresh);
@@ -76,17 +97,18 @@ export default function ClaudiaSite() {
         {header.skipLabel}
       </a></ClaudiaEditable>
 
-      <ClaudiaSection sectionKey="site-header"><SiteHeader brand={site.brand} nav={site.nav} tagline={site.situations.closing} /></ClaudiaSection>
+      <ClaudiaSection sectionKey="site-header"><SiteHeader brand={site.brand} nav={site.nav} /></ClaudiaSection>
 
       <main id="contenido">
         <ClaudiaSection sectionKey="hero"><Hero hero={site.hero} portrait={site.portrait} /></ClaudiaSection>
         <ClaudiaSection sectionKey="situations"><Situations content={site.situations} /></ClaudiaSection>
+        <ClaudiaSection sectionKey="life"><LifeModel content={site.life} /></ClaudiaSection>
+        <ClaudiaSection sectionKey="programs"><Programs content={site.programs} /></ClaudiaSection>
         <ClaudiaSection sectionKey="career-testimonials"><CareerTestimonials content={careerTestimonials} /></ClaudiaSection>
-        <ClaudiaSection sectionKey="approach"><Approach content={site.approach} life={site.life} /></ClaudiaSection>
-        <ClaudiaSection sectionKey="about"><About content={site.about} closing={site.closing} portrait={site.portrait} /></ClaudiaSection>
+        <ClaudiaSection sectionKey="closing"><Closing content={site.closing} /></ClaudiaSection>
       </main>
 
-      <ClaudiaSection sectionKey="site-footer"><SiteFooter brand={site.brand} content={site.footer} nav={site.nav} /></ClaudiaSection>
+      <ClaudiaSection sectionKey="site-footer"><div className="institutional"><InstitutionalFooter /></div></ClaudiaSection>
     </div>
   );
 }

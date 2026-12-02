@@ -2,12 +2,14 @@
 // y para el generador del manifiesto (initialContent). Cambiar un valor aquí cambia ambos a la vez.
 import { site } from './site.js';
 import { BOOKING_LABEL, BOOKING_URL, LINKEDIN_URL } from './booking.js';
-import { careerTestimonials, LINKEDIN_RECOMMENDATIONS_URL, LINKEDIN_SOURCE_LABEL } from './careerTestimonials.js';
+import { careerTestimonials, LINKEDIN_SOURCE_LABEL } from './careerTestimonials.js';
 
 export const LANDING_ROUTE = '/diseno-de-carrera';
 
 export const bookingLink = { label: BOOKING_LABEL, href: BOOKING_URL };
-export const headerCtaLink = { label: 'Reservar', href: BOOKING_URL };
+// Ancla del CTA final; el botón «Agendar» del header agenda directamente en Calendly.
+export const CLOSING_ANCHOR = 'agendar';
+export const headerCtaLink = { label: 'Agendar', href: BOOKING_URL };
 export const footerLinks = {
   homeLink: { label: 'Inicio', href: '/' },
   linkedinLink: { label: 'LinkedIn', href: LINKEDIN_URL },
@@ -15,7 +17,7 @@ export const footerLinks = {
 };
 export const navLinkFallback = (item) => ({ label: item.label, href: `#${item.id}` });
 /** Sección del CMS que contiene el ancla de cada enlace de navegación: si está oculta, el enlace no se muestra. */
-export const navSectionKeys = { situaciones: 'situations', testimonios: 'career-testimonials', enfoque: 'approach', 'sobre-mi': 'about' };
+export const navSectionKeys = { situaciones: 'situations', 'metodo-life': 'life', programas: 'programs', testimonios: 'career-testimonials' };
 
 // Los campos link se inicializan en null: el componente resuelve el destino con resolveCmsLink y el valor por defecto.
 export const heroFallback = (hero, portrait) => ({
@@ -29,8 +31,7 @@ export const heroFallback = (hero, portrait) => ({
   portrait: portrait.src,
   portraitAlt: portrait.alt,
 });
-export const situationsFallback = (content) => ({ ...content, ctaLabel: BOOKING_LABEL, ctaLink: null });
-export const lifeFallback = (content) => ({ ...content, instruction: 'Selecciona una dimensión para explorarla', hubLabel: 'L.I.F.E.' });
+export const lifeFallback = (content) => ({ ...content, hubLabel: 'LIFE' });
 export const closingFallback = (closing) => ({ ...closing, ctaLabel: BOOKING_LABEL, ctaLink: null });
 export const siteHeaderFallback = (brand) => ({
   skipLabel: 'Saltar al contenido',
@@ -53,10 +54,7 @@ export const siteFooterFallback = (brand, content) => ({
 export const careerTestimonialsFallback = (content) => ({
   eyebrow: content.eyebrow,
   title: content.title,
-  subtitle: content.subtitle,
-  closing: content.closing,
-  ctaLink: null,
-  items: content.items.map((item) => ({ ...item, sourceLabel: LINKEDIN_SOURCE_LABEL, linkedinUrl: LINKEDIN_RECOMMENDATIONS_URL })),
+  items: content.items.map((item) => ({ ...item, sourceLabel: LINKEDIN_SOURCE_LABEL, linkedinUrl: item.linkedinUrl || '' })),
 });
 export const seoFallback = (meta) => ({ title: meta.title, description: meta.description });
 
@@ -68,11 +66,10 @@ const navLinks = (nav) => Object.fromEntries(nav.map((item, index) => [`navLink$
  */
 export const landingSections = [
   { key: 'hero', fallback: heroFallback(site.hero, site.portrait), links: { ctaLink: bookingLink }, obsolete: ['ctaLabel'] },
-  { key: 'situations', fallback: situationsFallback(site.situations), links: { ctaLink: bookingLink }, obsolete: ['ctaLabel'] },
-  { key: 'career-testimonials', fallback: careerTestimonialsFallback(careerTestimonials), links: { ctaLink: bookingLink } },
-  { key: 'approach', fallback: site.approach },
+  { key: 'situations', fallback: site.situations },
   { key: 'life', fallback: lifeFallback(site.life) },
-  { key: 'about', fallback: site.about },
+  { key: 'programs', fallback: site.programs },
+  { key: 'career-testimonials', fallback: careerTestimonialsFallback(careerTestimonials) },
   { key: 'closing', fallback: closingFallback(site.closing), links: { ctaLink: bookingLink }, obsolete: ['ctaLabel'] },
   { key: 'site-header', fallback: siteHeaderFallback(site.brand), links: { ...navLinks(site.nav), ctaLink: headerCtaLink } },
   { key: 'site-footer', fallback: siteFooterFallback(site.brand, site.footer), links: { ...navLinks(site.nav), ...footerLinks } },

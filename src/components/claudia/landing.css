@@ -6,3 +6,22 @@
   --c-quote: clamp(1.45rem, 1.1rem + 1.05vw, 2rem);
   --c-landing-pad: clamp(64px, 7vw, 100px);
 }
+
+/* Navegación en cápsula flotante (la misma del sitio): espacio reservado en el hero y margen de las anclas. */
+.claudia-root.claudia-landing {
+  --landing-nav-space: 96px;
+}
+
+html:has(.claudia-landing) {
+  scroll-padding-top: 104px;
+}
+
+@media (max-width: 800px) {
+  .claudia-root.claudia-landing {
+    --landing-nav-space: 84px;
+  }
+
+  html:has(.claudia-landing) {
+    scroll-padding-top: 92px;
+  }
+}

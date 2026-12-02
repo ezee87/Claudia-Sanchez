@@ -48,7 +48,7 @@ export function prerenderPages({ template, manifest, snapshot, sources, env }) {
     const remote = snapshot?.sections?.[id];
     const seo = resolvePageSeo({
       pageSeo: snapshot?.pageSeo?.[route] ?? null,
-      section: fallback ? sources.mergeCmsContent(fallback, remote) : remote,
+      section: sources.approvedSection(route, 'seo', fallback ? sources.mergeCmsContent(fallback, remote) : remote),
       hidden: snapshot?.hidden?.includes(id) ?? false,
     });
     return {

@@ -1,16 +1,22 @@
 import content from '../../data/institutional/content.json';
 import { careerContent } from '../../data/institutional/careerContent';
-import { PERSONAS_WHATSAPP_HREFS } from '../../data/institutional/whatsapp';
-// Preserve the Personas editorial content requested in the redesign.
+import { WHATSAPP_URLS } from '../../data/institutional/whatsapp';
+// Contenido editorial de Empresas, Comunidad, Contacto y Gracias (Ejecutivos y el resto se leen de content.json).
 for (const [route, sections] of Object.entries(careerContent)) {
-  if (route !== '/personas') content[route] = { ...(content[route] || {}), ...sections };
+  content[route] = { ...(content[route] || {}), ...sections };
 }
-for (const item of content['/personas']?.servicios?.items || []) {
-  if (PERSONAS_WHATSAPP_HREFS[item._id]) item.href = PERSONAS_WHATSAPP_HREFS[item._id];
-}
+// Footer › Conectar: el número y el mensaje de WhatsApp salen de whatsapp.js, la única fuente.
+if (content['/']?.footer?.whatsapp) content['/'].footer.whatsapp.href = WHATSAPP_URLS.contacto;
 export { content };
 
 export { safeHref, safeImage } from '../../utils/safeUrl.js';
+
+// Algunos contenidos publicados conservan el destino provisional del newsletter.
+export function newsletterDestination(href) {
+  return /^https:\/\/(?:www\.)?linkedin\.com\/(?:newsletters|build-relation\/newsletter-follow)(?:\/|\?)/i.test(href)
+    ? content['/'].articulos.newsletter.href
+    : href;
+}
 export { formatDate } from '../../integration/eze-cms/articleShared.js';
 export function validItems(value) {
   const seen = new Set();
@@ -28,3 +34,33 @@ export function publishedArticles(items) {
   }).sort((a,b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 export const articleFields = { slug:'', title:'', publishedAt:'', cover:'', alt:'', body:'', status:'draft', visible:1 };
+
+// El sitio publicado todavía devuelve estas versiones anteriores. Sustituir solo esos
+// valores permite mostrar la propuesta aprobada y conservar futuras ediciones del CMS.
+const oldArticleLead = 'Reflexiones sobre liderazgo, desarrollo profesional, transiciones de carrera y las decisiones que nos permiten construir nuevas etapas con claridad y propósito.';
+const previousCopy = {
+  '/articulos::intro': {
+    title: 'Artículos',
+    paragraph1: oldArticleLead,
+    subtitle: 'Un newsletter para líderes que buscan evolucionar más allá de los éxitos convencionales.',
+  },
+  '/articulos::seo': { title: 'Artículos | Claudia Sánchez Urencio', description: oldArticleLead },
+  '/contacto::intro': { paragraph1: 'Cada persona y cada organización enfrenta desafíos diferentes. Me gustaría conocer tu situación y explorar cómo puedo acompañarte.' },
+  '/contacto::formulario': { personLabel: 'Servicios para personas' },
+  '/contacto::seo': { description: 'Contacta a Claudia Sánchez Urencio por formulario, correo electrónico o WhatsApp.' },
+  '/articulos/:slug::pie-articulo': { relatedTitle: 'Continuá leyendo' },
+};
+
+export function approvedSection(route, section, current) {
+  const previous = previousCopy[route + '::' + section];
+  if (!previous || !current) return current;
+  const fallback = content[route][section];
+  const result = { ...current };
+  for (const [key, oldValue] of Object.entries(previous)) {
+    if (result[key] === oldValue) result[key] = fallback[key];
+  }
+  if (route === '/articulos/:slug' && section === 'pie-articulo' && current.back?.label === 'Volver a Artículos') {
+    result.back = { ...current.back, label: fallback.back.label };
+  }
+  return result;
+}

@@ -1,4 +1,4 @@
-﻿import { useId } from 'react';
+import { useId } from 'react';
 import { motion } from 'motion/react';
 import { BOOKING_LABEL, BOOKING_URL } from '../../data/claudia/booking.js';
 import styles from './BookingCTA.module.css';
@@ -10,20 +10,22 @@ const arrow = {
 
 /**
  * ÚNICO CTA comercial de la página de Claudia. Etiqueta y destino salen de las constantes
- * centrales y Calendly siempre se abre en una pestaña nueva.
+ * centrales y Calendly siempre se abre en una pestaña nueva. Un ancla interna (p. ej. «Agendar» → #agendar)
+ * conserva el mismo aspecto pero navega dentro de la página.
  * variant: 'gold' | 'outline' · size: 'md' | 'lg'
  */
 export default function BookingCTA({ variant = 'gold', size = 'md', className = '', label = BOOKING_LABEL, href = BOOKING_URL, ...rest }) {
   const descriptionId = useId();
+  const external = !href?.startsWith('#');
 
   return (
     <>
       <motion.a
         className={`${styles.button} ${styles[variant]} ${styles[size]} ${className}`}
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-describedby={descriptionId}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+        aria-describedby={external ? descriptionId : undefined}
         data-booking-cta
         initial="rest"
         animate="rest"
@@ -37,9 +39,11 @@ export default function BookingCTA({ variant = 'gold', size = 'md', className = 
           <path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" />
         </motion.svg>
       </motion.a>
-      <span id={descriptionId} className="sr-only">
-        Se abre en una pestaña nueva.
-      </span>
+      {external && (
+        <span id={descriptionId} className="sr-only">
+          Se abre en una pestaña nueva.
+        </span>
+      )}
     </>
   );
 }

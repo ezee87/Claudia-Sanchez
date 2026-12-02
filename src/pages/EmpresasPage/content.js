@@ -1,18 +1,29 @@
-// Keep the existing CMS description field: separate its introductory paragraphs
-// from the semicolon-delimited methodology, including the optional coaching line.
-export function splitServiceDescription(description = '') {
-  const paragraphs = description.split('\n\n');
-  const methodology = paragraphs.findIndex(p => /^Incluye\s/i.test(p));
-  if (methodology < 0) return { audience: paragraphs, included: [] };
-  const included = paragraphs.slice(methodology).join('\n\n').replace(/^Incluye\s+/i, '')
-    .split(/;\s*|\.\s+(?=Coaching ejecutivo opcional)/)
-    .map(text => text.trim().replace(/\.$/, '')).filter(Boolean)
-    .map(text => text.charAt(0).toUpperCase() + text.slice(1));
-  return { audience: paragraphs.slice(0, methodology), included };
+// Utilidades de texto de Empresas, sin dependencias de navegador (las usan la página y los tests).
+// Ninguna modifica el texto: solo lo reparten en piezas para componerlo; unir las piezas devuelve el original.
+
+/**
+ * Momentos de un programa, escritos en un solo campo del CMS: un bloque por momento (separados por una línea en blanco);
+ * la primera línea es el título («01. Diagnóstico») y el resto, la descripción.
+ */
+export function parsePhases(value = '') {
+  return String(value || '').split(/\r?\n\s*\r?\n/).map(block => block.trim()).filter(Boolean).map(block => {
+    const [title, ...lines] = block.split(/\r?\n/);
+    const match = /^(\d+\.)\s+(.+)$/.exec(title.trim());
+    return { title: title.trim(), number: match ? match[1] : '', name: match ? match[2] : title.trim(), text: lines.join(' ').trim() };
+  });
 }
 
-// Keep "un/una" with the next word so headings do not break after it.
-export const bindArticles = (text = '') => text.replace(/\b(un|una)\s+(?=\S)/gi, '$1\u00a0');
+/** Resultado: la primera oración es la conclusión; lo que sigue (si existe), su respaldo. */
+export function splitResult(value = '') {
+  const text = String(value || '');
+  const match = /^(.+?[.!?])\s+(\S[\s\S]*)$/.exec(text);
+  return match ? { conclusion: match[1], rest: match[2] } : { conclusion: text, rest: '' };
+}
+
+/** Referencias de casos separadas por punto y coma; cada tramo conserva su puntuación original. */
+export function splitCases(value = '') {
+  return String(value || '').split(/(?<=;)\s+/).map(part => part.trim()).filter(Boolean);
+}
 
 // Old published sections must not replace the newly supplied recommendations.
 // Accept subsequent CMS edits, including collection order/visibility, normally.

@@ -1,37 +1,24 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useMediaQuery } from '../../utils/useMediaQuery.js';
 import { ClaudiaEditable, useClaudiaCmsSection, useClaudiaHiddenSections } from '../../integration/eze-cms/ClaudiaCms.jsx';
 import { resolveCmsLink } from '../../integration/eze-cms/cmsLink.js';
-import { headerCtaLink, navLinkFallback, navSectionKeys, siteHeaderFallback } from '../../data/claudia/landingCms.js';
+import { BOOKING_URL } from '../../data/claudia/booking.js';
+import { CLOSING_ANCHOR, headerCtaLink, navLinkFallback, navSectionKeys, siteHeaderFallback } from '../../data/claudia/landingCms.js';
 import BookingCTA from './BookingCTA.jsx';
 import { scrollToTop } from '../ui/BackToTop.jsx';
 import styles from './SiteHeader.module.css';
 
-const EASE = [0.22, 1, 0.36, 1];
-
-/** Header: marca + anclas + CTA único. Menú mobile accesible (aria-expanded, Escape, foco). */
-export default function SiteHeader({ brand, nav, tagline }) {
+/**
+ * Header: marca + anclas + botón «Agendar», que lleva al CTA final (#agendar).
+ * Menú mobile accesible (aria-expanded, Escape, foco).
+ */
+export default function SiteHeader({ brand, nav }) {
   const { content } = useClaudiaCmsSection('site-header', siteHeaderFallback(brand));
-  // La frase al pie del menú mobile es el cierre de «Tu siguiente movimiento» (misma fuente que en el CMS).
-  const situationsFallback = useMemo(() => ({ closing: tagline }), [tagline]);
-  const { content: situations, hidden: situationsHidden } = useClaudiaCmsSection('situations', situationsFallback);
   const hiddenSections = useClaudiaHiddenSections();
-  const reduceMotion = useReducedMotion();
-  const panelMotion = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : -8 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.22, ease: EASE, staggerChildren: reduceMotion ? 0 : 0.045, delayChildren: reduceMotion ? 0 : 0.06 },
-    },
-  };
-  const itemMotion = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : 10 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.32, ease: EASE } },
-  };
   const brandLink = resolveCmsLink(content.brandLink, { label: brand, href: '#inicio' });
-  const ctaLink = resolveCmsLink(content.ctaLink, headerCtaLink);
+  const cmsCtaLink = resolveCmsLink(content.ctaLink, headerCtaLink);
+  // Si el cierre está oculto en Eze CMS, el ancla no existe: el botón agenda directamente en Calendly.
+  const ctaLink = cmsCtaLink.href === `#${CLOSING_ANCHOR}` && hiddenSections.has('closing') ? { ...cmsCtaLink, href: BOOKING_URL } : cmsCtaLink;
   // `index` conserva el campo navLinkN del CMS aunque se omitan los enlaces a secciones ocultas.
   const navLinks = useMemo(() => nav.map((item, index) => ({
     id: item.id,
@@ -44,7 +31,9 @@ export default function SiteHeader({ brand, nav, tagline }) {
   const toggle = useRef(null);
   const pendingHash = useRef('');
   const pendingTop = useRef(false);
-  const isDesktop = useMediaQuery('(min-width: 960px)');
+  const menu = useRef(null);
+  // Mismo corte que el menú institucional (cápsula completa desde 801 px).
+  const isDesktop = useMediaQuery('(min-width: 801px)');
 
   useEffect(() => {
     if (isDesktop) setOpen(false);
@@ -110,6 +99,14 @@ export default function SiteHeader({ brand, nav, tagline }) {
   }, []);
 
   const close = () => setOpen(false);
+  const onTrapKey = (event) => {
+    if (event.key !== 'Tab' || !open) return;
+    const focusable = [toggle.current, ...(menu.current?.querySelectorAll('a') || [])].filter(Boolean);
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  };
   const navigate = (event, href) => {
     if (open && href?.startsWith('#') && href.length > 1) {
       event.preventDefault();
@@ -124,74 +121,37 @@ export default function SiteHeader({ brand, nav, tagline }) {
   };
 
   return (
-    <header
-      className={styles.header}
-      data-scrolled={scrolled ? '' : undefined}
-    >
-      <div className={styles.bar}>
-        <ClaudiaEditable sectionKey="site-header" fieldPath="brandLink"><a className={styles.brand} href={brandLink.href} onClick={(event) => navigate(event, brandLink.href)} aria-label={`${brandLink.label}, ir al inicio`}>{brandLink.label}</a></ClaudiaEditable>
-
-        <nav className={styles.nav} aria-label="Principal">
-          <ul>
-            {navLinks.map(({ index, ...link }) => {
-              return <li key={link.id}>
-                <ClaudiaEditable sectionKey="site-header" fieldPath={`navLink${index}`}>
-                  <a href={link.href} aria-current={active === link.id ? 'true' : undefined}>{link.label}</a>
-                </ClaudiaEditable>
-              </li>
-            })}
-          </ul>
-        </nav>
-
-        <div className={styles.cta}>
-          <ClaudiaEditable sectionKey="site-header" fieldPath="ctaLink"><BookingCTA variant="outline" label={ctaLink.label} href={ctaLink.href} className={styles.compactCta} /></ClaudiaEditable>
-        </div>
-
-        <button
-          ref={toggle}
-          type="button"
-          className={styles.toggle}
-          aria-expanded={open}
-          aria-controls="menu-movil"
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className={styles.bars} data-open={open ? '' : undefined} aria-hidden="true" />
-        </button>
-      </div>
-
-      <AnimatePresence initial={false}>
-        {open && !isDesktop && (
-          <motion.div
-            id="menu-movil"
-            className={styles.panel}
-            variants={panelMotion}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
+    // Misma cápsula flotante que el resto del sitio (estilos institucionales), con las anclas de esta landing.
+    // El envoltorio sticky aísla los estilos `.institutional` para que no alcancen la tipografía de la landing.
+    <div className={`institutional ${styles.shell}`} onKeyDown={onTrapKey}>
+      <span data-header-on-dark hidden />
+      {open && <div className="mobile-nav-backdrop" aria-hidden="true" onClick={() => { setOpen(false); toggle.current?.focus(); }} />}
+      <header className={`institutional-header${open ? ' menu-open' : ''}`} data-scrolled={scrolled ? '' : undefined}>
+        <div className="site-container header-row">
+          <ClaudiaEditable sectionKey="site-header" fieldPath="brandLink"><a className="institutional-brand" href={brandLink.href} onClick={(event) => navigate(event, brandLink.href)} aria-label={`${brandLink.label}, ir al inicio`}>{brandLink.label}</a></ClaudiaEditable>
+          <button
+            ref={toggle}
+            type="button"
+            className="nav-toggle"
+            aria-expanded={open}
+            aria-controls="menu-landing"
+            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            onClick={() => setOpen((value) => !value)}
           >
-            <nav aria-labelledby="menu-movil-titulo">
-              <ClaudiaEditable sectionKey="site-header" fieldPath="menuEyebrow"><motion.p id="menu-movil-titulo" className={styles.panelEyebrow} variants={itemMotion}>{content.menuEyebrow}</motion.p></ClaudiaEditable>
-              <ul>
-                <motion.li variants={itemMotion}>
-                  <ClaudiaEditable sectionKey="site-header" fieldPath="menuHomeLabel"><a href="#inicio" onClick={goTop}>{content.menuHomeLabel}</a></ClaudiaEditable>
-                </motion.li>
-                {navLinks.map(({ index, ...link }) => {
-                  return <motion.li key={link.id} variants={itemMotion}>
-                    <ClaudiaEditable sectionKey="site-header" fieldPath={`navLink${index}`}><a href={link.href} onClick={(event) => navigate(event, link.href)} aria-current={active === link.id ? 'true' : undefined}>{link.label}</a></ClaudiaEditable>
-                  </motion.li>
-                })}
-              </ul>
-            </nav>
-            <motion.div className={styles.panelCtaWrap} variants={itemMotion}>
-              <ClaudiaEditable sectionKey="site-header" fieldPath="ctaLink"><BookingCTA variant="gold" label={ctaLink.label} href={ctaLink.href} className={styles.panelCta} onClick={close} /></ClaudiaEditable>
-            </motion.div>
-            {!situationsHidden && situations.closing && (
-              <motion.p className={styles.panelTagline} variants={itemMotion}>{situations.closing}</motion.p>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+            <span>{open ? 'Cerrar' : 'Menú'}</span>
+          </button>
+          <nav ref={menu} id="menu-landing" className={open ? 'is-open' : ''} aria-label="Principal">
+            {!isDesktop && <ClaudiaEditable sectionKey="site-header" fieldPath="menuHomeLabel"><a href="#inicio" onClick={goTop}>{content.menuHomeLabel}</a></ClaudiaEditable>}
+            {navLinks.map(({ index, ...link }) => (
+              <ClaudiaEditable key={link.id} sectionKey="site-header" fieldPath={`navLink${index}`}>
+                <a href={link.href} onClick={(event) => navigate(event, link.href)} aria-current={active === link.id ? 'page' : undefined}>{link.label}</a>
+              </ClaudiaEditable>
+            ))}
+            {!isDesktop && <div className={styles.menuCta}><ClaudiaEditable sectionKey="site-header" fieldPath="ctaLink"><BookingCTA variant="gold" label={ctaLink.label} href={ctaLink.href} className={styles.panelCta} onClick={(event) => navigate(event, ctaLink.href)} /></ClaudiaEditable></div>}
+          </nav>
+          {isDesktop && <ClaudiaEditable sectionKey="site-header" fieldPath="ctaLink"><BookingCTA variant="gold" label={ctaLink.label} href={ctaLink.href} className={styles.pillCta} /></ClaudiaEditable>}
+        </div>
+      </header>
+    </div>
   );
 }

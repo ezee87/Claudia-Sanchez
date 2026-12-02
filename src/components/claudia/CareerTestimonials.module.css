@@ -1,6 +1,28 @@
 .section {
+  --joined-overlap: clamp(88px, 10vw, 136px);
   background: var(--lavender);
-  padding-block: var(--c-landing-pad) clamp(56px, 6vw, 84px);
+  padding-block: clamp(48px, 5vw, 76px) clamp(56px, 6vw, 84px);
+}
+
+/* Cierre integrado: la parte baja de las tarjetas descansa sobre el inicio de la banda navy del CTA final. */
+.section[data-joined] {
+  padding-bottom: 0;
+  /* Lavanda que se funde en navy con una curva suave (varias paradas = transición sin bandas) a lo largo de toda la
+     altura de las tarjetas, hasta continuar sin corte en el cierre. */
+  background: linear-gradient(
+    to bottom,
+    var(--lavender) 0%,
+    var(--lavender) 30%,
+    #e3dfec 38%,
+    #d3cfe1 46%,
+    #bbb7d0 54%,
+    #9b97b9 62%,
+    #77739d 70%,
+    #534f80 78%,
+    #363364 86%,
+    #232151 93%,
+    var(--navy) 100%
+  );
 }
 
 /* Cabecera apilada y centrada: rompe el patrón título/párrafo en columnas de otras secciones. */
@@ -20,11 +42,7 @@
 }
 
 .headMain h2 {
-  max-width: 30ch;
-}
-
-.subtitle {
-  max-width: 56ch;
+  max-width: 18em;
 }
 
 .grid {
@@ -33,15 +51,88 @@
   margin-top: clamp(32px, 4vw, 48px);
 }
 
+/* Tarjeta editorial: esquinas suaves, marfil translúcido sobre el degradado y una comilla dorada como motivo,
+   en lugar del bloque blanco con filete superior. La cita va primero y la persona firma abajo. */
 .card {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
   min-width: 0;
   margin: 0;
-  padding: 24px 20px;
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid rgba(27, 26, 68, 0.12);
+  padding: 64px 26px 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(213, 166, 74, 0.1), transparent 55%),
+    linear-gradient(160deg, rgba(251, 250, 247, 0.97), rgba(247, 245, 240, 0.9));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 30px 60px -38px rgba(18, 17, 47, 0.55),
+    0 8px 18px -12px rgba(18, 17, 47, 0.18);
+  transition:
+    transform 0.5s var(--c-ease),
+    box-shadow 0.5s var(--c-ease);
+}
+
+/* Comilla de apertura grande y dorada: el motivo de la tarjeta. */
+.card::before {
+  content: '\201C';
+  position: absolute;
+  z-index: -1;
+  top: -6px;
+  left: 20px;
+  font-family: var(--c-serif);
+  font-size: 8.5rem;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Arco tenue en la esquina: eco de las curvas del hero y del cierre. */
+.card::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -90px;
+  bottom: -90px;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(213, 166, 74, 0.28);
+  border-radius: 50%;
+  box-shadow: 0 0 0 26px rgba(213, 166, 74, 0.04);
+  pointer-events: none;
+  transition: transform 0.6s var(--c-ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 40px 70px -38px rgba(18, 17, 47, 0.6),
+      0 10px 22px -12px rgba(18, 17, 47, 0.2);
+  }
+
+  .card:hover::after {
+    transform: scale(1.12);
+  }
+}
+
+.card blockquote {
+  order: -1;
+}
+
+/* La persona firma al pie, separada por un filete fino. */
+.person {
+  order: 1;
+  padding-top: 18px;
+  border-top: 1px solid rgba(27, 26, 68, 0.1);
 }
 
 .person {
@@ -52,9 +143,10 @@
 
 .person img {
   flex: none;
-  width: 64px;
-  height: 64px;
-  border: 1px solid var(--gold);
+  width: 56px;
+  height: 56px;
+  border: 2px solid rgba(213, 166, 74, 0.9);
+  box-shadow: 0 0 0 4px rgba(213, 166, 74, 0.12);
   border-radius: 50%;
   object-fit: cover;
   object-position: center top;
@@ -82,6 +174,26 @@
   color: var(--fg-soft);
 }
 
+.person .program {
+  display: block;
+  margin-top: 6px;
+  color: var(--gold-deep);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+}
+
+.person .program::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  margin-right: 8px;
+  background: currentColor;
+  vertical-align: middle;
+}
+
 .card blockquote {
   margin: 0;
   font-family: var(--c-serif);
@@ -98,7 +210,8 @@
   align-self: flex-start;
   gap: 9px;
   min-height: 40px;
-  margin-top: auto;
+  order: 2;
+  margin-top: -6px;
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -114,6 +227,7 @@
   width: 20px;
   height: 20px;
   place-items: center;
+  border-radius: 6px;
   background: var(--navy);
   color: var(--ivory);
   font-style: normal;
@@ -141,70 +255,7 @@
   outline-offset: 4px;
 }
 
-/* Tarjeta destacada (Aldo): navy en todos los anchos para marcar la jerarquía. */
-.featured {
-  background: var(--navy);
-  border-color: var(--navy);
-}
-
-.featured .person strong {
-  color: var(--ivory);
-}
-
-.featured .person span {
-  color: rgba(247, 245, 240, 0.78);
-}
-
-.featured blockquote {
-  font-size: 1.35rem;
-  line-height: 1.32;
-  color: var(--ivory);
-}
-
-.featured .source {
-  color: rgba(247, 245, 240, 0.82);
-}
-
-.featured .source i {
-  background: var(--gold);
-  color: var(--navy);
-}
-
-.featured .source:hover {
-  color: var(--gold);
-}
-
-.featured .source:focus-visible {
-  outline-color: var(--gold);
-}
-
-/* Cierre centrado bajo las tarjetas: filete dorado, frase breve y CTA. */
-.action {
-  display: grid;
-  justify-items: center;
-  margin-top: clamp(44px, 5vw, 72px);
-  text-align: center;
-}
-
-.actionRule {
-  width: 48px;
-  height: 1px;
-  background: var(--gold);
-}
-
-.actionText {
-  max-width: 100%;
-  margin: clamp(18px, 2vw, 24px) 0 clamp(22px, 2.4vw, 30px);
-  font-family: var(--c-serif);
-  font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem);
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--navy);
-  text-wrap: balance;
-}
-
-/* Mobile: cabecera alineada a la izquierda, como el resto de secciones. Tarjetas y cierre no cambian. */
+/* Mobile: cabecera alineada a la izquierda, como el resto de secciones. */
 @media (max-width: 599.98px) {
   .head,
   .headMain {
@@ -215,76 +266,26 @@
 
 @media (min-width: 600px) {
   .card {
-    padding: 28px;
+    padding: 72px 30px 28px;
   }
 
   .card blockquote {
     font-size: 1.25rem;
   }
-
-  .featured blockquote {
-    font-size: 1.5rem;
-  }
 }
 
 @media (min-width: 960px) {
+  /* Dos testimonios con la misma jerarquía, uno junto al otro. */
   .grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 22px;
   }
 
   .card {
-    padding: clamp(26px, 2.6vw, 34px);
+    padding: clamp(80px, 7vw, 96px) clamp(30px, 3vw, 44px) clamp(26px, 2.6vw, 34px);
   }
 
   .card blockquote {
-    font-size: clamp(1.1rem, 0.75rem + 0.6vw, 1.25rem);
-  }
-
-  /* La destacada ocupa la fila superior completa: datos a la izquierda, cita a la derecha. */
-  .featured {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(300px, 0.3fr) minmax(0, 1fr);
-    grid-template-areas:
-      'person quote'
-      'source quote';
-    align-items: start;
-    gap: 20px clamp(32px, 5vw, 72px);
-    padding: clamp(32px, 3.6vw, 48px);
-  }
-
-  .featured .person {
-    grid-area: person;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-
-  .featured .person img {
-    width: 84px;
-    height: 84px;
-  }
-
-  .featured .person strong {
-    font-size: 1.05rem;
-  }
-
-  .featured .person span {
-    font-size: 0.85rem;
-  }
-
-  .featured blockquote {
-    grid-area: quote;
-    align-self: center;
-    font-size: clamp(1.5rem, 0.75rem + 1.25vw, 2rem);
-    line-height: 1.3;
-  }
-
-  .featured .source {
-    grid-area: source;
-    align-self: end;
-    justify-self: start;
-    white-space: nowrap;
+    font-size: clamp(1.2rem, 0.9rem + 0.55vw, 1.4rem);
   }
 }

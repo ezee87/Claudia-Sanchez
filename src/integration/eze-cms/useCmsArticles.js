@@ -1,10 +1,19 @@
 import { useEffect, useState } from 'react';
 import { cmsRuntimeConfig, readCmsArticles } from './cmsRuntime';
 
+import { previousArticleSlug } from './articleSlugRedirects';
+
 let allArticlesRequest;
 
-function requestArticles(articleSlug) {
-  if (articleSlug) return readCmsArticles({ siteSlug: cmsRuntimeConfig.siteSlug, articleSlug });
+async function requestArticles(articleSlug) {
+  if (articleSlug) {
+    const read = slug => readCmsArticles({ siteSlug: cmsRuntimeConfig.siteSlug, articleSlug: slug });
+    const current = await read(articleSlug);
+    const previous = previousArticleSlug(articleSlug);
+    if (current.error || current.articles.length || !previous) return current;
+    const legacy = await read(previous);
+    return { ...legacy, articles: legacy.articles.filter(a => a.slug === previous).map(a => ({ ...a, slug: articleSlug })) };
+  }
   allArticlesRequest ??= readCmsArticles({ siteSlug: cmsRuntimeConfig.siteSlug });
   return allArticlesRequest;
 }
