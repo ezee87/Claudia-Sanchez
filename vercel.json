@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/comunidad", "destination": "/comunidad-y-experiencias", "permanent": true },
     { "source": "/personas", "destination": "/ejecutivos", "statusCode": 301 },
     { "source": "/personas/", "destination": "/ejecutivos", "statusCode": 301 },
     { "source": "/disena-tu-futuro", "destination": "/diseno-de-carrera", "permanent": true },
@@ -30,6 +31,10 @@
     { "source": "/newsletter/como-saber-si-la-cultura-de-una-empresa-es-para-ti-la-clave-esta-en-la-info/", "destination": "/articulos/como-evaluar-cultura-empresa-antes-de-aceptar", "permanent": true },
     { "source": "/newsletter/:slug", "destination": "/articulos/:slug", "permanent": true },
     { "source": "/articulos/:slug/", "destination": "/articulos/:slug", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)\\.(js|css|woff2|woff)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/assets/claudia-sanchez/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] }
   ],
   "rewrites": [
     { "source": "/articulos/:slug", "destination": "/api/articulo?slug=:slug" }

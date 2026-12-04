@@ -373,10 +373,10 @@
           "type": "sobre-mi",
           "initialContent": {
             "eyebrow": "Sobre mí",
-            "title": "Conozco las transiciones de carrera desde ambos lados.",
-            "paragraph1": "Durante 15 años diseñé la estrategia de talento de multinacionales como Kraft Foods y Diageo: planes de sucesión, desarrollo de líderes y carreras ejecutivas. Estuve en la mesa donde se decide quién crece, quién sucede a quién y quién sale.",
-            "paragraph2": "Después de los 40 me tocó vivirlo a mí. Viví una reestructura desde dentro, dejé el corporativo y tuve que volver a ser aprendiz. Más tarde reinicié en otros países. Aprendí que lo que más asusta no es el cambio, sino la transición.",
-            "paragraph3": "Hoy mi especialidad es la longevidad de carrera: acompaño a directivos que tienen 20 o 30 años de trabajo por delante, con la mirada de quien decide y de quien ha tenido que reinventarse.",
+            "title": "Conozco las transiciones desde los dos lados.",
+            "paragraph1": "Durante 15 años diseñé la estrategia de talento de multinacionales como Kraft Foods y Diageo: planes de sucesión, desarrollo de líderes y carreras ejecutivas. Estuve en la mesa donde se decide quién crece, quién sucede a quién y quién sale. Sé cómo se ve una carrera desde dentro del corporativo.",
+            "paragraph2": "Después de los 40 me tocó vivirlo a mí. Viví una reestructura desde dentro, dejé el corporativo y tuve que volver a ser aprendiz. Más tarde reinicié en otros países: construir desde cero, no saber por dónde empezar y abrir camino. Aprendí que lo que más asusta no es el cambio, sino la transición. Y entendí algo más: las carreras ya no terminan a los 60. Hoy duran 40 o 50 años y hay que diseñarlas.",
+            "paragraph3": "Por eso mi especialidad es la longevidad de carrera: diseñar carreras estratégicas que duren tanto como nuestras vidas, que hoy se extienden. Acompaño a directivos que tienen 20 o 30 años de trabajo por delante, con la mirada de quien decide y la de quien ha tenido que reinventarse. Soy Master Career & Leadership Coach acreditada por la ICF, con un máster en diversidad intergeneracional, y trabajo en español, inglés y portugués con un equipo de especialistas, porque nadie debería reinventarse solo.",
             "credentials": "Master Career & Leadership Coach acreditada por la ICF · Máster en Diversidad Intergeneracional",
             "image": "/assets/claudia-sanchez/claudia-sobre-mi.jpg",
             "alt": "Claudia Sánchez Urencio"
@@ -463,7 +463,7 @@
                 "_id": "recomendacion",
                 "visible": 1,
                 "value": "100%",
-                "label": "De los clientes encuestados lo recomienda."
+                "label": "De los clientes encuestados la recomiendan."
               }
             ]
           },
@@ -526,14 +526,14 @@
                 "visible": 1,
                 "quote": "Estoy en una transición de carrera y no sé cuál es mi siguiente paso ni cómo buscarlo.",
                 "label": "Reconexión Profesional",
-                "href": "/ejecutivos#reconexion-profesional"
+                "href": "/diseno-de-carrera"
               },
               {
                 "_id": "plenitud-profesional",
                 "visible": 1,
                 "quote": "Mi carrera va bien, pero ya pienso en lo que sigue y quiero diseñarlo.",
                 "label": "Plenitud Profesional",
-                "href": "/ejecutivos#plenitud-profesional"
+                "href": "/diseno-de-carrera"
               },
               {
                 "_id": "liderazgo-siguiente-nivel",
@@ -561,7 +561,7 @@
                 "visible": 1,
                 "quote": "Quiero vivir mi transición en comunidad, con otros directivos en la misma etapa.",
                 "label": "LifePlacement",
-                "href": "/comunidad-y-experiencias#experience-lifeplacement"
+                "href": "/comunidad"
               }
             ]
           },

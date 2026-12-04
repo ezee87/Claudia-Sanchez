@@ -39,6 +39,12 @@ export const articleFields = { slug:'', title:'', publishedAt:'', cover:'', alt:
 // valores permite mostrar la propuesta aprobada y conservar futuras ediciones del CMS.
 const oldArticleLead = 'Reflexiones sobre liderazgo, desarrollo profesional, transiciones de carrera y las decisiones que nos permiten construir nuevas etapas con claridad y propósito.';
 const previousCopy = {
+  "/::sobre-mi": {
+    "title": "Conozco las transiciones de carrera desde ambos lados.",
+    "paragraph1": "Durante 15 años diseñé la estrategia de talento de multinacionales como Kraft Foods y Diageo: planes de sucesión, desarrollo de líderes y carreras ejecutivas. Estuve en la mesa donde se decide quién crece, quién sucede a quién y quién sale.",
+    "paragraph2": "Después de los 40 me tocó vivirlo a mí. Viví una reestructura desde dentro, dejé el corporativo y tuve que volver a ser aprendiz. Más tarde reinicié en otros países. Aprendí que lo que más asusta no es el cambio, sino la transición.",
+    "paragraph3": "Hoy mi especialidad es la longevidad de carrera: acompaño a directivos que tienen 20 o 30 años de trabajo por delante, con la mirada de quien decide y de quien ha tenido que reinventarse."
+},
   '/articulos::intro': {
     title: 'Artículos',
     paragraph1: oldArticleLead,

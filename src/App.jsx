@@ -23,6 +23,7 @@ export default function App(){return <Routes>
     <Route path="/ejecutivos" element={<EjecutivosPage/>}/>
     <Route path="/personas" element={<LegacyPeopleRoute/>}/>
     <Route path="/empresas" element={<EmpresasPage/>}/>
+    <Route path="/comunidad" element={<Navigate replace to="/comunidad-y-experiencias"/>}/>
     <Route path="/comunidad-y-experiencias" element={<ComunidadPage/>}/>
     <Route path="/contacto" element={<ContactPage/>}/>
     <Route path="/articulos" element={<ArticlesPage/>}/>

@@ -97,7 +97,7 @@ try {
   // Primer render: las ocultas no aparecen (ni con el contenido local) y las visibles conservan su orden.
   let home = render('/');
   assert.ok(!home.includes('id="testimonios"') && !home.includes(content['/'].testimonios.items[0].quote), 'Sin testimonios ni su texto local');
-  assert.ok(increasing(order(home, ['por-que-conmigo', 'sobre-mi', 'resultados', 'momentos', 'articulos', 'contacto'])), 'Orden de las visibles');
+  assert.ok(increasing(order(home, ['por-que-conmigo', 'momentos', 'sobre-mi', 'resultados', 'articulos', 'contacto'])), 'Orden de las visibles');
   assert.equal((home.match(/<h1[ >]/g) || []).length, 1);
   const empresas = render('/empresas');
   assert.ok(!empresas.includes('id="servicios"') && !empresas.includes('id="testimonios"'));
@@ -164,7 +164,7 @@ try {
   assert.equal(await notify(msg({ visible: true, content: { title: 'Razones desde el preview' } })), true);
   home = render('/');
   assert.ok(textOf(home).includes('Razones desde el preview') && !textOf(home).includes(content['/']['por-que-conmigo'].title), 'Mostrar usa el contenido del CMS, no el local');
-  assert.ok(increasing(order(home, ['por-que-conmigo', 'sobre-mi', 'resultados', 'momentos', 'testimonios', 'articulos'])), 'Vuelve a su posición');
+  assert.ok(increasing(order(home, ['por-que-conmigo', 'momentos', 'sobre-mi', 'resultados', 'testimonios', 'articulos'])), 'Vuelve a su posición');
   // Sin contenido en el aviso: se lee el público; si no hay, sigue oculta.
   await notify(msg({ sectionKey: 'momentos', visible: false }));
   assert.equal(await notify(msg({ sectionKey: 'momentos', visible: true }), async () => ({ content: null, error: new Error('red caída') })), false);

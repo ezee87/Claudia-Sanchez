@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'vite';
 const server=await createServer({server:{middlewareMode:true},appType:'custom'});
@@ -55,30 +55,22 @@ try{
    assert.equal(home.momentos.items.length,6,'Seis situaciones');
    for(const item of home.momentos.items){assert.ok(text.includes(`“${item.quote}”`),item._id);assert.ok(html.includes(`href="${item.href}"`),item.href);}
    for(const item of home.resultados.items)assert.ok(text.includes(item.value)&&text.includes(item.label),item.value);
-   // Sobre mí: entre «Por qué conmigo» y «¿En qué momento estás?», con el texto aprobado palabra por palabra.
-   assert.ok(html.indexOf('id="por-que-conmigo"')<html.indexOf('id="sobre-mi"')&&html.indexOf('id="sobre-mi"')<html.indexOf('id="momentos"'),'Sobre mí después de Por qué conmigo y antes de los momentos');
-   // Las cifras de trayectoria van dentro de Sobre mí, después del relato: ya no son una sección independiente.
    const statsStart=html.indexOf('id="resultados"');
-   assert.ok(html.indexOf('id="sobre-mi"')<statsStart&&statsStart<html.indexOf('id="momentos"'),'Cifras de trayectoria dentro de Sobre mí');
-   assert.ok(!/<section[^>]*id="resultados"/.test(html),'Trayectoria y experiencia no es una sección autónoma');
+   const order=['por-que-conmigo','momentos','sobre-mi','resultados','formacion','testimonios'].map(id=>html.indexOf(`id="${id}"`));
+   assert.ok(order.every((pos,i)=>pos>=0&&(!i||pos>order[i-1])), 'Orden de las secciones de Inicio');
    const aboutHtml=html.slice(html.indexOf('id="sobre-mi"'),statsStart);
-   const aboutText=aboutHtml.replace(/<[^>]+>/g,'').replace(/\u00a0/g,' ').replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&amp;/g,'&');
-   for(const value of ['Sobre mí','Conozco las transiciones de carrera desde ambos lados.','Durante 15 años diseñé la estrategia de talento de multinacionales como Kraft Foods y Diageo: planes de sucesión, desarrollo de líderes y carreras ejecutivas. Estuve en la mesa donde se decide quién crece, quién sucede a quién y quién sale.','Después de los 40 me tocó vivirlo a mí. Viví una reestructura desde dentro, dejé el corporativo y tuve que volver a ser aprendiz. Más tarde reinicié en otros países. Aprendí que lo que más asusta no es el cambio, sino la transición.','Hoy mi especialidad es la longevidad de carrera: acompaño a directivos que tienen 20 o 30 años de trabajo por delante, con la mirada de quien decide y de quien ha tenido que reinventarse.','Master Career & Leadership Coach acreditada por la ICF · Máster en Diversidad Intergeneracional'])assert.ok(aboutText.includes(value),`Sobre mí: falta «${value}»`);
-   assert.equal((aboutHtml.match(/<p[ >]/g)||[]).length,5,'Sobre mí: antetítulo, tres párrafos y credenciales');
-   assert.equal((aboutHtml.match(/<h[1-6][ >]/g)||[]).length,1,'Las credenciales no son un título');
-   assert.equal(aboutText.split('lo que más asusta').length,2,'La frase sobre la transición solo dentro del segundo párrafo');
-   assert.ok(!/<(blockquote|em|a|button)[ >]/.test(aboutHtml.replace(/<h2[\s\S]*?<\/h2>/,'')),'Sin cita destacada, botones ni enlaces');
-   assert.match(aboutHtml.replace(/<(?!\/?h2)[^>]+>/g,''),/<h2 id="about-title"[^>]*>Conozco las transiciones de carrera desde ambos lados\.<\/h2>/,'Título de Sobre mí como h2');
+   assert.ok(aboutHtml.includes('aria-expanded="false"')&&aboutHtml.includes('Conoce más de mí'));
+   assert.ok(!aboutHtml.includes(home['sobre-mi'].paragraph2));
    const aboutImgs=[...aboutHtml.matchAll(/<img[^>]+src="([^"]+)"/g)].map(m=>m[1]);
    assert.deepEqual(aboutImgs,['/assets/claudia-sanchez/claudia-sobre-mi.jpg'],'Una sola fotografía real de Claudia, distinta del hero');
    assert.ok(existsSync(`public${aboutImgs[0]}`)&&aboutImgs[0]!==home.hero.image,'La foto existe y no repite la del hero');
    // Sin logotipos corporativos en Inicio: Claudia no tiene confirmación para usarlos.
    assert.ok(!('logos' in home.resultados)&&!('logosTitle' in home.resultados),'Resultados sin logotipos en los datos');
-   const results=html.slice(statsStart,html.indexOf('id="momentos"'));
+   const results=html.slice(statsStart,html.indexOf('id="formacion"'));
    assert.ok(!/<img/i.test(results)&&!/Clientes</.test(results),'Resultados sin logotipos ni rótulo de clientes');
    const resultsText=results.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
    for(const value of [home.resultados.eyebrow,home.resultados.title,...home.resultados.items.flatMap(item=>[item.value,item.label])])assert.ok(resultsText.includes(value),`Trayectoria: falta «${value}»`);
-   assert.match(results,/<h3 id="results-title"[^>]*>/,'El título de trayectoria es un h3 dentro de Sobre mí');
+   assert.match(results,/<h2 id="results-title"[^>]*>/,'Trayectoria tiene título propio');
    assert.ok(!/<img[^>]+\/testimonials\/(aldor|BCD|beck|Bosch|Coca|del|Genomma|Grisi|Hershey|kenvue|kuehne|Loreal|Nestle|Polimeros|William|Zeiss|diageo|kraft)/i.test(html),'Ningún logotipo corporativo en Inicio');
    for(const item of home.testimonios.items)assert.ok(text.includes(item.quote)&&text.includes(item.author),item.author);
    assert.ok(html.includes('href="https://substack.com/@claudiasanchezurencio"'),'Newsletter en Substack');
@@ -250,7 +242,7 @@ try{
   assert.ok(html.includes('lang="en"'),'La cita en inglés declara su idioma');
   assert.ok(existsSync('public/assets/claudia-sanchez/claudia-ejecutivos.webp'),'Retrato del hero');
   const home=renderToStaticMarkup(React.createElement(MemoryRouter,{initialEntries:['/']},React.createElement(App)));
-  assert.ok(!home.includes('href="/personas')&&home.includes('href="/ejecutivos"')&&home.includes('href="/ejecutivos#reconexion-profesional"'),'Inicio y el menú enlazan a /ejecutivos');
+  assert.ok(!home.includes('href="/personas')&&home.includes('href="/ejecutivos"')&&home.includes('href="/ejecutivos#liderazgo-siguiente-nivel"'),'Inicio y el menú enlazan a /ejecutivos');
   assert.ok(!renderToStaticMarkup(React.createElement(MemoryRouter,{initialEntries:['/personas']},React.createElement(App))).includes('Página no encontrada'),'/personas no es un 404: redirige');
   const {splitPhrases,parseCount}=await server.ssrLoadModule('/src/pages/EjecutivosPage/text.js');
   const phrase='Subir, moverte o reinventarte: lo importante es progresar.';

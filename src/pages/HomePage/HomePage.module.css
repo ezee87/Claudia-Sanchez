@@ -1882,7 +1882,7 @@ a.linkedinSource:focus-visible,
   .heroBackdrop {
     inset: 0;
     height: auto;
-    background-image: url('/assets/claudia-sanchez/claudia-bg-hero-mobile.png') !important;
+    background-image: url('/assets/claudia-sanchez/claudia-bg-hero-mobile.webp') !important;
     background-position: center top;
     background-size: auto max(102%, 150vw);
   }
@@ -2020,5 +2020,382 @@ a.linkedinSource:focus-visible,
     inset: calc(var(--arch-offset) * -1) calc(var(--arch-offset) * -1) 0;
     border-bottom: 0;
     border-radius: calc(var(--about-media) / 2 + var(--arch-offset)) calc(var(--about-media) / 2 + var(--arch-offset)) 0 0;
+  }
+}
+
+/* ── ¿En qué momento estás? · índice de situaciones por público ─────
+   Retícula de tres columnas: cada público ocupa tantas columnas como tarjetas tiene (Empresas y Comunidad comparten
+   fila). Al final, aire suficiente para que la cúpula de «Sobre mí» se levante sin tocar las tarjetas. */
+.services {
+  --card-gap: clamp(14px, 1.4vw, 20px);
+  background: var(--lavender);
+  padding-block: clamp(80px, 8vw, 128px) calc(var(--dome) + var(--threshold-gap) + clamp(72px, 8vw, 128px));
+}
+
+.services .sectionTitle {
+  margin-bottom: clamp(40px, 4.4vw, 64px);
+}
+
+.audiences {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(36px, 3.6vw, 52px) var(--card-gap);
+}
+
+.audience {
+  grid-column: span var(--span, 1);
+  min-width: 0;
+}
+
+/* Antetítulo del público con su filete: «EJECUTIVOS ———». */
+.services .audienceTitle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 16px;
+  color: var(--gold-deep);
+  font-family: var(--c-sans);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.services .audienceTitle::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(133, 96, 29, .45), rgba(133, 96, 29, 0));
+}
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--span, 1), minmax(0, 1fr));
+  gap: var(--card-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.serviceGrid > li {
+  min-width: 0;
+}
+
+.serviceGrid .momentCard {
+  position: relative;
+  height: 100%;
+  min-height: clamp(176px, 15vw, 204px);
+  padding: clamp(18px, 1.6vw, 24px) clamp(20px, 1.8vw, 26px) clamp(22px, 2vw, 28px);
+  overflow: hidden;
+  border: 1px solid rgba(27, 26, 68, .07);
+  background: var(--white);
+  box-shadow: 0 22px 44px -34px rgba(27, 26, 68, .42);
+  transition: transform .45s var(--c-ease), box-shadow .45s var(--c-ease), border-color .35s var(--c-ease);
+}
+
+/* Hilo dorado que recorre el borde superior al pasar el cursor. */
+.serviceGrid .momentCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .55s var(--c-ease);
+}
+
+.serviceGrid .momentHead {
+  min-height: 0;
+  align-items: flex-start;
+  padding-bottom: 14px;
+}
+
+.serviceGrid .momentLabel {
+  font-size: .66rem;
+}
+
+.serviceGrid .momentQuote {
+  max-width: 34ch;
+  padding-top: 16px;
+  font-size: clamp(1.2rem, .95rem + .55vw, 1.45rem);
+  line-height: 1.24;
+}
+
+.serviceGrid .momentCard:hover {
+  border-color: rgba(133, 96, 29, .22);
+  background: var(--white);
+  box-shadow: 0 30px 50px -32px rgba(27, 26, 68, .5);
+  transform: translateY(-4px);
+}
+
+.serviceGrid .momentCard:hover::before,
+.serviceGrid .momentCard:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Tablet: cada público en su propia fila; las tarjetas se reparten según el ancho. */
+@media (max-width: 900px) {
+  .audiences {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .audience {
+    grid-column: auto;
+  }
+
+  .serviceGrid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .services {
+    padding-top: 72px;
+  }
+
+  .serviceGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .serviceGrid .momentCard {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serviceGrid .momentCard,
+  .serviceGrid .momentCard::before {
+    transition: none;
+  }
+
+  .serviceGrid .momentCard:hover {
+    transform: none;
+  }
+}
+
+/* ── Sobre mí · retrato protagonista ──────────────────────────────────
+   El retrato ocupa casi media composición. Queda alineado arriba con el relato (sin saltos al expandirlo) y, con el
+   relato completo abierto, acompaña la lectura fijo y centrado en la pantalla. */
+@media (min-width: 761px) {
+  .about .aboutLayout {
+    --about-media: clamp(300px, 32vw, 430px);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  .about .aboutMedia {
+    max-width: var(--about-media);
+    top: max(40px, calc(50vh - var(--about-media) * .625));
+  }
+
+  /* Con el relato breve, el texto queda a media altura del retrato; el margen es fijo, así nada se mueve al abrirlo. */
+  .about .aboutCopy {
+    padding-top: clamp(8px, 4.4vw - 12px, 60px);
+  }
+}
+
+.aboutStory {
+  margin-bottom: clamp(24px, 2.4vw, 32px);
+  overflow: hidden;
+  align-content: start;
+}
+
+@media (max-width: 760px) {
+  .about .aboutMedia {
+    max-width: var(--about-media);
+  }
+}
+
+/* ── Trayectoria y experiencia · panel de cifras ───────────────────────
+   Un bloque navy entre dos capítulos marfil: cierra el relato de «Sobre mí» con su respaldo y, desde su borde inferior,
+   baja el hilo dorado que abre «Formación y certificaciones». */
+.results {
+  background: var(--ivory);
+  padding-block: clamp(8px, 1.6vw, 24px) calc(clamp(64px, 7vw, 112px) + clamp(18px, 1.8vw, 26px));
+}
+
+.results .aboutStats {
+  position: relative;
+  isolation: isolate;
+  margin-top: 0;
+  padding: clamp(44px, 5vw, 76px) clamp(26px, 5.4vw, 80px) clamp(40px, 4.4vw, 64px);
+  overflow: hidden;
+  background: var(--navy);
+  box-shadow: 0 40px 80px -56px rgba(27, 26, 68, .7);
+  color: var(--ivory);
+}
+
+/* Arcos concéntricos en trazo dorado, como en «Por qué conmigo». */
+.results .aboutStats::before,
+.results .aboutStats::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: clamp(-260px, -14vw, -120px);
+  bottom: clamp(-420px, -24vw, -200px);
+  width: clamp(380px, 42vw, 620px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(213, 166, 74, .22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.results .aboutStats::after {
+  right: clamp(-200px, -10vw, -80px);
+  bottom: clamp(-360px, -20vw, -160px);
+  width: clamp(280px, 30vw, 460px);
+  border-color: rgba(213, 166, 74, .16);
+}
+
+/* Pestaña dorada en el borde superior del panel. */
+.results .aboutStatsRule {
+  position: absolute;
+  top: 0;
+  left: clamp(26px, 5.4vw, 80px);
+  width: 72px;
+  height: 2px;
+  margin: 0;
+  background: var(--gold);
+}
+
+.results .kicker {
+  color: var(--gold);
+}
+
+.results .aboutStatsTitle {
+  max-width: 22ch;
+  color: var(--ivory);
+  font-family: var(--c-serif);
+  font-size: clamp(2rem, 1.25rem + 1.9vw, 3.1rem);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.results .titleAccent {
+  color: var(--gold);
+}
+
+.results .aboutMetrics {
+  margin-top: clamp(36px, 4vw, 56px);
+  padding-top: clamp(28px, 3vw, 40px);
+  border-top: 1px solid rgba(247, 245, 240, .14);
+}
+
+.results .aboutMetric {
+  padding-inline: clamp(18px, 2.6vw, 40px);
+}
+
+.results .aboutMetric:first-child {
+  padding-left: 0;
+}
+
+.results .aboutMetric + .aboutMetric {
+  border-left-color: rgba(247, 245, 240, .14);
+}
+
+.results .aboutMetric strong {
+  color: var(--gold);
+  font-size: clamp(3rem, 4.6vw, 5rem);
+}
+
+.results .aboutMetric > span {
+  max-width: 20ch;
+  margin-top: 16px;
+  color: rgba(247, 245, 240, .78);
+}
+
+/* Escritorio: título a la izquierda y cifras a la derecha, en una sola franja. */
+@media (min-width: 1101px) {
+  .results .aboutStats {
+    display: grid;
+    grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.4fr);
+    column-gap: clamp(40px, 5vw, 80px);
+    align-items: center;
+    padding-block: clamp(56px, 5.4vw, 84px);
+  }
+
+  .results .aboutStatsTitle {
+    max-width: 16ch;
+    font-size: clamp(2rem, 1rem + 1.55vw, 2.75rem);
+  }
+
+  .results .aboutMetrics {
+    margin-top: 0;
+    padding: 6px 0;
+    border-top: 0;
+  }
+
+  .results .aboutMetric strong {
+    font-size: clamp(2.8rem, 3.7vw, 4.2rem);
+  }
+}
+
+/* Tablet: las tres cifras siguen en columnas (hay ancho de sobra dentro del panel). */
+@media (min-width: 641px) and (max-width: 1100px) {
+  .results .aboutMetrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .results .aboutMetric,
+  .results .aboutMetric:first-child {
+    display: block;
+    padding: 2px clamp(16px, 2.6vw, 28px);
+  }
+
+  .results .aboutMetric:first-child {
+    padding-left: 0;
+  }
+
+  .results .aboutMetric + .aboutMetric {
+    border-top: 0;
+    border-left: 1px solid rgba(247, 245, 240, .14);
+  }
+
+  .results .aboutMetric strong {
+    font-size: clamp(2.4rem, 5.4vw, 3.4rem);
+  }
+}
+
+/* Celulares: cada cifra en su fila, número y etiqueta. */
+@media (max-width: 640px) {
+  .results .aboutMetrics {
+    padding-top: 6px;
+  }
+
+  .results .aboutMetric,
+  .results .aboutMetric:first-child {
+    padding: 18px 0;
+  }
+
+  .results .aboutMetric + .aboutMetric {
+    border-top-color: rgba(247, 245, 240, .14);
+  }
+
+  .results .aboutMetric strong {
+    font-size: clamp(2.4rem, 6vw, 3.2rem);
+  }
+
+  .results .aboutMetric > span {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .results .container {
+    width: 100%;
+  }
+
+  .results .aboutStats {
+    padding-inline: var(--c-gutter);
+  }
+
+  .results .aboutStatsRule {
+    left: var(--c-gutter);
   }
 }

@@ -45,18 +45,28 @@ function Actions({ entry, onOpen, buttonRef, className }) {
   </div>;
 }
 
-function FeaturedEntry({ entry, onOpen }) {
-  return <li className={styles.entry} data-cred-entry>
-    <span className={styles.entryIndex} aria-hidden="true" data-cred-index>{pad(entry.order)}</span>
-    <span className={styles.entryRule} aria-hidden="true"><span data-cred-fill /></span>
-    <div className={styles.entryBody} data-cred-body>
-      <p className={styles.entryArea}>{entry.area}</p>
-      <h3 className={styles.entryName}>{entry.name}</h3>
-      <p className={styles.entryMeta}>{credentialMeta(entry, { withYear: false })}</p>
-      {entry.description && <p className={styles.entryNote}>{entry.description}</p>}
-      <Actions entry={entry} onOpen={event => onOpen(entry, event.currentTarget)} className={styles.entryActions} />
-    </div>
-    {entry.year && <p className={styles.entryYear} data-cred-index><span className="sr-only">Año: </span>{entry.year}</p>}
+/*
+ * Logos de las acreditaciones destacadas. Cada uno entra en la misma caja (contain, sin recorte) y lleva una escala
+ * óptica propia: los apaisados ocupan todo el ancho y los que traen margen blanco propio se agrandan un poco.
+ */
+const LOGO_DIR = '/assets/claudia-sanchez/testimonials/';
+const institutionLogos = {
+  'Universidad Iberoamericana': { file: 'ibero.png', scale: .94 },
+  LUXONOMY: { file: 'LOGO-LUXONOMY-GROUP.webp', scale: 1.08 },
+  'International Coaching Federation': { file: 'acc.png', scale: 1.06 },
+  'World Coach Institute': { file: 'Master Certified Career Leadership MCCC.jpg', scale: 1.04 },
+  'Modern Elder Academy / Coaching.com': { file: 'TQC.jpg', scale: 1.28 },
+  'Fascinate, Inc.': { file: 'How To F.jpg', scale: 1.38 },
+};
+
+function FeaturedEntry({ entry }) {
+  const logo = institutionLogos[entry.institution];
+  return <li className={styles.featuredCard} data-cred-entry>
+    <span className={styles.featuredLogo}>
+      {logo && <img src={encodeURI(LOGO_DIR + logo.file)} style={{ '--logo-scale': logo.scale }} alt={entry.institution} loading="lazy" decoding="async" />}
+    </span>
+    {/* Sin acciones en la vista inicial: los certificados y verificaciones siguen en «Ver todas las certificaciones». */}
+    <h3 className={styles.featuredName}>{entry.name}</h3>
   </li>;
 }
 
@@ -251,12 +261,8 @@ export default function Credentials() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add(MQ.motion, () => {
-      // Cada ficha se asienta al llegar: el filete se dibuja desde el número y el texto sube apenas.
       gsap.utils.toArray('[data-cred-entry]', root.current).forEach(entry => {
-        gsap.timeline({ scrollTrigger: { trigger: entry, start: 'top 88%', once: true }, defaults: { ease: 'power3.out' } })
-          .from(entry.querySelector('[data-cred-fill]'), { scaleX: 0, transformOrigin: 'left center', duration: 1.2, ease: 'power2.inOut' }, 0)
-          .from(entry.querySelectorAll('[data-cred-index]'), { opacity: 0, duration: .7 }, .1)
-          .from(entry.querySelector('[data-cred-body]'), { opacity: 0, y: 18, duration: .85 }, .2);
+        gsap.from(entry, { opacity: 0, y: 12, duration: .65, scrollTrigger: { trigger: entry, start: 'top 92%', once: true } });
       });
       const more = root.current.querySelector('[data-cred-more]');
       if (more) gsap.from(more, { opacity: 0, y: 16, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: more, start: 'top 92%', once: true } });
@@ -283,7 +289,7 @@ export default function Credentials() {
         <p className={home.kicker} data-chapter-kicker>Acreditaciones destacadas</p>
         <h2 id="credentials-title" className={`${home.chapterTitle} ${styles.title}`}><span className={home.titleMask}><span data-chapter-title>Formación y <em className={home.titleAccent}>certificaciones</em></span></span></h2>
       </header>
-      <ol className={styles.entries}>{FEATURED.map(entry => <FeaturedEntry key={entry.id} entry={entry} onOpen={openDocument} />)}</ol>
+      <ol className={styles.entries}>{FEATURED.map(entry => <FeaturedEntry key={entry.id} entry={entry} />)}</ol>
       <div className={styles.more} data-cred-more>
         <p className={styles.moreNote}><strong>{total}</strong> acreditaciones y formaciones, organizadas en {CATALOG.length} áreas.</p>
         <button type="button" className="editorial-button" onClick={openCatalog} aria-haspopup="dialog">Ver todas las certificaciones</button>

@@ -1,12 +1,13 @@
-import { Fragment, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap, MQ, ScrollTrigger, useGSAP } from '../../utils/gsap';
 import { ArticleCards } from '../../components/institutional/articles';
-import { Collection, Field, SectionBlock, useSection, useSectionHidden } from '../../components/institutional/Cms';
+import { Collection, Field, SectionBlock, useSection } from '../../components/institutional/Cms';
 import { content as localContent, newsletterDestination, safeHref, safeImage, validItems } from '../../components/institutional/content';
 import Seo from '../../components/institutional/Seo';
 import TestimonialCard, { LINKEDIN_RECOMMENDATIONS_URL, linkedInUrl } from '../../components/institutional/TestimonialCard';
 import Credentials from './Credentials';
 import styles from './HomePage.module.css';
+import { optimizedImage } from '../../utils/optimizedImage';
 
 /*
  * Inicio se recorre como un único relato. Tres recursos de la identidad de Claudia lo enlazan:
@@ -65,7 +66,7 @@ function SectionTitle({ section, eyebrow, title, id, className = '' }) {
 function Hero() {
   const { content } = useSection(ROUTE, 'hero');
   const [lead, rest] = splitTitle(content.title);
-  const image = safeImage(content.image, '/assets/claudia-sanchez/claudia-bg-hero.png');
+  const image = optimizedImage(safeImage(content.image, '/assets/claudia-sanchez/claudia-bg-hero.png'));
   return <section className={styles.hero} aria-labelledby="home-hero-title" data-home-hero>
     <Field route={ROUTE} section="hero" path="image"><div className={styles.heroBackdrop} data-hero-backdrop role="img" aria-label={content.alt || 'Claudia Sánchez Urencio'} style={{ backgroundImage: `url("${image}")` }} /></Field>
     <div className={styles.heroCopy} data-hero-copy>
@@ -122,15 +123,34 @@ function WhyMe() {
   </section>;
 }
 
-function About({ stats }) {
+function About() {
+  const [expanded, setExpanded] = useState(false);
+  const story = useRef(null);
+  const toggle = useRef(null);
+  function toggleStory() {
+    const element = story.current;
+    const start = element.getBoundingClientRect().height;
+    const collapsing = expanded;
+    gsap.killTweensOf(element);
+    element.style.height = "auto";
+    setExpanded(!expanded);
+    // Al cerrar el relato desde abajo, el botón vuelve a quedar a la vista (no se pierde el punto de lectura).
+    const keepInView = () => {
+      const button = toggle.current;
+      if (!collapsing || !button) return;
+      const { top, bottom } = button.getBoundingClientRect();
+      if (top < 0 || bottom > window.innerHeight) button.scrollIntoView({ block: 'center', behavior: window.matchMedia(MQ.motion).matches ? 'smooth' : 'auto' });
+    };
+    requestAnimationFrame(() => {
+      if (window.matchMedia(MQ.motion).matches) {
+        gsap.fromTo(element, { height: start }, { height: element.offsetHeight, duration: .38, clearProps: "height", onComplete: keepInView });
+      } else keepInView();
+    });
+  }
   const { content } = useSection(ROUTE, 'sobre-mi');
   const image = safeImage(content.image, '/assets/claudia-sanchez/claudia-sobre-mi.jpg');
-  // Presentación: antetítulo, título, tres párrafos que se leen como un solo relato y, al pie, las credenciales.
-  // Las cifras de trayectoria son el último tramo del relato; el retrato queda fijo mientras se lee (desktop y tablet).
   const field = (path, node) => <Field route={ROUTE} section="sobre-mi" path={path}>{node}</Field>;
-  // Cada credencial (separadas por «·») se mantiene entera: si no caben juntas, el salto cae entre ellas.
-  const credentials = String(content.credentials || '').split(' · ');
-  return <section id="sobre-mi" className={`${styles.section} ${styles.about}`} aria-labelledby="about-title" data-about>
+  return <section id="sobre-mi" className={`${styles.section} ${styles.about}`} aria-labelledby="about-title" data-about data-expanded={expanded || undefined}>
     {/* Umbral: la sección entra como un arco que se levanta sobre «Por qué conmigo», con su eco en trazo dorado. */}
     <div className={styles.aboutThreshold} aria-hidden="true" data-about-threshold><span className={styles.aboutThresholdLine} data-about-line /></div>
     <div className={`${styles.container} ${styles.aboutLayout}`}>
@@ -143,13 +163,16 @@ function About({ stats }) {
           {content.eyebrow && field('eyebrow', <p className={styles.kicker}>{content.eyebrow}</p>)}
           {field('title', <h2 id="about-title" className={styles.aboutTitle}><TwoTone text={content.title} /></h2>)}
         </header>
-        <div className={styles.aboutStory} data-reveal>
-          {content.paragraph1 && field('paragraph1', <p>{content.paragraph1}</p>)}
-          {content.paragraph2 && field('paragraph2', <p>{content.paragraph2}</p>)}
-          {content.paragraph3 && field('paragraph3', <p>{content.paragraph3}</p>)}
+        <div data-reveal>
+          <div ref={story} id="about-story" className={styles.aboutStory}>
+            {expanded ? ['paragraph1', 'paragraph2', 'paragraph3'].map(path =>
+              <Field key={path} route={ROUTE} section="sobre-mi" path={path}><p>{content[path]}</p></Field>
+            ) : <p>Durante 15 años diseñé la estrategia de talento de multinacionales como Kraft Foods y Diageo: planes de sucesión, desarrollo de líderes y carreras ejecutivas. Sé cómo se ve una carrera desde dentro del corporativo.</p>}
+          </div>
+          <button ref={toggle} type="button" className="editorial-button" aria-expanded={expanded} aria-controls="about-story" onClick={toggleStory}>
+            {expanded ? 'Mostrar menos' : 'Conoce más de mí'}
+          </button>
         </div>
-        {content.credentials && field('credentials', <p className={styles.aboutCredentials} data-reveal>{credentials.map((item, index) => <Fragment key={index}>{index > 0 && ' '}<span>{item}{index < credentials.length - 1 && '\u00a0·'}</span></Fragment>)}</p>)}
-        {stats}
       </div>
     </div>
   </section>;
@@ -159,16 +182,15 @@ function About({ stats }) {
  * Cifras de trayectoria (sección «resultados» de Eze CMS, sin cambios en sus campos). Se muestran dentro de Sobre mí,
  * como respaldo del relato; solo si Sobre mí está oculta en el CMS aparecen como sección propia.
  */
-function Results({ embedded = false }) {
+function Results() {
   const { content } = useSection(ROUTE, 'resultados');
   const metrics = validItems(content.items);
-  const Heading = embedded ? 'h3' : 'h2';
   const field = (path, node) => <Field route={ROUTE} section="resultados" path={path}>{node}</Field>;
-  const stats = <div id={embedded ? 'resultados' : undefined} className={styles.aboutStats} data-stats>
+  const stats = <div className={styles.aboutStats} data-stats>
     <span className={styles.aboutStatsRule} aria-hidden="true" data-stats-rule />
     <header className={styles.aboutStatsHead} data-stats-head>
       {content.eyebrow && field('eyebrow', <p className={styles.kicker}>{content.eyebrow}</p>)}
-      {content.title && field('title', <Heading id="results-title" className={styles.aboutStatsTitle}>{content.title}</Heading>)}
+      {content.title && field('title', <h2 id="results-title" className={styles.aboutStatsTitle}><TwoTone text={content.title} /></h2>)}
     </header>
     <Collection route={ROUTE} section="resultados" path="items"><ul className={styles.aboutMetrics} aria-labelledby={content.title ? 'results-title' : undefined}>{metrics.map(item => <Collection key={item._id} route={ROUTE} section="resultados" path="items" itemId={item._id}><li className={styles.aboutMetric} data-stats-item>
       {/* La cifra visible se anima al llegar; los lectores de pantalla leen siempre el valor final. */}
@@ -176,39 +198,40 @@ function Results({ embedded = false }) {
       <span>{item.label}</span>
     </li></Collection>)}</ul></Collection>
   </div>;
-  if (embedded) return stats;
-  return <section id="resultados" className={`${styles.section} ${styles.about}`} aria-labelledby="results-title"><div className={styles.container}>{stats}</div></section>;
+  return <section id="resultados" className={`${styles.section} ${styles.results}`} aria-labelledby="results-title"><div className={styles.container}>{stats}</div></section>;
 }
 
-function AboutAndResults() {
-  const aboutHidden = useSectionHidden(ROUTE, 'sobre-mi');
-  const results = embedded => <SectionBlock route={ROUTE} section="resultados"><Results embedded={embedded} /></SectionBlock>;
-  if (aboutHidden) return results(false);
-  return <SectionBlock route={ROUTE} section="sobre-mi"><About stats={results(true)} /></SectionBlock>;
-}
+const audiences = [
+  { title: 'Ejecutivos', ids: ['reconexion-profesional', 'plenitud-profesional', 'liderazgo-siguiente-nivel'] },
+  { title: 'Empresas', ids: ['coaching-ejecutivo-directores', 'equipos-culturas-fascinantes'] },
+  { title: 'Comunidad', ids: ['lifeplacement'] },
+];
 
 function Moments() {
   const { content } = useSection(ROUTE, 'momentos');
   const items = validItems(content.items);
-  // Mazo de situaciones: cada tarjeta se apila sobre la anterior y deja a la vista su franja (número y programa),
-  // de modo que al final del recorrido queda un índice de los seis caminos. Cada tarjeta entera es el enlace.
-  return <section id="momentos" className={`${styles.section} ${styles.moments}`} aria-labelledby="moments-title" data-moments>
-    <div className={`${styles.container} ${styles.momentsLayout}`} style={{ '--n': items.length }}>
-      <header className={`${styles.momentsIntro} ${styles.chapter}`} data-chapter>
-        <span className={styles.thread} aria-hidden="true" data-thread />
-        <Field route={ROUTE} section="momentos" path="title"><h2 id="moments-title" className={styles.momentsTitle}><span className={styles.titleMask}><span data-chapter-title><TwoTone text={content.title} /></span></span></h2></Field>
-        <span className={styles.momentsLine} aria-hidden="true" data-moments-line />
-      </header>
-      <Collection route={ROUTE} section="momentos" path="items"><ol className={styles.momentDeck} data-moment-deck>{items.map((item, index) => <Collection key={item._id} route={ROUTE} section="momentos" path="items" itemId={item._id}><li className={styles.momentSlot} style={{ '--i': index }} data-moment>
-        <a className={styles.momentCard} href={safeHref(item.href, '/contacto')} data-moment-card>
-          <span className={styles.momentHead}>
-            <span className={styles.momentIndex} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <span className={styles.momentLabel}>{item.label}</span>
-            <span className={styles.momentArrow} aria-hidden="true">→</span>
-          </span>
-          <span className={styles.momentQuote} data-moment-quote>“{item.quote}”</span>
-        </a>
-      </li></Collection>)}</ol></Collection>
+  const programs = localContent[ROUTE].momentos.items;
+  return <section id="momentos" className={`${styles.section} ${styles.services}`} aria-labelledby="moments-title">
+    <div className={styles.container}>
+      <SectionTitle section="momentos" title={content.title} id="moments-title" />
+      {/* Una retícula de tres columnas: cada público ocupa tantas columnas como tarjetas tiene, así Empresas y
+          Comunidad comparten fila y todas las tarjetas miden lo mismo. */}
+      <div className={styles.audiences}>{audiences.map(({ title, ids }) => {
+        const cards = items.filter(item => ids.includes(item._id));
+        if (!cards.length) return null;
+        const id = `moments-${title.toLowerCase()}`;
+        return <section key={title} className={styles.audience} style={{ '--span': Math.min(cards.length, 3) }} aria-labelledby={id} data-reveal>
+          <h3 id={id} className={styles.audienceTitle}>{title}</h3>
+          <Collection route={ROUTE} section="momentos" path="items"><ul className={styles.serviceGrid}>
+            {cards.map(item => <Collection key={item._id} route={ROUTE} section="momentos" path="items" itemId={item._id}><li>
+              <a href={programs.find(program => program._id === item._id).href} className={styles.momentCard}>
+                <span className={styles.momentHead}><span className={styles.momentLabel}>{item.label}</span><span className={styles.momentArrow} aria-hidden="true">→</span></span>
+                <span className={styles.momentQuote}>“{item.quote}”</span>
+              </a>
+            </li></Collection>)}
+          </ul></Collection>
+        </section>;
+      })}</div>
     </div>
   </section>;
 }
@@ -249,7 +272,7 @@ function Articles() {
 
 function Contact() {
   const { content } = useSection(ROUTE, 'contacto');
-  const background = safeImage(content.image, '/assets/claudia-sanchez/claudia-bg-contacto.png');
+  const background = optimizedImage(safeImage(content.image, '/assets/claudia-sanchez/claudia-bg-contacto.png'));
   // Último umbral: la fotografía se abre como un arco que se ensancha hasta la cúpula de la sección.
   return <section id="contacto" className={`${styles.section} ${styles.contact} ${styles.homeContact}`} aria-labelledby="contact-title" data-home-contact>
     <Field route={ROUTE} section="contacto" path="image"><div className={styles.contactBackdrop} aria-hidden="true" data-contact-backdrop style={{ backgroundImage: `url("${background}")` }} /></Field>
@@ -372,38 +395,6 @@ function aboutMotion(q) {
   return () => restore.forEach(fn => fn());
 }
 
-/**
- * «¿En qué momento estás?»: las tarjetas se apilan solas (sticky en CSS). Aquí solo se da profundidad:
- * la tarjeta que queda debajo se aleja apenas y su frase se atenúa a medida que la siguiente la cubre.
- * Se calcula con las posiciones reales en pantalla (fiable con elementos sticky). Devuelve la restauración.
- */
-function momentsMotion(q) {
-  const section = q('[data-moments]')[0];
-  if (!section) return () => {};
-  const line = section.querySelector('[data-moments-line]');
-  if (line) gsap.from(line, { scaleX: 0, transformOrigin: 'left center', duration: 1.1, ease: 'power2.inOut', scrollTrigger: { trigger: section, start: 'top 72%', once: true } });
-  const deck = section.querySelector('[data-moment-deck]');
-  const layers = deck ? [...deck.querySelectorAll('[data-moment]')].map(slot => ({ slot, card: slot.querySelector('[data-moment-card]'), quote: slot.querySelector('[data-moment-quote]'), stick: 0 })) : [];
-  if (layers.length < 2) return () => {};
-  const measure = () => layers.forEach(layer => { layer.stick = parseFloat(getComputedStyle(layer.slot).top) || 0; });
-  const update = () => {
-    layers.forEach((layer, index) => {
-      const next = layers[index + 1];
-      if (!next || !layer.card) return;
-      // Proporción de la tarjeta ya cubierta por la siguiente: mientras no la toca, se lee entera.
-      const own = layer.slot.getBoundingClientRect();
-      const step = Math.max(0, next.stick - layer.stick);
-      const progress = gsap.utils.clamp(0, 1, (own.bottom - next.slot.getBoundingClientRect().top) / Math.max(1, own.height - step));
-      layer.card.style.transform = progress ? `scale(${1 - .035 * progress})` : '';
-      if (layer.quote) layer.quote.style.opacity = progress ? String(1 - .72 * progress) : '';
-    });
-  };
-  measure();
-  ScrollTrigger.create({ trigger: deck, start: 'top bottom', end: 'bottom top', onUpdate: update, onRefresh: () => { measure(); update(); } });
-  update();
-  return () => layers.forEach(({ card, quote }) => { if (card) card.style.transform = ''; if (quote) quote.style.opacity = ''; });
-}
-
 /** Radio vertical (px) de la cúpula de una sección, leído de su border-radius. */
 function domeRadius(element) {
   const [horizontal, vertical] = getComputedStyle(element).borderTopLeftRadius.split(' ');
@@ -447,9 +438,8 @@ export default function HomePage() {
       heroMotion(q, wide);
       whyMotion(q, wide);
       const restoreCounters = aboutMotion(q);
-      const restoreDeck = momentsMotion(q);
       closingMotion(q, wide);
-      return () => { restoreCounters(); restoreDeck(); };
+      return restoreCounters;
     });
     return () => mm.revert();
   }, { scope: root });
@@ -475,9 +465,10 @@ export default function HomePage() {
       {block('hero', <Hero />)}
       {block('por-que-conmigo', <WhyMe />)}
     </div>
-    <AboutAndResults />
-    <Credentials />
     {block('momentos', <Moments />)}
+    {block('sobre-mi', <About />)}
+    {block('resultados', <Results />)}
+    <Credentials />
     {block('testimonios', <Testimonials />)}
     {block('articulos', <Articles />)}
     {block('contacto', <Contact />)}
