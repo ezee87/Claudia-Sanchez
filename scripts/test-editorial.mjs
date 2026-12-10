@@ -52,7 +52,7 @@ try{
    for(const value of [home.hero.eyebrow,home.hero.paragraph1,home.hero.cta.label,home.hero.secondaryCta.label,home['por-que-conmigo'].title,home['por-que-conmigo'].paragraph1,home.momentos.title,home.resultados.eyebrow,home.resultados.title,home.testimonios.title,home.testimonios.closingTitle,home.articulos.title,home.articulos.paragraph1,home.articulos.newsletter.label,home.contacto.title,home.contacto.paragraph1])assert.ok(plain.includes(value),`Inicio: falta «${value}»`);
    assert.match(html,/<h1 id="home-hero-title"[^>]*><span>Tu carrera sostiene<\/span> <em>mucho más que un puesto\.<\/em><\/h1>/,'H1 = título principal');
    for(const item of home['por-que-conmigo'].items)assert.ok(text.includes(item.title)&&text.includes(item.description),item.title);
-   assert.equal(home.momentos.items.length,6,'Seis situaciones');
+   assert.equal(home.momentos.items.length,7,'Siete situaciones');
    for(const item of home.momentos.items){assert.ok(text.includes(`“${item.quote}”`),item._id);assert.ok(html.includes(`href="${item.href}"`),item.href);}
    for(const item of home.resultados.items)assert.ok(text.includes(item.value)&&text.includes(item.label),item.value);
    const statsStart=html.indexOf('id="resultados"');

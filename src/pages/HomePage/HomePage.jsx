@@ -208,7 +208,7 @@ function Results() {
 const audiences = [
   { title: 'Ejecutivos', ids: ['reconexion-profesional', 'plenitud-profesional', 'liderazgo-siguiente-nivel'] },
   { title: 'Empresas', ids: ['coaching-ejecutivo-directores', 'equipos-culturas-fascinantes'] },
-  { title: 'Comunidad', ids: ['lifeplacement'] },
+  { title: 'Comunidad', ids: ['lifeplacement', 'conscious-leadership'] },
 ];
 
 function Moments() {
@@ -218,13 +218,13 @@ function Moments() {
   return <section id="momentos" className={`${styles.section} ${styles.services}`} aria-labelledby="moments-title">
     <div className={styles.container}>
       <SectionTitle section="momentos" title={content.title} id="moments-title" />
-      {/* Una retícula de tres columnas: cada público ocupa tantas columnas como tarjetas tiene, así Empresas y
-          Comunidad comparten fila y todas las tarjetas miden lo mismo. */}
+      {/* Una fila por público y todas las tarjetas del mismo ancho (tres lugares por fila): ningún público pesa más
+          que otro. Si un público tiene menos tarjetas, su fila queda con lugares libres. */}
       <div className={styles.audiences}>{audiences.map(({ title, ids }) => {
         const cards = items.filter(item => ids.includes(item._id));
         if (!cards.length) return null;
         const id = `moments-${title.toLowerCase()}`;
-        return <section key={title} className={styles.audience} style={{ '--span': Math.min(cards.length, 3) }} aria-labelledby={id} data-reveal>
+        return <section key={title} className={styles.audience} aria-labelledby={id} data-reveal>
           <h3 id={id} className={styles.audienceTitle}>{title}</h3>
           <Collection route={ROUTE} section="momentos" path="items"><ul className={styles.serviceGrid}>
             {cards.map(item => <Collection key={item._id} route={ROUTE} section="momentos" path="items" itemId={item._id}><li>

@@ -121,6 +121,13 @@
           "quote": "Quiero vivir mi transición en comunidad, con otros directivos en la misma etapa.",
           "label": "Life Placement",
           "href": "/comunidad"
+        },
+        {
+          "_id": "conscious-leadership",
+          "visible": 1,
+          "quote": "Lidero en medio del cambio y la incertidumbre, y necesito detenerme para repensar cómo hacerlo.",
+          "label": "Conscious Leadership Retreat",
+          "href": "/comunidad-y-experiencias#experience-conscious-leadership"
         }
       ]
     },
