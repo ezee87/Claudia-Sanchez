@@ -132,8 +132,9 @@
 }
 
 @media (min-width: 801px) {
+  /* Sube lo mismo que ocupa la segunda fila de botones («Soy ejecutivo» / «Soy empresa»). */
   .heroCopy {
-    padding-top: clamp(235px, calc(20vh + 80px), 290px);
+    padding-top: clamp(180px, calc(20vh + 24px), 234px);
   }
 
   .heroIntro,
