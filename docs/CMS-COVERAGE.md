@@ -29,6 +29,7 @@ Generada por `npm run cms:manifest` desde los fallbacks efectivos de React (src/
 | / | hero | title | string |
 | / | hero | paragraph1 | string |
 | / | hero | cta | link |
+| / | hero | executiveCta | link |
 | / | hero | secondaryCta | link |
 | / | hero | image | image |
 | / | hero | alt | string |

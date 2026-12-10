@@ -866,7 +866,8 @@ a.linkedinSource:focus-visible,
 
 .heroActions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
   margin-top: 26px;
 }
@@ -874,6 +875,34 @@ a.linkedinSource:focus-visible,
 /* Hero: botón principal dorado y secundario en contorno (variantes .is-gold e .is-outline del botón global). */
 .heroActions :global(.editorial-button) {
   min-width: 208px;
+}
+
+/* Debajo de la reserva, los dos públicos con el mismo peso: más compactos que el botón principal. */
+.heroAudiences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.heroActions .heroAudiences :global(.editorial-button) {
+  min-width: 0;
+  min-height: 46px;
+  padding: 5px 5px 5px 20px;
+  gap: 16px;
+  font-size: .8rem;
+}
+
+.heroAudiences :global(.editorial-button)::after {
+  width: 34px;
+  height: 34px;
+  background-size: 14px;
+}
+
+.heroAudiences :global(.editorial-button)::before {
+  right: 5px;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
 }
 
 .heroActions :global(.editorial-button):focus-visible {
@@ -889,37 +918,55 @@ a.linkedinSource:focus-visible,
 .articlesAction {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 16px 32px;
   align-items: center;
+  margin-top: clamp(40px, 4vw, 56px);
 }
 
-.newsletterLink {
+/* «Ver todos los artículos»: enlace de navegación junto a la presentación, sin competir con el newsletter. */
+.allArticles {
   display: inline-block;
-  padding-bottom: 5px;
+  margin-top: 18px;
+  padding-bottom: 4px;
   border-bottom: 1px solid var(--gold-deep);
   color: var(--navy);
-  font-size: .76rem;
+  font-size: .86rem;
   font-weight: 700;
-  letter-spacing: .06em;
+  letter-spacing: .02em;
   text-decoration: none;
-  text-transform: uppercase;
   transition: border-color .2s ease, color .2s ease;
 }
 
-.newsletterLink:hover {
+.allArticles:hover {
   border-color: var(--navy);
   color: var(--gold-deep);
 }
 
-.newsletterLink:focus-visible {
+.allArticles:focus-visible {
   border-radius: 2px;
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+
+/* Newsletter: llamado a la acción destacado (botón dorado, más grande y con un halo suave). */
+.articlesAction .newsletterButton {
+  min-height: 62px;
+  padding-left: 30px;
+  font-size: .95rem;
+  box-shadow: 0 22px 40px -22px rgba(18, 17, 47, .8), 0 0 0 6px rgba(213, 166, 74, .14);
+}
+
+.articlesAction .newsletterButton:focus-visible {
   outline: 2px solid var(--navy);
   outline-offset: 4px;
 }
 
 @media (max-width: 520px) {
   .articlesAction {
-    justify-content: space-between;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
   }
 }
 
@@ -995,7 +1042,8 @@ a.linkedinSource:focus-visible,
 .why .whyTitle {
   margin: 0;
   color: var(--ivory);
-  font-size: clamp(3rem, 4.5vw, 5.4rem);
+  /* Título de una línea larga («¿Por qué diseñar tu carrera conmigo?»): entra en dos o tres líneas en la columna. */
+  font-size: clamp(2.5rem, 3.4vw, 4.1rem);
   line-height: .96;
   letter-spacing: -.035em;
 }
@@ -1935,6 +1983,27 @@ a.linkedinSource:focus-visible,
   .heroActions :global(.editorial-button) {
     width: 100%;
     max-width: 276px;
+  }
+
+  /* Los dos públicos comparten el ancho del botón principal, en dos columnas y sin el círculo de la flecha. */
+  .heroAudiences {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+    max-width: 276px;
+  }
+
+  .heroActions .heroAudiences :global(.editorial-button) {
+    justify-content: center;
+    min-height: 44px;
+    padding: 4px 10px;
+    font-size: .78rem;
+    text-align: center;
+  }
+
+  .heroAudiences :global(.editorial-button)::after {
+    display: none;
   }
 }
 

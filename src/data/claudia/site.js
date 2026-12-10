@@ -101,7 +101,7 @@ export const site = {
     ],
     // Declaración editorial de Claudia: cierre del método y puente visual hacia los programas.
     statement:
-      'Cuando una carrera se mueve, se mueve todo lo demás.\nPor eso no miro solo el puesto: diseño tu carrera completa con una mirada integral.\nSubir, moverte o reinventarte: lo importante es progresar.',
+      'Cuando una carrera se mueve, se mueve todo lo demás.\nPor eso mi mirada va más allá de la posición: diseño tu carrera completa con un enfoque integral.\nSubir, moverte o reinventarte: lo importante es progresar.',
   },
 
   // Dos programas de Diseño de Carrera con igual jerarquía: no son niveles comerciales de un mismo paquete.

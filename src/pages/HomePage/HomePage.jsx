@@ -75,9 +75,13 @@ function Hero() {
       <div className={styles.heroIntro} data-hero-item>
         <Field route={ROUTE} section="hero" path="paragraph1"><p>{content.paragraph1}</p></Field>
       </div>
+      {/* La reserva va sola arriba; debajo, los dos públicos con el mismo peso (ejecutivo y empresa). */}
       <div className={styles.heroActions} data-hero-item>
         <ActionLink section="hero" path="cta" value={content.cta} className={`editorial-button is-gold ${styles.heroPrimary}`} />
-        <ActionLink section="hero" path="secondaryCta" value={content.secondaryCta} className={`editorial-button is-outline ${styles.heroSecondary}`} />
+        <div className={styles.heroAudiences}>
+          <ActionLink section="hero" path="executiveCta" value={content.executiveCta} className={`editorial-button is-outline ${styles.heroSecondary}`} />
+          <ActionLink section="hero" path="secondaryCta" value={content.secondaryCta} className={`editorial-button is-outline ${styles.heroSecondary}`} />
+        </div>
       </div>
     </div>
     {/* Velo que apaga el hero mientras «Por qué conmigo» sube sobre él. */}
@@ -261,11 +265,14 @@ function Testimonials() {
 function Articles() {
   const { content } = useSection(ROUTE, 'articulos');
   return <section id="articulos" className={`${styles.section} ${styles.articles} ${styles.homeArticles}`} aria-labelledby="articles-title"><div className={styles.container}>
-    <div className={styles.articlesIntro}><SectionTitle section="articulos" eyebrow={content.eyebrow} title={content.title} id="articles-title" /><div className={styles.articlesCopy} data-reveal><Field route={ROUTE} section="articulos" path="paragraph1"><p>{content.paragraph1}</p></Field></div></div>
+    {/* «Ver todos» acompaña la presentación (navegación); el newsletter queda solo, como único llamado a la acción. */}
+    <div className={styles.articlesIntro}><SectionTitle section="articulos" eyebrow={content.eyebrow} title={content.title} id="articles-title" /><div className={styles.articlesCopy} data-reveal>
+      <Field route={ROUTE} section="articulos" path="paragraph1"><p>{content.paragraph1}</p></Field>
+      <ActionLink section="articulos" path="cta" value={content.cta} className={styles.allArticles}><span aria-hidden="true"> →</span></ActionLink>
+    </div></div>
     <div className={styles.articleFeed} data-reveal><ArticleCards limit={3} /></div>
     <div className={styles.articlesAction} data-reveal>
-      <ActionLink section="articulos" path="cta" value={content.cta} className="editorial-button" />
-      <ActionLink section="articulos" path="newsletter" value={content.newsletter} className={styles.newsletterLink}><span aria-hidden="true"> ↗</span></ActionLink>
+      <ActionLink section="articulos" path="newsletter" value={content.newsletter} className={`editorial-button is-gold ${styles.newsletterButton}`} />
     </div>
   </div></section>;
 }
@@ -344,7 +351,7 @@ function whyMotion(q, wide) {
   gsap.to(part('[data-why-arc]'), { yPercent: -14, ease: 'none', scrollTrigger: { trigger: why, start: 'top bottom', end: 'bottom top', scrub: .6 } });
 }
 
-/** Cuenta una cifra («2,000+», «500+», «100%») desde cero hasta su valor, sin cambiar su formato. Devuelve la restauración. */
+/** Cuenta una cifra («2,000+», «500+», «4.8/5 ★») desde cero hasta su valor, sin cambiar su formato. Devuelve la restauración. */
 function countUp(element) {
   const node = element.firstChild;
   if (!node || node.nodeType !== Node.TEXT_NODE) return () => {};

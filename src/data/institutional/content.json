@@ -8,6 +8,10 @@
         "label": "Agenda una conversación",
         "href": "https://calendly.com/claudiasanchezurencio/45min"
       },
+      "executiveCta": {
+        "label": "Soy ejecutivo",
+        "href": "/ejecutivos"
+      },
       "secondaryCta": {
         "label": "Soy empresa",
         "href": "/empresas"
@@ -16,8 +20,8 @@
       "alt": "Claudia Sánchez Urencio"
     },
     "por-que-conmigo": {
-      "title": "Por qué conmigo",
-      "paragraph1": "Cuando una carrera se mueve, se mueve todo lo demás. Por eso no miro solo el puesto: diseño tu carrera completa con una mirada integral. Subir, moverte o reinventarte: lo importante es progresar.",
+      "title": "¿Por qué diseñar tu carrera conmigo?",
+      "paragraph1": "Cuando una carrera se mueve, se mueve todo lo demás. Por eso mi mirada va más allá de la posición: diseño tu carrera completa con un enfoque integral. Subir, moverte o reinventarte: lo importante es progresar.",
       "items": [
         {
           "_id": "carreras-largas",
@@ -35,7 +39,7 @@
           "_id": "vision",
           "visible": 1,
           "title": "Visión de quien decide y de quien ha migrado",
-          "description": "15 años dirigiendo talento en multinacionales y una carrera construida en México, Brasil y Estados Unidos."
+          "description": "15 años dirigiendo talento en multinacionales, y la experiencia de reiniciar mi carrera al migrar a Brasil y Estados Unidos."
         }
       ]
     },
@@ -43,7 +47,7 @@
       "eyebrow": "Sobre mí",
       "title": "Conozco las transiciones desde los dos lados.",
       "paragraph1": "Durante 15 años diseñé la estrategia de talento de multinacionales como Kraft Foods y Diageo: planes de sucesión, desarrollo de líderes y carreras ejecutivas. Estuve en la mesa donde se decide quién crece, quién sucede a quién y quién sale. Sé cómo se ve una carrera desde dentro del corporativo.",
-      "paragraph2": "Después de los 40 me tocó vivirlo a mí. Viví una reestructura desde dentro, dejé el corporativo y tuve que volver a ser aprendiz. Más tarde reinicié en otros países: construir desde cero, no saber por dónde empezar y abrir camino. Aprendí que lo que más asusta no es el cambio, sino la transición. Y entendí algo más: las carreras ya no terminan a los 60. Hoy duran 40 o 50 años y hay que diseñarlas.",
+      "paragraph2": "Después de los 40 me tocó vivirlo a mí. Viví una reestructura desde dentro, dejé el corporativo y tuve que volver a ser aprendiz. Más tarde reinicié en otros países: construir desde cero, no saber por dónde empezar y abrir camino. Aprendí que lo que más asusta no es el cambio, sino la transición. Y entendí algo más: retirarse a los 60 ya no es la regla. Hoy una carrera puede extenderse 40 o 50 años, y algo tan largo no se improvisa: se diseña.",
       "paragraph3": "Por eso mi especialidad es la longevidad de carrera: diseñar carreras estratégicas que duren tanto como nuestras vidas, que hoy se extienden. Acompaño a directivos que tienen 20 o 30 años de trabajo por delante, con la mirada de quien decide y la de quien ha tenido que reinventarse. Soy Master Career & Leadership Coach acreditada por la ICF, con un máster en diversidad intergeneracional, y trabajo en español, inglés y portugués con un equipo de especialistas, porque nadie debería reinventarse solo.",
       "credentials": "Master Career & Leadership Coach acreditada por la ICF · Máster en Diversidad Intergeneracional",
       "image": "/assets/claudia-sanchez/claudia-sobre-mi.jpg",
@@ -68,8 +72,8 @@
         {
           "_id": "recomendacion",
           "visible": 1,
-          "value": "100%",
-          "label": "De los clientes encuestados la recomiendan."
+          "value": "4.8/5 ★",
+          "label": "Calificación promedio en encuesta de satisfacción"
         }
       ]
     },
@@ -115,7 +119,7 @@
           "_id": "lifeplacement",
           "visible": 1,
           "quote": "Quiero vivir mi transición en comunidad, con otros directivos en la misma etapa.",
-          "label": "LifePlacement",
+          "label": "Life Placement",
           "href": "/comunidad"
         }
       ]
@@ -271,7 +275,7 @@
       "alt": "Claudia Sánchez Urencio"
     },
     "diferencial": {
-      "paragraph1": "Cuando una carrera se mueve, se mueve todo lo demás. Por eso no miro solo el puesto: diseño tu carrera completa con una mirada integral. Subir, moverte o reinventarte: lo importante es progresar."
+      "paragraph1": "Cuando una carrera se mueve, se mueve todo lo demás. Por eso mi mirada va más allá de la posición: diseño tu carrera completa con un enfoque integral. Subir, moverte o reinventarte: lo importante es progresar."
     },
     "situaciones": {
       "eyebrow": "TU SIGUIENTE PASO",
@@ -541,11 +545,11 @@
           "category": "01 / COACHING EJECUTIVO",
           "title": "Coaching Ejecutivo para Directores",
           "intro": "Tus directores dan resultados. ¿Están listos para el siguiente nivel?",
-          "audience": "directores de alto desempeño a quienes la empresa quiere preparar para un rol de mayor alcance, directores en transición de puesto y directores que se integran a un nuevo equipo.",
-          "solves": "los resultados que los trajeron hasta aquí no bastan para el siguiente nivel. Muchas veces el “qué” está resuelto y lo que hay que trabajar es el “cómo”.",
-          "approach": "diagnóstico 360 con Leadership Circle Profile y How to Fascinate, proceso 1:1 con objetivos acordados con la empresa, y sesiones de alineación y resultados con el jefe directo y RH. Incluye planeación de carrera y, para quien llega a un nuevo rol o equipo, el proceso de New Leader Assimilation para acelerar su integración. Se puede hacer de forma individual o con un grupo de directores.",
+          "audience": "Directores de alto desempeño a quienes la empresa quiere preparar para un rol de mayor alcance, directores en transición de puesto y directores que se integran a un nuevo equipo.",
+          "solves": "Los resultados que los trajeron hasta aquí no bastan para el siguiente nivel. Muchas veces el “qué” está resuelto y lo que hay que trabajar es el “cómo”.",
+          "approach": "Diagnóstico 360 con Leadership Circle Profile y How to Fascinate, proceso 1:1 con objetivos acordados con la empresa, y sesiones de alineación y resultados con el jefe directo y RH. Incluye planeación de carrera y, para quien llega a un nuevo rol o equipo, el proceso de New Leader Assimilation para acelerar su integración. Se puede hacer de forma individual o con un grupo de directores.",
           "phases": "",
-          "result": "un nuevo liderazgo, colaborativo, y directores listos para crecer dentro de la organización.",
+          "result": "Un nuevo liderazgo, colaborativo, y directores listos para crecer dentro de la organización.",
           "ctaLabel": "Solicitar información",
           "ctaHref": "/contacto"
         },
@@ -555,11 +559,11 @@
           "category": "02 / DESARROLLO DE EQUIPOS",
           "title": "Equipos y Culturas Fascinantes",
           "intro": "Tu equipo directivo se está formando, se integra o viene de un cambio.",
-          "audience": "equipos directivos, áreas funcionales, equipos comerciales y mandos medios que se reorganizan, integran nuevos miembros o tienen que cumplir una nueva estrategia juntos.",
-          "solves": "un equipo de muy buenos líderes no siempre funciona como equipo. Resolvemos la fricción y la convertimos en comunicación: el equipo se conoce mejor, conversa distinto y avanza hacia un fin común.",
-          "approach": "en cuatro momentos:",
-          "phases": "01. Diagnóstico\nHow to Fascinate de cada integrante, entrevistas 1:1 y grupos de enfoque.\n\n02. Radiografía del equipo como sistema\nel equipo ve cómo es y cómo lo perciben, sus patrones de comunicación y la huella que quiere dejar.\n\n03. Team coaching\nse trabajan los hallazgos: conversaciones, acuerdos, toma de decisiones y responsabilidad.\n\n04. Cascadeo\nlo que construyó el equipo se lleva a los diferentes equipos de la organización.",
-          "result": "dejamos de trabajar en silos para convertirnos en un sistema de equipo. En Grisi acompañamos durante dos años a directores y mandos medios de toda la cadena de valor; en Nestlé, un equipo de 30 personas se mantuvo integrado y cohesionado durante dos años.",
+          "audience": "Equipos directivos, áreas funcionales, equipos comerciales y mandos medios que se reorganizan, integran nuevos miembros o tienen que cumplir una nueva estrategia juntos.",
+          "solves": "Un equipo de muy buenos líderes no siempre funciona como equipo. Resolvemos la fricción y la convertimos en comunicación: el equipo se conoce mejor, conversa distinto y avanza hacia un fin común.",
+          "approach": "En cuatro momentos:",
+          "phases": "01. Diagnóstico\nHow to Fascinate de cada integrante, entrevistas 1:1 y grupos de enfoque.\n\n02. Radiografía del equipo como sistema\nEl equipo ve cómo es y cómo lo perciben, sus patrones de comunicación y la huella que quiere dejar.\n\n03. Team coaching\nSe trabajan los hallazgos: conversaciones, acuerdos, toma de decisiones y responsabilidad.\n\n04. Cascadeo\nLo que construyó el equipo se lleva a los diferentes equipos de la organización.",
+          "result": "Dejamos de trabajar en silos para convertirnos en un sistema de equipo. En Grisi acompañamos durante dos años a directores y mandos medios de toda la cadena de valor; en Nestlé, un equipo de 30 personas se mantuvo integrado y cohesionado durante dos años.",
           "ctaLabel": "Solicitar información",
           "ctaHref": "/contacto"
         }

@@ -9,7 +9,7 @@ export const WHATSAPP_MESSAGES = {
   nextLevelLeader: 'Hola Claudia, me interesó tu programa Next Level Leader y quisiera saber un poco más sobre cómo podría ayudarme en mi desarrollo profesional.',
   equiposCulturas: 'Hola Claudia, estuve viendo tu programa Equipos y Culturas Fascinantes y me gustaría conocer más sobre cómo podríamos trabajarlo en nuestra organización.',
   executiveLongevity: 'Hola Claudia, me interesa conocer más sobre Executive Longevity Program y cómo podría implementarse en nuestra organización.',
-  lifePlacement: 'Hola Claudia, estuve viendo LifePlacement y me gustaría conocer más sobre la experiencia y las modalidades de participación.',
+  lifePlacement: 'Hola Claudia, estuve viendo Life Placement y me gustaría conocer más sobre la experiencia y las modalidades de participación.',
   consciousLeadership: 'Hola Claudia, me interesó el Retiro Conscious Leadership y quisiera conocer un poco más sobre cómo funciona y cómo participar.',
   contacto: 'Hola Claudia, estuve recorriendo tu página web y me gustaría conversar con vos para conocer más sobre tus servicios.',
 };
